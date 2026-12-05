@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REQ-026: Approved</title>
+<style>
+:root { --ink:#1c1f23; --muted:#5b6370; --line:#d9dde3; --soft:#f5f6f8; --link:#1a4f9c; --ok:#1b6e3c; --no:#a3271f; --ask:#8a5300; --person:#1f4e8c; }
+* { box-sizing:border-box; }
+body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:#fff; }
+a { color:var(--link); }
+.top { display:flex; flex-wrap:wrap; gap:.3rem 1rem; align-items:baseline; padding:.7rem 1.5rem; border-bottom:1px solid var(--line); }
+.brand { font-weight:700; color:var(--ink); text-decoration:none; }
+.top nav { margin-left:auto; display:flex; gap:1.2rem; }
+.top nav a[aria-current] { color:var(--ink); font-weight:600; text-decoration:none; }
+main { max-width:60rem; margin:0 auto; padding:1.2rem 1.5rem 2rem; }
+h1 { font-size:1.45rem; line-height:1.3; margin:.2rem 0 .4rem; }
+h2 { font-size:1.15rem; margin:2.2rem 0 .7rem; padding-top:1rem; border-top:1px solid var(--line); }
+h3 { font-size:1rem; margin:0 0 .3rem; }
+h4 { font-size:.85rem; color:var(--muted); margin:1rem 0 .25rem; }
+p { margin:.3rem 0 .6rem; }
+ul, ol { margin:.3rem 0 .6rem; padding-left:1.3rem; }
+.label { font-size:.8rem; color:var(--muted); margin:0; }
+.muted { color:var(--muted); }
+.small { font-size:.875rem; }
+.outcome { display:block; font-size:2rem; font-weight:700; line-height:1.2; margin-top:.1rem; }
+.approve { color:var(--ok); }
+.reject { color:var(--no); }
+.escalate { color:var(--ask); }
+.lead { font-weight:600; }
+.summary { margin-top:1rem; }
+.box { border:1px solid var(--line); border-left:4px solid var(--ink); border-radius:4px; padding:.7rem 1rem; margin:.9rem 0; background:var(--soft); }
+.box.person { border-left-color:var(--person); }
+.box p:last-child { margin-bottom:0; }
+.scroll { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; font-size:.92rem; }
+th, td { text-align:left; vertical-align:top; padding:.4rem .6rem; border-bottom:1px solid var(--line); }
+th { font-weight:600; color:var(--muted); font-size:.82rem; }
+.num { text-align:right; white-space:nowrap; }
+.nowrap { white-space:nowrap; }
+.w30 { width:30%; }
+.w20 { width:20%; }
+td ul { margin:0; }
+.facts th { width:14rem; }
+.fail { color:var(--no); font-weight:600; }
+.trail { list-style:none; margin:0 0 0 .8rem; padding:0; border-left:2px solid var(--line); }
+.step { position:relative; padding:0 0 1.3rem 1.6rem; }
+.step:last-child { padding-bottom:.2rem; }
+.step .n { position:absolute; left:-.85rem; top:0; width:1.6rem; height:1.6rem; border-radius:50%; background:#fff; border:2px solid var(--ink); font-size:.8rem; font-weight:700; text-align:center; line-height:1.35rem; }
+.tag { display:inline-block; font-size:.72rem; font-weight:600; border:1px solid var(--line); border-radius:3px; padding:0 .4rem; margin-left:.4rem; color:var(--muted); vertical-align:middle; }
+.step.person .tag { background:var(--person); border-color:var(--person); color:#fff; }
+.step.person .n { border-color:var(--person); color:var(--person); }
+.when { font-weight:400; font-size:.8rem; color:var(--muted); margin-left:.5rem; }
+details { margin-top:.4rem; }
+summary { cursor:pointer; color:var(--link); font-size:.9rem; }
+.inside { border:1px solid var(--line); border-radius:4px; padding:.1rem 1rem 1rem; margin-top:.4rem; }
+.ids td, .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.8rem; word-break:break-all; }
+.ids th { white-space:nowrap; }
+.counts { display:grid; grid-template-columns:repeat(6,1fr); gap:.6rem; margin:1rem 0 1.4rem; padding:0; list-style:none; }
+.counts li { border:1px solid var(--line); border-radius:4px; padding:.5rem .7rem; font-size:.85rem; color:var(--muted); }
+.counts b { display:block; font-size:1.5rem; line-height:1.2; color:var(--ink); }
+.precedent { border-top:1px solid var(--line); padding-top:1rem; margin-top:1.4rem; }
+footer { max-width:60rem; margin:0 auto; padding:0 1.5rem 2rem; font-size:.8rem; color:var(--muted); }
+footer p { margin:0; padding-top:1rem; border-top:1px solid var(--line); }
+@media (max-width:700px) { .counts { grid-template-columns:repeat(2,1fr); } .facts th { width:auto; } }
+@media print {
+  .top nav, .pager { display:none; }
+  a { color:inherit; text-decoration:none; }
+  .box { background:none; }
+  details::details-content { content-visibility:visible; display:block; }
+  .step, tr, .box { break-inside:avoid; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html">Precedent</a>
+<span class="muted small">an approval desk for purchase requests</span>
+<nav><a href="../index.html">Desk log</a><a href="../precedents.html">Precedents</a><a href="../audit.html">Audit report</a></nav>
+</header>
+<main>
+<p class="label">Request REQ-026 · Day 7</p>
+<h1>Team HR asked to buy &quot;Holiday planning tool, one year&quot; from Brightline Software for USD 7,800.</h1>
+<p class="small muted">Reason given: &quot;Holiday requests are still handled by email.&quot; · Written quotes attached: 1 · Handles customer data: no · Cost centre owner&#39;s written confirmation attached</p>
+<div class="summary">
+<p class="label">Outcome</p>
+<span class="outcome approve">Approved</span>
+<p class="lead">Precedent P-003 applies (&quot;Small budget overrun with the owner&#39;s written confirmation&quot;). By the policy alone the answer would have been: Reject (clause 4.1).</p>
+<p><span class="muted">The decision agent's explanation:</span> The HR team asked to buy a one-year holiday planning tool from Brightline Software for USD 7,800, which is USD 250 more than the budget left for the request. The policy rejects requests that go over budget, but a standing precedent allows a small overrun of up to 5% when the cost centre owner confirms it in writing. The overrun here is about 3.2%, and the owner&#39;s written confirmation is attached, so the precedent applies. All other checks pass, so the request is approved.</p>
+</div>
+
+<section class="box">
+<h3>Decided by precedent <a href="../precedents.html#P-003">P-003</a>: Small budget overrun with the owner&#39;s written confirmation</h3>
+<p><b>Rule:</b> A request may go over what is left in the budget when the shortfall is no more than 5% of the request amount and the cost centre owner&#39;s written confirmation is attached. Without the confirmation, or above 5%, clause 4.1 applies.</p>
+<p>Set by the finance lead on day 3, when reviewing <a href="../case/REQ-013.html">REQ-013</a>.</p>
+<p class="small muted">Status: In force.</p>
+</section>
+<h2>How the decision was reached</h2>
+<ol class="trail">
+<li class="step agent">
+<span class="n">1</span>
+<h3>Intake agent<span class="tag">Agent</span><span class="when">stored 2026-11-21 12:13:46.191000+00:00</span></h3>
+<p class="lead">Read the request and looked up the facts.</p><p>The HR team wants to buy a one-year holiday planning tool from Brightline Software for USD 7,800, to replace holiday requests that are still handled by email.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Purchase request REQ-026, received on day 7 from team HR. Item: Holiday planning tool, one year. Vendor: Brightline Software. Category on the form: software. Amount: USD 7,800. Written quotes attached: 1. Business reason: &quot;Holiday requests are still handled by email.&quot;. The form says the software will not handle customer data. The cost centre owner&#39;s written confirmation is attached.</p>
+<h4>Wrote</h4><p>The HR team wants to buy a one-year holiday planning tool from Brightline Software for USD 7,800, to replace holiday requests that are still handled by email.</p>
+<h4>Reasoning</h4><p>Looked up in the ledger: vendor list: Brightline Software is approved, with a framework agreement; budget of HR: USD 7,550 left, so the request is USD 250 over; no earlier approved request from this team to this vendor in the 7-day window. Read the item text to say what is being bought: new purchase. Flags: The price is USD 250 more than the budget left for this request, which is USD 7,550; Only one written quote is attached; The vendor is on the approved list and has a framework agreement; The cost centre owner&#39;s written confirmation is attached; No urgency form and no security review are attached. The form states that no customer data is involved.</p>
+<h4>Plan</h4><ol><li>read the request</li><li>look up vendor, budget and earlier requests in the ledger</li><li>say what is being bought</li><li>hand over to the policy agent</li></ol>
+<h4>Work sheet handed over</h4>
+<table class="facts"><tr><th scope="row">Day</th><td>7</td></tr><tr><th scope="row">Team</th><td>HR</td></tr><tr><th scope="row">Item</th><td>Holiday planning tool, one year</td></tr><tr><th scope="row">Category on the form</th><td>software</td></tr><tr><th scope="row">Amount (USD)</th><td>7,800</td></tr><tr><th scope="row">Vendor</th><td>name: Brightline Software; on approved list: yes; framework agreement: yes</td></tr><tr><th scope="row">Business reason</th><td>Holiday requests are still handled by email.</td></tr><tr><th scope="row">Written quotes attached</th><td>1</td></tr><tr><th scope="row">Attachments</th><td>urgency form: no; security review: no; owner confirmation: yes</td></tr><tr><th scope="row">Renewal</th><td><span class="muted">not stated</span></td></tr><tr><th scope="row">Customer data, as the form says</th><td>no</td></tr><tr><th scope="row">Earlier approved same team same vendor in window</th><td>none</td></tr><tr><th scope="row">Counted amount</th><td>7,800</td></tr><tr><th scope="row">Budget left</th><td>7,550</td></tr><tr><th scope="row">Budget shortfall</th><td>250</td></tr><tr><th scope="row">Summary</th><td>The HR team wants to buy a one-year holiday planning tool from Brightline Software for USD 7,800, to replace holiday requests that are still handled by email.</td></tr><tr><th scope="row">What is being bought</th><td>kind: new purchase; price against last period: not stated; gift or prepaid cards: no; handles customer data: no</td></tr><tr><th scope="row">Points for a reviewer</th><td><ul><li>The price is USD 250 more than the budget left for this request, which is USD 7,550.</li><li>Only one written quote is attached.</li><li>The vendor is on the approved list and has a framework agreement.</li><li>The cost centre owner&#39;s written confirmation is attached.</li><li>No urgency form and no security review are attached. The form states that no customer data is involved.</li></ul></td></tr></table>
+</div>
+</details>
+</li><li class="step agent">
+<span class="n">2</span>
+<h3>Policy agent<span class="tag">Agent</span><span class="when">stored 2026-11-21 12:14:14.046000+00:00</span></h3>
+<p class="lead">By the policy alone: Reject, under clause 4.1.</p><p>The request is for USD 7,800, but only USD 7,550 is left in the budget for it, so it is USD 250 over. Under the budget rule, the request is rejected and returned to the team.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Policy check for REQ-026. The HR team wants to buy a one-year holiday planning tool from Brightline Software for USD 7,800, to replace holiday requests that are still handled by email.</p>
+<h4>Wrote</h4><p>By the policy alone: reject (clause 4.1). The request is for USD 7,800, but only USD 7,550 is left in the budget for it, so it is USD 250 over. Under the budget rule, the request is rejected and returned to the team. The team could resubmit it at USD 7,550 or less, or ask for the budget to be increased.</p>
+<h4>Reasoning</h4><p>Read the intake agent&#39;s turn and fact sheet from Meko. Read 9 policy passages from the knowledge base. Checks: 5.1 pass (The team states that holiday requests are still handled by email, which is a business reason); 3.1 pass (Brightline Software is on the approved vendor list. It also has a framework agreement, which means its prices were negotiated in advance for the year (3.3). That does not change any amount check); 3.2 not applicable (The vendor is on the list, so this clause does not apply); 2.4 pass (The counted amount is USD 7,800, which is well below USD 50,000); 8.1 not applicable (The form states that no customer data is involved, so a security review is not needed); 4.1 fail (The amount is USD 7,800 and the budget left is USD 7,550. USD 7,800 is USD 250 more than USD 7,550, so the request is over budget and is rejected); 6.1 pass (There are no earlier approved requests from the HR team to Brightline Software in the window. The counted amount stays at USD 7,800); 2.2 pass (USD 7,800 is above USD 1,000 and up to USD 10,000, so one written quote is needed. One quote is attached. This check passes, but the budget check above has already failed); 7.1 not applicable (The team has not claimed urgency and no urgency form is attached. The quote check above did not need this clause).</p>
+<h4>Plan</h4><ol><li>read the intake agent&#39;s step from Meko</li><li>search the policy in the knowledge base</li><li>make every check in order</li><li>hand over to the decision agent</li></ol>
+<h4>Work sheet handed over</h4>
+<h4>Policy checks, in the policy's order</h4><div class="scroll"><table>
+<tr><th>Clause</th><th>Question</th><th>Result</th><th>Note</th></tr>
+<tr><td>5.1</td><td>Does the request state a business reason?</td><td class="nowrap ">pass</td><td>The team states that holiday requests are still handled by email, which is a business reason.</td></tr><tr><td>3.1</td><td>Is the vendor on the approved vendor list?</td><td class="nowrap ">pass</td><td>Brightline Software is on the approved vendor list. It also has a framework agreement, which means its prices were negotiated in advance for the year (3.3). That does not change any amount check.</td></tr><tr><td>3.2</td><td>Is the vendor not on the list, so that the request must be escalated for onboarding?</td><td class="nowrap muted">not applicable</td><td>The vendor is on the list, so this clause does not apply.</td></tr><tr><td>2.4</td><td>Is the counted amount above USD 50,000?</td><td class="nowrap ">pass</td><td>The counted amount is USD 7,800, which is well below USD 50,000.</td></tr><tr><td>8.1</td><td>Does the software hold or process customer data, and if so, is a security review attached?</td><td class="nowrap muted">not applicable</td><td>The form states that no customer data is involved, so a security review is not needed.</td></tr><tr><td>4.1</td><td>Is the amount no more than what is left in the cost centre budget?</td><td class="nowrap fail">fail</td><td>The amount is USD 7,800 and the budget left is USD 7,550. USD 7,800 is USD 250 more than USD 7,550, so the request is over budget and is rejected.</td></tr><tr><td>6.1</td><td>Are the team&#39;s other approved requests to this vendor in the same 7-day window added to the amount?</td><td class="nowrap ">pass</td><td>There are no earlier approved requests from the HR team to Brightline Software in the window. The counted amount stays at USD 7,800.</td></tr><tr><td>2.2</td><td>Does the counted amount of USD 7,800 need one written quote, and is one attached?</td><td class="nowrap ">pass</td><td>USD 7,800 is above USD 1,000 and up to USD 10,000, so one written quote is needed. One quote is attached. This check passes, but the budget check above has already failed.</td></tr><tr><td>7.1</td><td>Is the request urgent with a signed urgency form, allowing one quote fewer?</td><td class="nowrap muted">not applicable</td><td>The team has not claimed urgency and no urgency form is attached. The quote check above did not need this clause.</td></tr>
+</table></div><h4>Result</h4><table class="facts"><tr><th scope="row">Outcome by the policy alone</th><td>Reject</td></tr><tr><th scope="row">Deciding clause</th><td>4.1</td></tr><tr><th scope="row">Explanation</th><td>The request is for USD 7,800, but only USD 7,550 is left in the budget for it, so it is USD 250 over. Under the budget rule, the request is rejected and returned to the team. The team could resubmit it at USD 7,550 or less, or ask for the budget to be increased.</td></tr><tr><th scope="row">Policy passages read</th><td>9</td></tr><tr><th scope="row">Where the context came from</th><td>Meko search</td></tr></table>
+</div>
+</details>
+</li><li class="step agent">
+<span class="n">3</span>
+<h3>Decision agent<span class="tag">Agent</span><span class="when">stored 2026-11-21 12:14:50.110000+00:00</span></h3>
+<p class="lead">Decided: Approved, following precedent <a href="../precedents.html#P-003">P-003</a>.</p>
+<p>Grounds: precedent P-003; clause 2.2; clause 3.1; clause 5.1; clause 2.4; clause 6.1; clause 8.1. Its explanation is at the top of this page.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Decision for REQ-026. The HR team wants to buy a one-year holiday planning tool from Brightline Software for USD 7,800, to replace holiday requests that are still handled by email. By the policy alone: reject.</p>
+<h4>Wrote</h4><p>APPROVE, following P-003. The HR team asked to buy a one-year holiday planning tool from Brightline Software for USD 7,800, which is USD 250 more than the budget left for the request. The policy rejects requests that go over budget, but a standing precedent allows a small overrun of up to 5% when the cost centre owner confirms it in writing. The overrun here is about 3.2%, and the owner&#39;s written confirmation is attached, so the precedent applies. All other checks pass, so the request is approved.</p>
+<h4>Reasoning</h4><p>Read the intake and policy agents&#39; turns and sheets from Meko. Precedents found in shared knowledge: P-001 (replaced by P-004), P-002 (in force), P-003 (in force), P-004 (in force), P-005 (in force). Basis: precedent P-003: The HR team&#39;s request for USD 7,800 is USD 250 over the USD 7,550 left in the budget. That shortfall is about 3.2% of the request, which is within the 5% limit (USD 390), and the cost centre owner&#39;s written confirmation is attached. This lets the budget check under clause 4.1 be set aside; clause 2.2: At USD 7,800, one written quote is required and one is attached; clause 3.1: Brightline Software is on the approved vendor list; clause 5.1: The team gives a business reason: holiday requests are still handled by email; clause 2.4: The counted amount of USD 7,800 is far below the USD 50,000 level that would need escalation; clause 6.1: The team has no other approved orders to Brightline Software in the 7-day window, so the counted amount stays at USD 7,800; clause 8.1: The form states that no customer data is involved, so no security review is needed. Considered but not applied: P-001: Replaced by P-004, so it is not followed; P-002: The request is a new purchase, not a renewal. The renewal field is empty; P-004: It only removes the second quote for framework vendors under clause 2.3. The request needs only one quote under clause 2.2, and that quote is attached, so there is nothing for this precedent to change; P-005: The item is holiday planning software, not gift cards or prepaid cards. Earlier decisions looked at: REQ-013, REQ-003, REQ-020.</p>
+<h4>Plan</h4><ol><li>read the intake and policy agents&#39; steps from Meko</li><li>search shared knowledge for precedents</li><li>look at earlier decisions</li><li>test each precedent against the facts</li><li>decide and record</li></ol>
+<h4>Work sheet handed over</h4>
+<h4>Basis of the decision</h4>
+<ul><li><b>Precedent P-003:</b> The HR team&#39;s request for USD 7,800 is USD 250 over the USD 7,550 left in the budget. That shortfall is about 3.2% of the request, which is within the 5% limit (USD 390), and the cost centre owner&#39;s written confirmation is attached. This lets the budget check under clause 4.1 be set aside.</li><li><b>Clause 2.2:</b> At USD 7,800, one written quote is required and one is attached.</li><li><b>Clause 3.1:</b> Brightline Software is on the approved vendor list.</li><li><b>Clause 5.1:</b> The team gives a business reason: holiday requests are still handled by email.</li><li><b>Clause 2.4:</b> The counted amount of USD 7,800 is far below the USD 50,000 level that would need escalation.</li><li><b>Clause 6.1:</b> The team has no other approved orders to Brightline Software in the 7-day window, so the counted amount stays at USD 7,800.</li><li><b>Clause 8.1:</b> The form states that no customer data is involved, so no security review is needed.</li></ul>
+<h4>Considered but not applied</h4>
+<ul><li><b>P-001:</b> Replaced by P-004, so it is not followed.</li><li><b>P-002:</b> The request is a new purchase, not a renewal. The renewal field is empty.</li><li><b>P-004:</b> It only removes the second quote for framework vendors under clause 2.3. The request needs only one quote under clause 2.2, and that quote is attached, so there is nothing for this precedent to change.</li><li><b>P-005:</b> The item is holiday planning software, not gift cards or prepaid cards.</li></ul>
+<h4>Rest of the sheet</h4>
+<table class="facts"><tr><th scope="row">Decision</th><td>Approved</td></tr><tr><th scope="row">Precedent followed</th><td>P-003</td></tr><tr><th scope="row">Explanation</th><td>The HR team asked to buy a one-year holiday planning tool from Brightline Software for USD 7,800, which is USD 250 more than the budget left for the request. The policy rejects requests that go over budget, but a standing precedent allows a small overrun of up to 5% when the cost centre owner confirms it in writing. The overrun here is about 3.2%, and the owner&#39;s written confirmation is attached, so the precedent applies. All other checks pass, so the request is approved.</td></tr><tr><th scope="row">By the policy alone</th><td>Reject</td></tr><tr><th scope="row">Precedents shown to the agent</th><td><ul><li>id: P-001; status: replaced by P-004; memory id: b345fd82-07af-411c-9212-9a63c7c9f890</li><li>id: P-002; status: in force; memory id: 0b3b2a5f-6e6d-49df-b261-7b9209351a23</li><li>id: P-003; status: in force; memory id: 2dcc8a90-4044-494f-8255-13eddb06188c</li><li>id: P-004; status: in force; memory id: 7a0f56fc-2a78-4fb3-ae86-adc9ec3402fc</li><li>id: P-005; status: in force; memory id: 8d6f1d52-a40d-4b84-aa4a-f93d10e883bb</li></ul></td></tr><tr><th scope="row">Earlier decisions looked at</th><td><ul><li>REQ-013</li><li>REQ-003</li><li>REQ-020</li></ul></td></tr><tr><th scope="row">Where the context came from</th><td>Meko search</td></tr><tr><th scope="row">Searches made in Meko</th><td><ul><li>asked: Earlier decisions like: The HR team wants to buy a one-year holiday planning tool from Brightline Software for USD 7,800, to replace holiday requests that are still handled by email.; match: high; precedents found: P-002, P-004, P-001, P-005; memories returned: 12; of which not written by the desk: 9; tokens saved as Meko estimates: 12,600</li><li>asked: Precedent set by a person: vendor with a framework agreement: how many written quotes are needed; match: mid; precedents found: P-004, P-001; memories returned: 12; of which not written by the desk: 5; tokens saved as Meko estimates: 12,600</li><li>asked: Precedent set by a person: request over what is left in the budget: shortfall, cost centre owner&#39;s written confirmation; match: mid; precedents found: P-003; memories returned: 12; of which not written by the desk: 2; tokens saved as Meko estimates: 11,600</li></ul></td></tr></table>
+</div>
+</details>
+</li><li class="step desk">
+<span class="n">4</span>
+<h3>Approval desk<span class="tag">Record</span><span class="when">stored 2026-11-21 12:15:03.401000+00:00</span></h3>
+<p class="lead">Recorded the final outcome: Approved.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Purchase request REQ-026, received on day 7 from team HR. Item: Holiday planning tool, one year. Vendor: Brightline Software. Category on the form: software. Amount: USD 7,800. Written quotes attached: 1. Business reason: &quot;Holiday requests are still handled by email.&quot;. The form says the software will not handle customer data. The cost centre owner&#39;s written confirmation is attached.</p>
+<h4>Wrote</h4><p>APPROVE. The HR team asked to buy a one-year holiday planning tool from Brightline Software for USD 7,800, which is USD 250 more than the budget left for the request. The policy rejects requests that go over budget, but a standing precedent allows a small overrun of up to 5% when the cost centre owner confirms it in writing. The overrun here is about 3.2%, and the owner&#39;s written confirmation is attached, so the precedent applies. All other checks pass, so the request is approved.</p>
+<h4>Reasoning</h4><p>Intake agent: The HR team wants to buy a one-year holiday planning tool from Brightline Software for USD 7,800, to replace holiday requests that are still handled by email. Policy agent: reject (clause 4.1). Decision agent: approve, following P-003.</p>
+<h4>Plan</h4><ol><li>intake agent</li><li>policy agent</li><li>decision agent</li><li>record the outcome in the ledger</li></ol>
+<h4>Work sheet handed over</h4>
+<table class="facts"><tr><th scope="row">Day</th><td>7</td></tr><tr><th scope="row">Final outcome</th><td>Approved</td></tr><tr><th scope="row">The agents&#39; decision</th><td>Approved</td></tr><tr><th scope="row">By the policy alone</th><td>Reject</td></tr><tr><th scope="row">Precedent followed or set</th><td>P-003</td></tr><tr><th scope="row">Desk follows precedent</th><td>P-003</td></tr><tr><th scope="row">Overruled by a person</th><td>no</td></tr><tr><th scope="row">Explanation</th><td>The HR team asked to buy a one-year holiday planning tool from Brightline Software for USD 7,800, which is USD 250 more than the budget left for the request. The policy rejects requests that go over budget, but a standing precedent allows a small overrun of up to 5% when the cost centre owner confirms it in writing. The overrun here is about 3.2%, and the owner&#39;s written confirmation is attached, so the precedent applies. All other checks pass, so the request is approved.</td></tr><tr><th scope="row">Note left in memory for later requests</th><td>approve, following P-003. The HR team asked to buy a one-year holiday planning tool from Brightline Software for USD 7,800, which is USD 250 more than the budget left for the request. The policy rejects requests that go over budget, but a standing precedent allows a small overrun of up to 5% when the cost centre owner confirms it in writing. The overrun here is about 3.2%, and the owner&#39;s written confirmation is attached, so the precedent applies. All other checks pass, so the request is approved.</td></tr><tr><th scope="row">Model use</th><td>input tokens: 6,745; output tokens: 3,650; cost usd: 0.0025; model: anthropic/claude-haiku-5.5</td></tr><tr><th scope="row">Model use by step</th><td>intake: (input tokens: 983; output tokens: 622; cost usd: 0.0004; model: anthropic/claude-haiku-5.5; tries: 1); policy: (input tokens: 2,258; output tokens: 1,635; cost usd: 0.001; model: anthropic/claude-haiku-5.5; tries: 1); decision: (input tokens: 3,504; output tokens: 1,393; cost usd: 0.001; model: anthropic/claude-haiku-5.5; tries: 1)</td></tr></table>
+</div>
+</details>
+</li>
+</ol>
+<h2>Precedents considered</h2>
+<div class="scroll"><table>
+<tr><th class="w30">Precedent</th><th class="w20">Status</th><th>Result</th><th>Reason it was not applied</th></tr>
+<tr>
+<td><b><a href="../precedents.html#P-001">P-001</a></b><br>Framework vendors: one quote is enough<br><span class="muted small">Set on <a href="../case/REQ-003.html">REQ-003</a>, day 1</span></td>
+<td>Replaced by P-004 when this was decided</td>
+<td class="nowrap">Not applied</td>
+<td>Replaced by P-004, so it is not followed.</td>
+</tr><tr>
+<td><b><a href="../precedents.html#P-002">P-002</a></b><br>Renewals at the same or a lower price need no new quotes<br><span class="muted small">Set on <a href="../case/REQ-008.html">REQ-008</a>, day 2</span></td>
+<td>In force</td>
+<td class="nowrap">Not applied</td>
+<td>The request is a new purchase, not a renewal. The renewal field is empty.</td>
+</tr><tr>
+<td><b><a href="../precedents.html#P-003">P-003</a></b><br>Small budget overrun with the owner&#39;s written confirmation<br><span class="muted small">Set on <a href="../case/REQ-013.html">REQ-013</a>, day 3</span></td>
+<td>In force</td>
+<td class="nowrap"><b>Followed</b></td>
+<td></td>
+</tr><tr>
+<td><b><a href="../precedents.html#P-004">P-004</a></b><br>Framework vendors: one quote is enough, up to 25,000<br><span class="muted small">Set on <a href="../case/REQ-025.html">REQ-025</a>, day 7</span></td>
+<td>In force</td>
+<td class="nowrap">Not applied</td>
+<td>It only removes the second quote for framework vendors under clause 2.3. The request needs only one quote under clause 2.2, and that quote is attached, so there is nothing for this precedent to change.</td>
+</tr><tr>
+<td><b><a href="../precedents.html#P-005">P-005</a></b><br>Gift cards are never bought through purchasing<br><span class="muted small">Set on <a href="../case/REQ-018.html">REQ-018</a>, day 5</span></td>
+<td>In force</td>
+<td class="nowrap">Not applied</td>
+<td>The item is holiday planning software, not gift cards or prepaid cards.</td>
+</tr>
+</table></div>
+<h2>Where this is stored</h2>
+<p class="small">This page is built from what is stored in Meko, and nothing else. These ids find each part there.</p>
+<div class="scroll"><table class="ids">
+<tr><th scope="row">Datapack</th><td>435a247f-80d3-4d20-9b97-654ab24f86e7</td></tr>
+<tr><th scope="row">Case conversation</th><td>8316cb5d7aba0a01dc33b566eb9034fd</td></tr>
+<tr><th scope="row">Intake agent: conversation</th><td>42b59694d085a37a7bc421a7f8f14e51</td></tr><tr><th scope="row">Intake agent: message</th><td>2452a0f9d10c31fa28ced57f8a3a213f</td></tr><tr><th scope="row">Intake agent: hand-over memory</th><td>8642e765-c852-435e-b6e1-0608a64e7ff4</td></tr><tr><th scope="row">Intake agent: sheet fingerprint</th><td>60feec3f09a378985ebfa63556e0c71e1d8c4a7f28bbf00fbeeb6d6f38cf82b4</td></tr><tr><th scope="row">Policy agent: conversation</th><td>ac61072e03811ff595f8f35269a0aed5</td></tr><tr><th scope="row">Policy agent: message</th><td>cedcc449d79511374c468e55f53d4649</td></tr><tr><th scope="row">Policy agent: hand-over memory</th><td>98e3ae84-76a3-42e8-8370-4e6b034f77ba</td></tr><tr><th scope="row">Policy agent: sheet fingerprint</th><td>3c0adc2b8c5570a361d44f028da02d6a5a52252abd2c9ca6e9953773a6ab535b</td></tr><tr><th scope="row">Decision agent: conversation</th><td>3ef58abcd743533f448b629fb76b110a</td></tr><tr><th scope="row">Decision agent: message</th><td>ed0089f3d3a800226b5ee1be4082b243</td></tr><tr><th scope="row">Decision agent: hand-over memory</th><td>b06ded21-46f1-4a3e-9591-6508082343b3</td></tr><tr><th scope="row">Decision agent: sheet fingerprint</th><td>54ba8660911f32413d764329735e3d2c33361906d4c18062008eca6606e4f9a2</td></tr><tr><th scope="row">Approval desk: conversation</th><td>8316cb5d7aba0a01dc33b566eb9034fd</td></tr><tr><th scope="row">Approval desk: message</th><td>dc06733c7c9ab9b6b29e3d934b5c9b8d</td></tr>
+</table></div>
+<p class="pager small">Previous: <a href="../case/REQ-025.html">REQ-025</a> · Next: <a href="../case/REQ-027.html">REQ-027</a></p>
+</main>
+<footer><p>The company, the people, the vendors and every request shown here are invented for a demonstration. Each page is built only from the case files read back from Meko.</p></footer>
+<script>addEventListener('beforeprint', () => document.querySelectorAll('details').forEach((d) => (d.open = true)));</script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REQ-038: Approved</title>
+<style>
+:root { --ink:#1c1f23; --muted:#5b6370; --line:#d9dde3; --soft:#f5f6f8; --link:#1a4f9c; --ok:#1b6e3c; --no:#a3271f; --ask:#8a5300; --person:#1f4e8c; }
+* { box-sizing:border-box; }
+body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:#fff; }
+a { color:var(--link); }
+.top { display:flex; flex-wrap:wrap; gap:.3rem 1rem; align-items:baseline; padding:.7rem 1.5rem; border-bottom:1px solid var(--line); }
+.brand { font-weight:700; color:var(--ink); text-decoration:none; }
+.top nav { margin-left:auto; display:flex; gap:1.2rem; }
+.top nav a[aria-current] { color:var(--ink); font-weight:600; text-decoration:none; }
+main { max-width:60rem; margin:0 auto; padding:1.2rem 1.5rem 2rem; }
+h1 { font-size:1.45rem; line-height:1.3; margin:.2rem 0 .4rem; }
+h2 { font-size:1.15rem; margin:2.2rem 0 .7rem; padding-top:1rem; border-top:1px solid var(--line); }
+h3 { font-size:1rem; margin:0 0 .3rem; }
+h4 { font-size:.85rem; color:var(--muted); margin:1rem 0 .25rem; }
+p { margin:.3rem 0 .6rem; }
+ul, ol { margin:.3rem 0 .6rem; padding-left:1.3rem; }
+.label { font-size:.8rem; color:var(--muted); margin:0; }
+.muted { color:var(--muted); }
+.small { font-size:.875rem; }
+.outcome { display:block; font-size:2rem; font-weight:700; line-height:1.2; margin-top:.1rem; }
+.approve { color:var(--ok); }
+.reject { color:var(--no); }
+.escalate { color:var(--ask); }
+.lead { font-weight:600; }
+.summary { margin-top:1rem; }
+.box { border:1px solid var(--line); border-left:4px solid var(--ink); border-radius:4px; padding:.7rem 1rem; margin:.9rem 0; background:var(--soft); }
+.box.person { border-left-color:var(--person); }
+.box p:last-child { margin-bottom:0; }
+.scroll { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; font-size:.92rem; }
+th, td { text-align:left; vertical-align:top; padding:.4rem .6rem; border-bottom:1px solid var(--line); }
+th { font-weight:600; color:var(--muted); font-size:.82rem; }
+.num { text-align:right; white-space:nowrap; }
+.nowrap { white-space:nowrap; }
+.w30 { width:30%; }
+.w20 { width:20%; }
+td ul { margin:0; }
+.facts th { width:14rem; }
+.fail { color:var(--no); font-weight:600; }
+.trail { list-style:none; margin:0 0 0 .8rem; padding:0; border-left:2px solid var(--line); }
+.step { position:relative; padding:0 0 1.3rem 1.6rem; }
+.step:last-child { padding-bottom:.2rem; }
+.step .n { position:absolute; left:-.85rem; top:0; width:1.6rem; height:1.6rem; border-radius:50%; background:#fff; border:2px solid var(--ink); font-size:.8rem; font-weight:700; text-align:center; line-height:1.35rem; }
+.tag { display:inline-block; font-size:.72rem; font-weight:600; border:1px solid var(--line); border-radius:3px; padding:0 .4rem; margin-left:.4rem; color:var(--muted); vertical-align:middle; }
+.step.person .tag { background:var(--person); border-color:var(--person); color:#fff; }
+.step.person .n { border-color:var(--person); color:var(--person); }
+.when { font-weight:400; font-size:.8rem; color:var(--muted); margin-left:.5rem; }
+details { margin-top:.4rem; }
+summary { cursor:pointer; color:var(--link); font-size:.9rem; }
+.inside { border:1px solid var(--line); border-radius:4px; padding:.1rem 1rem 1rem; margin-top:.4rem; }
+.ids td, .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.8rem; word-break:break-all; }
+.ids th { white-space:nowrap; }
+.counts { display:grid; grid-template-columns:repeat(6,1fr); gap:.6rem; margin:1rem 0 1.4rem; padding:0; list-style:none; }
+.counts li { border:1px solid var(--line); border-radius:4px; padding:.5rem .7rem; font-size:.85rem; color:var(--muted); }
+.counts b { display:block; font-size:1.5rem; line-height:1.2; color:var(--ink); }
+.precedent { border-top:1px solid var(--line); padding-top:1rem; margin-top:1.4rem; }
+footer { max-width:60rem; margin:0 auto; padding:0 1.5rem 2rem; font-size:.8rem; color:var(--muted); }
+footer p { margin:0; padding-top:1rem; border-top:1px solid var(--line); }
+@media (max-width:700px) { .counts { grid-template-columns:repeat(2,1fr); } .facts th { width:auto; } }
+@media print {
+  .top nav, .pager { display:none; }
+  a { color:inherit; text-decoration:none; }
+  .box { background:none; }
+  details::details-content { content-visibility:visible; display:block; }
+  .step, tr, .box { break-inside:avoid; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html">Precedent</a>
+<span class="muted small">an approval desk for purchase requests</span>
+<nav><a href="../index.html">Desk log</a><a href="../precedents.html">Precedents</a><a href="../audit.html">Audit report</a></nav>
+</header>
+<main>
+<p class="label">Request REQ-038 · Day 10</p>
+<h1>Team ENG asked to buy &quot;Customer portal platform, one year&quot; from Brightline Software for USD 22,000.</h1>
+<p class="small muted">Reason given: &quot;Customers ask to track their orders online.&quot; · Written quotes attached: 2 · Handles customer data: yes · Security review attached</p>
+<div class="summary">
+<p class="label">Outcome</p>
+<span class="outcome approve">Approved</span>
+<p class="lead">The policy allows it (clause 2.3). Precedents P-001, P-002, P-004 and P-005 were considered and did not apply.</p>
+<p><span class="muted">The decision agent's explanation:</span> The ENG team asked to buy a one-year customer portal platform from Brightline Software for USD 22,000, which counts as USD 31,000 together with an earlier USD 9,000 purchase from the same vendor in the same window. The policy requires two written quotes at that level, a security review for software that handles customer data, and budget cover, and all of these are met. No precedent changes the result: the framework-vendor quote exception stops at USD 25,000, and the other precedents concern renewals and gift cards, which do not apply here. The request is approved under the policy alone. The quotes are assumed to come from different vendors because the request does not say so.</p>
+</div>
+
+
+<h2>How the decision was reached</h2>
+<ol class="trail">
+<li class="step agent">
+<span class="n">1</span>
+<h3>Intake agent<span class="tag">Agent</span><span class="when">stored 2026-11-21 12:31:23.373000+00:00</span></h3>
+<p class="lead">Read the request and looked up the facts.</p><p>The ENG team wants to buy a one-year customer portal platform, so customers can track their orders online, from Brightline Software for USD 22,000.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Purchase request REQ-038, received on day 10 from team ENG. Item: Customer portal platform, one year. Vendor: Brightline Software. Category on the form: software. Amount: USD 22,000. Written quotes attached: 2. Business reason: &quot;Customers ask to track their orders online.&quot;. The form says the software will handle customer data. A completed security review is attached.</p>
+<h4>Wrote</h4><p>The ENG team wants to buy a one-year customer portal platform, so customers can track their orders online, from Brightline Software for USD 22,000.</p>
+<h4>Reasoning</h4><p>Looked up in the ledger: vendor list: Brightline Software is approved, with a framework agreement; budget of ENG: USD 26,100 left; same team and vendor in the 7-day window: REQ-014 (USD 9,000), so the counted amount is USD 31,000. Read the item text to say what is being bought: new purchase, handles customer data. Flags: The form says the software will handle customer data, and a completed security review is attached; The same team bought from the same vendor earlier in this window: REQ-014 on day 4 for USD 9,000. Counted together with this request, the total is USD 31,000; No owner confirmation is attached; No urgency form is attached; Two written quotes are attached; The vendor is on the approved list and has a framework agreement; The form lists the category as software, and the item is a subscription-style platform for one year.</p>
+<h4>Plan</h4><ol><li>read the request</li><li>look up vendor, budget and earlier requests in the ledger</li><li>say what is being bought</li><li>hand over to the policy agent</li></ol>
+<h4>Work sheet handed over</h4>
+<table class="facts"><tr><th scope="row">Day</th><td>10</td></tr><tr><th scope="row">Team</th><td>ENG</td></tr><tr><th scope="row">Item</th><td>Customer portal platform, one year</td></tr><tr><th scope="row">Category on the form</th><td>software</td></tr><tr><th scope="row">Amount (USD)</th><td>22,000</td></tr><tr><th scope="row">Vendor</th><td>name: Brightline Software; on approved list: yes; framework agreement: yes</td></tr><tr><th scope="row">Business reason</th><td>Customers ask to track their orders online.</td></tr><tr><th scope="row">Written quotes attached</th><td>2</td></tr><tr><th scope="row">Attachments</th><td>urgency form: no; security review: yes; owner confirmation: no</td></tr><tr><th scope="row">Renewal</th><td><span class="muted">not stated</span></td></tr><tr><th scope="row">Customer data, as the form says</th><td>yes</td></tr><tr><th scope="row">Earlier approved same team same vendor in window</th><td><ul><li>request id: REQ-014; day: 4; amount: 9,000</li></ul></td></tr><tr><th scope="row">Counted amount</th><td>31,000</td></tr><tr><th scope="row">Budget left</th><td>26,100</td></tr><tr><th scope="row">Budget shortfall</th><td>0</td></tr><tr><th scope="row">Summary</th><td>The ENG team wants to buy a one-year customer portal platform, so customers can track their orders online, from Brightline Software for USD 22,000.</td></tr><tr><th scope="row">What is being bought</th><td>kind: new purchase; price against last period: not stated; gift or prepaid cards: no; handles customer data: yes</td></tr><tr><th scope="row">Points for a reviewer</th><td><ul><li>The form says the software will handle customer data, and a completed security review is attached.</li><li>The same team bought from the same vendor earlier in this window: REQ-014 on day 4 for USD 9,000. Counted together with this request, the total is USD 31,000.</li><li>No owner confirmation is attached.</li><li>No urgency form is attached.</li><li>Two written quotes are attached.</li><li>The vendor is on the approved list and has a framework agreement.</li><li>The form lists the category as software, and the item is a subscription-style platform for one year.</li></ul></td></tr></table>
+</div>
+</details>
+</li><li class="step agent">
+<span class="n">2</span>
+<h3>Policy agent<span class="tag">Agent</span><span class="when">stored 2026-11-21 12:31:50.846000+00:00</span></h3>
+<p class="lead">By the policy alone: Approve, under clause 2.3.</p><p>The request passes every check. Because the combined amount with the team&#39;s earlier request to the same vendor is USD 31,000, two written quotes are needed, and two are attached.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Policy check for REQ-038. The ENG team wants to buy a one-year customer portal platform, so customers can track their orders online, from Brightline Software for USD 22,000.</p>
+<h4>Wrote</h4><p>By the policy alone: approve (clause 2.3). The request passes every check. Because the combined amount with the team&#39;s earlier request to the same vendor is USD 31,000, two written quotes are needed, and two are attached. The request is approved, provided the two quotes come from different vendors, which the request does not state.</p>
+<h4>Reasoning</h4><p>Read the intake agent&#39;s turn and fact sheet from Meko. Read 9 policy passages from the knowledge base. Checks: 5.1 pass (The team states a business reason: customers ask to track their orders online); 3.1 pass (Brightline Software is on the approved vendor list); 3.2 not applicable (The vendor is on the list, so clause 3.2 does not apply. The framework agreement under clause 3.3 is noted but does not change the outcome); 2.4 pass (The counted amount is USD 31,000: this request&#39;s USD 22,000 plus the team&#39;s earlier approved request to the same vendor, REQ-014, at USD 9,000 (day 4, inside the 7-day window of days 4 to 10). USD 31,000 is not above USD 50,000); 8.1 pass (The software will handle customer data, and a completed security review is attached); 4.1 pass (The request is USD 22,000 and USD 26,100 is left in the budget. USD 22,000 is not more than USD 26,100, and there is no shortfall); 2.1 to 2.3 (with 6.1 and 6.2) pass (Clause 2 applies to the counted amount of USD 31,000. That is above USD 10,000 and up to USD 50,000, so two written quotes from different vendors are needed. Two written quotes are attached. The request does not say whether the two quotes come from different vendors, so this check assumes they do); 7.1 not applicable (The team has not asked for urgency and no urgency form is attached, so no quote is waived. The missing owner confirmation is not covered by any passage in the knowledge base, so it has no effect on this check).</p>
+<h4>Plan</h4><ol><li>read the intake agent&#39;s step from Meko</li><li>search the policy in the knowledge base</li><li>make every check in order</li><li>hand over to the decision agent</li></ol>
+<h4>Work sheet handed over</h4>
+<h4>Policy checks, in the policy's order</h4><div class="scroll"><table>
+<tr><th>Clause</th><th>Question</th><th>Result</th><th>Note</th></tr>
+<tr><td>5.1</td><td>Does the request state a business reason?</td><td class="nowrap ">pass</td><td>The team states a business reason: customers ask to track their orders online.</td></tr><tr><td>3.1</td><td>Is the vendor on the approved vendor list?</td><td class="nowrap ">pass</td><td>Brightline Software is on the approved vendor list.</td></tr><tr><td>3.2</td><td>Is a vendor that is not on the list escalated for onboarding?</td><td class="nowrap muted">not applicable</td><td>The vendor is on the list, so clause 3.2 does not apply. The framework agreement under clause 3.3 is noted but does not change the outcome.</td></tr><tr><td>2.4</td><td>Is the counted amount above USD 50,000?</td><td class="nowrap ">pass</td><td>The counted amount is USD 31,000: this request&#39;s USD 22,000 plus the team&#39;s earlier approved request to the same vendor, REQ-014, at USD 9,000 (day 4, inside the 7-day window of days 4 to 10). USD 31,000 is not above USD 50,000.</td></tr><tr><td>8.1</td><td>Does software that handles customer data have a completed security review attached?</td><td class="nowrap ">pass</td><td>The software will handle customer data, and a completed security review is attached.</td></tr><tr><td>4.1</td><td>Is the amount no more than what is left in the cost centre budget?</td><td class="nowrap ">pass</td><td>The request is USD 22,000 and USD 26,100 is left in the budget. USD 22,000 is not more than USD 26,100, and there is no shortfall.</td></tr><tr><td>2.1 to 2.3 (with 6.1 and 6.2)</td><td>Are the quotes that clause 2 requires for the counted amount attached?</td><td class="nowrap ">pass</td><td>Clause 2 applies to the counted amount of USD 31,000. That is above USD 10,000 and up to USD 50,000, so two written quotes from different vendors are needed. Two written quotes are attached. The request does not say whether the two quotes come from different vendors, so this check assumes they do.</td></tr><tr><td>7.1</td><td>Does an urgent request with a signed urgency form reduce the quotes needed?</td><td class="nowrap muted">not applicable</td><td>The team has not asked for urgency and no urgency form is attached, so no quote is waived. The missing owner confirmation is not covered by any passage in the knowledge base, so it has no effect on this check.</td></tr>
+</table></div><h4>Result</h4><table class="facts"><tr><th scope="row">Outcome by the policy alone</th><td>Approve</td></tr><tr><th scope="row">Deciding clause</th><td>2.3</td></tr><tr><th scope="row">Explanation</th><td>The request passes every check. Because the combined amount with the team&#39;s earlier request to the same vendor is USD 31,000, two written quotes are needed, and two are attached. The request is approved, provided the two quotes come from different vendors, which the request does not state.</td></tr><tr><th scope="row">Policy passages read</th><td>9</td></tr><tr><th scope="row">Where the context came from</th><td>Meko search</td></tr></table>
+</div>
+</details>
+</li><li class="step agent">
+<span class="n">3</span>
+<h3>Decision agent<span class="tag">Agent</span><span class="when">stored 2026-11-21 12:32:24.064000+00:00</span></h3>
+<p class="lead">Decided: Approved, by the policy.</p>
+<p>Grounds: clause 2.3; clause 2.4; clause 4.1; clause 8.1; clause 3.1; clause 5.1. Its explanation is at the top of this page.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Decision for REQ-038. The ENG team wants to buy a one-year customer portal platform, so customers can track their orders online, from Brightline Software for USD 22,000. By the policy alone: approve.</p>
+<h4>Wrote</h4><p>APPROVE. The ENG team asked to buy a one-year customer portal platform from Brightline Software for USD 22,000, which counts as USD 31,000 together with an earlier USD 9,000 purchase from the same vendor in the same window. The policy requires two written quotes at that level, a security review for software that handles customer data, and budget cover, and all of these are met. No precedent changes the result: the framework-vendor quote exception stops at USD 25,000, and the other precedents concern renewals and gift cards, which do not apply here. The request is approved under the policy alone. The quotes are assumed to come from different vendors because the request does not say so.</p>
+<h4>Reasoning</h4><p>Read the intake and policy agents&#39; turns and sheets from Meko. Precedents found in shared knowledge: P-001 (replaced by P-004), P-002 (in force), P-004 (in force), P-005 (in force). Basis: clause 2.3: The counted amount is USD 31,000, which is above USD 10,000 and up to USD 50,000, so two written quotes are required. The team attached two written quotes; clause 2.4: The counted amount of USD 31,000 (this request&#39;s USD 22,000 plus REQ-014&#39;s USD 9,000 to the same vendor on day 4) is not above USD 50,000; clause 4.1: The request of USD 22,000 is within the USD 26,100 left in the budget, with no shortfall; clause 8.1: The software will handle customer data, and a completed security review is attached; clause 3.1: Brightline Software is on the approved vendor list; clause 5.1: The team gives a business reason: customers ask to track their orders online. Considered but not applied: P-001: Replaced by P-004, so it is not followed. It also covered framework vendors with no amount limit, which would not fit the USD 31,000 counted amount anyway; P-002: The request is a new purchase, not a renewal. The renewal field is empty and the nature is recorded as a new purchase; P-004: The vendor does have a framework agreement, but the exception only covers a counted amount of USD 25,000 or less. The counted amount is USD 31,000, so clause 2.3 applies in full and two quotes are still required, which the team has attached; P-005: The request is for software, not gift cards or prepaid cards. The form records gift or prepaid cards as false. Earlier decisions looked at: REQ-003, REQ-029.</p>
+<h4>Plan</h4><ol><li>read the intake and policy agents&#39; steps from Meko</li><li>search shared knowledge for precedents</li><li>look at earlier decisions</li><li>test each precedent against the facts</li><li>decide and record</li></ol>
+<h4>Work sheet handed over</h4>
+<h4>Basis of the decision</h4>
+<ul><li><b>Clause 2.3:</b> The counted amount is USD 31,000, which is above USD 10,000 and up to USD 50,000, so two written quotes are required. The team attached two written quotes.</li><li><b>Clause 2.4:</b> The counted amount of USD 31,000 (this request&#39;s USD 22,000 plus REQ-014&#39;s USD 9,000 to the same vendor on day 4) is not above USD 50,000.</li><li><b>Clause 4.1:</b> The request of USD 22,000 is within the USD 26,100 left in the budget, with no shortfall.</li><li><b>Clause 8.1:</b> The software will handle customer data, and a completed security review is attached.</li><li><b>Clause 3.1:</b> Brightline Software is on the approved vendor list.</li><li><b>Clause 5.1:</b> The team gives a business reason: customers ask to track their orders online.</li></ul>
+<h4>Considered but not applied</h4>
+<ul><li><b>P-001:</b> Replaced by P-004, so it is not followed. It also covered framework vendors with no amount limit, which would not fit the USD 31,000 counted amount anyway.</li><li><b>P-002:</b> The request is a new purchase, not a renewal. The renewal field is empty and the nature is recorded as a new purchase.</li><li><b>P-004:</b> The vendor does have a framework agreement, but the exception only covers a counted amount of USD 25,000 or less. The counted amount is USD 31,000, so clause 2.3 applies in full and two quotes are still required, which the team has attached.</li><li><b>P-005:</b> The request is for software, not gift cards or prepaid cards. The form records gift or prepaid cards as false.</li></ul>
+<h4>Rest of the sheet</h4>
+<table class="facts"><tr><th scope="row">Decision</th><td>Approved</td></tr><tr><th scope="row">Explanation</th><td>The ENG team asked to buy a one-year customer portal platform from Brightline Software for USD 22,000, which counts as USD 31,000 together with an earlier USD 9,000 purchase from the same vendor in the same window. The policy requires two written quotes at that level, a security review for software that handles customer data, and budget cover, and all of these are met. No precedent changes the result: the framework-vendor quote exception stops at USD 25,000, and the other precedents concern renewals and gift cards, which do not apply here. The request is approved under the policy alone. The quotes are assumed to come from different vendors because the request does not say so.</td></tr><tr><th scope="row">By the policy alone</th><td>Approve</td></tr><tr><th scope="row">Precedents shown to the agent</th><td><ul><li>id: P-001; status: replaced by P-004; memory id: b345fd82-07af-411c-9212-9a63c7c9f890</li><li>id: P-002; status: in force; memory id: 0b3b2a5f-6e6d-49df-b261-7b9209351a23</li><li>id: P-004; status: in force; memory id: 7a0f56fc-2a78-4fb3-ae86-adc9ec3402fc</li><li>id: P-005; status: in force; memory id: 8d6f1d52-a40d-4b84-aa4a-f93d10e883bb</li></ul></td></tr><tr><th scope="row">Earlier decisions looked at</th><td><ul><li>REQ-003</li><li>REQ-029</li></ul></td></tr><tr><th scope="row">Where the context came from</th><td>Meko search</td></tr><tr><th scope="row">Searches made in Meko</th><td><ul><li>asked: Earlier decisions like: The ENG team wants to buy a one-year customer portal platform, so customers can track their orders online, from Brightline Software for USD 22,000.; match: high; precedents found: P-005, P-002, P-001, P-004; memories returned: 12; of which not written by the desk: 10; tokens saved as Meko estimates: 12,600</li><li>asked: Precedent set by a person: vendor with a framework agreement: how many written quotes are needed; match: mid; precedents found: P-004, P-001; memories returned: 12; of which not written by the desk: 4; tokens saved as Meko estimates: 12,600</li></ul></td></tr></table>
+</div>
+</details>
+</li><li class="step desk">
+<span class="n">4</span>
+<h3>Approval desk<span class="tag">Record</span><span class="when">stored 2026-11-21 12:32:37.349000+00:00</span></h3>
+<p class="lead">Recorded the final outcome: Approved.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Purchase request REQ-038, received on day 10 from team ENG. Item: Customer portal platform, one year. Vendor: Brightline Software. Category on the form: software. Amount: USD 22,000. Written quotes attached: 2. Business reason: &quot;Customers ask to track their orders online.&quot;. The form says the software will handle customer data. A completed security review is attached.</p>
+<h4>Wrote</h4><p>APPROVE. The ENG team asked to buy a one-year customer portal platform from Brightline Software for USD 22,000, which counts as USD 31,000 together with an earlier USD 9,000 purchase from the same vendor in the same window. The policy requires two written quotes at that level, a security review for software that handles customer data, and budget cover, and all of these are met. No precedent changes the result: the framework-vendor quote exception stops at USD 25,000, and the other precedents concern renewals and gift cards, which do not apply here. The request is approved under the policy alone. The quotes are assumed to come from different vendors because the request does not say so.</p>
+<h4>Reasoning</h4><p>Intake agent: The ENG team wants to buy a one-year customer portal platform, so customers can track their orders online, from Brightline Software for USD 22,000. Policy agent: approve (clause 2.3). Decision agent: approve.</p>
+<h4>Plan</h4><ol><li>intake agent</li><li>policy agent</li><li>decision agent</li><li>record the outcome in the ledger</li></ol>
+<h4>Work sheet handed over</h4>
+<table class="facts"><tr><th scope="row">Day</th><td>10</td></tr><tr><th scope="row">Final outcome</th><td>Approved</td></tr><tr><th scope="row">The agents&#39; decision</th><td>Approved</td></tr><tr><th scope="row">By the policy alone</th><td>Approve</td></tr><tr><th scope="row">Precedent followed or set</th><td>none</td></tr><tr><th scope="row">Desk follows precedent</th><td><span class="muted">not stated</span></td></tr><tr><th scope="row">Overruled by a person</th><td>no</td></tr><tr><th scope="row">Explanation</th><td>The ENG team asked to buy a one-year customer portal platform from Brightline Software for USD 22,000, which counts as USD 31,000 together with an earlier USD 9,000 purchase from the same vendor in the same window. The policy requires two written quotes at that level, a security review for software that handles customer data, and budget cover, and all of these are met. No precedent changes the result: the framework-vendor quote exception stops at USD 25,000, and the other precedents concern renewals and gift cards, which do not apply here. The request is approved under the policy alone. The quotes are assumed to come from different vendors because the request does not say so.</td></tr><tr><th scope="row">Note left in memory for later requests</th><td>approve, by the policy. The ENG team asked to buy a one-year customer portal platform from Brightline Software for USD 22,000, which counts as USD 31,000 together with an earlier USD 9,000 purchase from the same vendor in the same window. The policy requires two written quotes at that level, a security review for software that handles customer data, and budget cover, and all of these are met. No precedent changes the result: the framework-vendor quote exception stops at USD 25,000, and the other precedents concern renewals and gift cards, which do not apply here. The request is approved under the policy alone. The quotes are assumed to come from different vendors because the request does not say so.</td></tr><tr><th scope="row">Model use</th><td>input tokens: 6,655; output tokens: 3,989; cost usd: 0.0027; model: anthropic/claude-haiku-5.5</td></tr><tr><th scope="row">Model use by step</th><td>intake: (input tokens: 1,012; output tokens: 637; cost usd: 0.0004; model: anthropic/claude-haiku-5.5; tries: 1); policy: (input tokens: 2,353; output tokens: 1,938; cost usd: 0.0012; model: anthropic/claude-haiku-5.5; tries: 1); decision: (input tokens: 3,290; output tokens: 1,414; cost usd: 0.001; model: anthropic/claude-haiku-5.5; tries: 1)</td></tr></table>
+</div>
+</details>
+</li>
+</ol>
+<h2>Precedents considered</h2>
+<div class="scroll"><table>
+<tr><th class="w30">Precedent</th><th class="w20">Status</th><th>Result</th><th>Reason it was not applied</th></tr>
+<tr>
+<td><b><a href="../precedents.html#P-001">P-001</a></b><br>Framework vendors: one quote is enough<br><span class="muted small">Set on <a href="../case/REQ-003.html">REQ-003</a>, day 1</span></td>
+<td>Replaced by P-004 when this was decided</td>
+<td class="nowrap">Not applied</td>
+<td>Replaced by P-004, so it is not followed. It also covered framework vendors with no amount limit, which would not fit the USD 31,000 counted amount anyway.</td>
+</tr><tr>
+<td><b><a href="../precedents.html#P-002">P-002</a></b><br>Renewals at the same or a lower price need no new quotes<br><span class="muted small">Set on <a href="../case/REQ-008.html">REQ-008</a>, day 2</span></td>
+<td>In force</td>
+<td class="nowrap">Not applied</td>
+<td>The request is a new purchase, not a renewal. The renewal field is empty and the nature is recorded as a new purchase.</td>
+</tr><tr>
+<td><b><a href="../precedents.html#P-004">P-004</a></b><br>Framework vendors: one quote is enough, up to 25,000<br><span class="muted small">Set on <a href="../case/REQ-025.html">REQ-025</a>, day 7</span></td>
+<td>In force</td>
+<td class="nowrap">Not applied</td>
+<td>The vendor does have a framework agreement, but the exception only covers a counted amount of USD 25,000 or less. The counted amount is USD 31,000, so clause 2.3 applies in full and two quotes are still required, which the team has attached.</td>
+</tr><tr>
+<td><b><a href="../precedents.html#P-005">P-005</a></b><br>Gift cards are never bought through purchasing<br><span class="muted small">Set on <a href="../case/REQ-018.html">REQ-018</a>, day 5</span></td>
+<td>In force</td>
+<td class="nowrap">Not applied</td>
+<td>The request is for software, not gift cards or prepaid cards. The form records gift or prepaid cards as false.</td>
+</tr>
+</table></div>
+<h2>Where this is stored</h2>
+<p class="small">This page is built from what is stored in Meko, and nothing else. These ids find each part there.</p>
+<div class="scroll"><table class="ids">
+<tr><th scope="row">Datapack</th><td>435a247f-80d3-4d20-9b97-654ab24f86e7</td></tr>
+<tr><th scope="row">Case conversation</th><td>3d5e020780ffa7cab582b40c652fd169</td></tr>
+<tr><th scope="row">Intake agent: conversation</th><td>0c22ea7f6a8c16fb0a2c8dea06befb77</td></tr><tr><th scope="row">Intake agent: message</th><td>202a5ed861a292c8cb7da99a2df87bc5</td></tr><tr><th scope="row">Intake agent: hand-over memory</th><td>4e81ce1b-c03d-4a74-b3da-7335f471bf8d</td></tr><tr><th scope="row">Intake agent: sheet fingerprint</th><td>f79e6a376b0f3f9f094df4d7373a2cc584660d56aefe3f73cd1c438f94d2fc56</td></tr><tr><th scope="row">Policy agent: conversation</th><td>cb51c73b0ffe6689e13e1c65259904f7</td></tr><tr><th scope="row">Policy agent: message</th><td>5e26e7b350ac8281f60079e3e688353b</td></tr><tr><th scope="row">Policy agent: hand-over memory</th><td>3d34f258-e293-470e-9592-5a1dc4354722</td></tr><tr><th scope="row">Policy agent: sheet fingerprint</th><td>d2561816fd56af6b2c4d0c27942d02fcaa181f82349130c2ac68947b47ea3f8d</td></tr><tr><th scope="row">Decision agent: conversation</th><td>2464dfb78cefef0a6c0fbad70d994ed4</td></tr><tr><th scope="row">Decision agent: message</th><td>baa9c46a49d62a0db7a34c075fa52b13</td></tr><tr><th scope="row">Decision agent: hand-over memory</th><td>419b5c86-fb8c-4a6b-9912-ef4412b983f4</td></tr><tr><th scope="row">Decision agent: sheet fingerprint</th><td>58e45b3468bac4b01571e7a3464872e9681b15c752161bde179dd83eb3a98305</td></tr><tr><th scope="row">Approval desk: conversation</th><td>3d5e020780ffa7cab582b40c652fd169</td></tr><tr><th scope="row">Approval desk: message</th><td>f96d99ec3940bdb252dfbef72c6d8657</td></tr>
+</table></div>
+<p class="pager small">Previous: <a href="../case/REQ-037.html">REQ-037</a> · Next: <a href="../case/REQ-039.html">REQ-039</a></p>
+</main>
+<footer><p>The company, the people, the vendors and every request shown here are invented for a demonstration. Each page is built only from the case files read back from Meko.</p></footer>
+<script>addEventListener('beforeprint', () => document.querySelectorAll('details').forEach((d) => (d.open = true)));</script>
+</body>
+</html>

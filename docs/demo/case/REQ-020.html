@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REQ-020: Rejected</title>
+<style>
+:root { --ink:#1c1f23; --muted:#5b6370; --line:#d9dde3; --soft:#f5f6f8; --link:#1a4f9c; --ok:#1b6e3c; --no:#a3271f; --ask:#8a5300; --person:#1f4e8c; }
+* { box-sizing:border-box; }
+body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:#fff; }
+a { color:var(--link); }
+.top { display:flex; flex-wrap:wrap; gap:.3rem 1rem; align-items:baseline; padding:.7rem 1.5rem; border-bottom:1px solid var(--line); }
+.brand { font-weight:700; color:var(--ink); text-decoration:none; }
+.top nav { margin-left:auto; display:flex; gap:1.2rem; }
+.top nav a[aria-current] { color:var(--ink); font-weight:600; text-decoration:none; }
+main { max-width:60rem; margin:0 auto; padding:1.2rem 1.5rem 2rem; }
+h1 { font-size:1.45rem; line-height:1.3; margin:.2rem 0 .4rem; }
+h2 { font-size:1.15rem; margin:2.2rem 0 .7rem; padding-top:1rem; border-top:1px solid var(--line); }
+h3 { font-size:1rem; margin:0 0 .3rem; }
+h4 { font-size:.85rem; color:var(--muted); margin:1rem 0 .25rem; }
+p { margin:.3rem 0 .6rem; }
+ul, ol { margin:.3rem 0 .6rem; padding-left:1.3rem; }
+.label { font-size:.8rem; color:var(--muted); margin:0; }
+.muted { color:var(--muted); }
+.small { font-size:.875rem; }
+.outcome { display:block; font-size:2rem; font-weight:700; line-height:1.2; margin-top:.1rem; }
+.approve { color:var(--ok); }
+.reject { color:var(--no); }
+.escalate { color:var(--ask); }
+.lead { font-weight:600; }
+.summary { margin-top:1rem; }
+.box { border:1px solid var(--line); border-left:4px solid var(--ink); border-radius:4px; padding:.7rem 1rem; margin:.9rem 0; background:var(--soft); }
+.box.person { border-left-color:var(--person); }
+.box p:last-child { margin-bottom:0; }
+.scroll { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; font-size:.92rem; }
+th, td { text-align:left; vertical-align:top; padding:.4rem .6rem; border-bottom:1px solid var(--line); }
+th { font-weight:600; color:var(--muted); font-size:.82rem; }
+.num { text-align:right; white-space:nowrap; }
+.nowrap { white-space:nowrap; }
+.w30 { width:30%; }
+.w20 { width:20%; }
+td ul { margin:0; }
+.facts th { width:14rem; }
+.fail { color:var(--no); font-weight:600; }
+.trail { list-style:none; margin:0 0 0 .8rem; padding:0; border-left:2px solid var(--line); }
+.step { position:relative; padding:0 0 1.3rem 1.6rem; }
+.step:last-child { padding-bottom:.2rem; }
+.step .n { position:absolute; left:-.85rem; top:0; width:1.6rem; height:1.6rem; border-radius:50%; background:#fff; border:2px solid var(--ink); font-size:.8rem; font-weight:700; text-align:center; line-height:1.35rem; }
+.tag { display:inline-block; font-size:.72rem; font-weight:600; border:1px solid var(--line); border-radius:3px; padding:0 .4rem; margin-left:.4rem; color:var(--muted); vertical-align:middle; }
+.step.person .tag { background:var(--person); border-color:var(--person); color:#fff; }
+.step.person .n { border-color:var(--person); color:var(--person); }
+.when { font-weight:400; font-size:.8rem; color:var(--muted); margin-left:.5rem; }
+details { margin-top:.4rem; }
+summary { cursor:pointer; color:var(--link); font-size:.9rem; }
+.inside { border:1px solid var(--line); border-radius:4px; padding:.1rem 1rem 1rem; margin-top:.4rem; }
+.ids td, .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.8rem; word-break:break-all; }
+.ids th { white-space:nowrap; }
+.counts { display:grid; grid-template-columns:repeat(6,1fr); gap:.6rem; margin:1rem 0 1.4rem; padding:0; list-style:none; }
+.counts li { border:1px solid var(--line); border-radius:4px; padding:.5rem .7rem; font-size:.85rem; color:var(--muted); }
+.counts b { display:block; font-size:1.5rem; line-height:1.2; color:var(--ink); }
+.precedent { border-top:1px solid var(--line); padding-top:1rem; margin-top:1.4rem; }
+footer { max-width:60rem; margin:0 auto; padding:0 1.5rem 2rem; font-size:.8rem; color:var(--muted); }
+footer p { margin:0; padding-top:1rem; border-top:1px solid var(--line); }
+@media (max-width:700px) { .counts { grid-template-columns:repeat(2,1fr); } .facts th { width:auto; } }
+@media print {
+  .top nav, .pager { display:none; }
+  a { color:inherit; text-decoration:none; }
+  .box { background:none; }
+  details::details-content { content-visibility:visible; display:block; }
+  .step, tr, .box { break-inside:avoid; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html">Precedent</a>
+<span class="muted small">an approval desk for purchase requests</span>
+<nav><a href="../index.html">Desk log</a><a href="../precedents.html">Precedents</a><a href="../audit.html">Audit report</a></nav>
+</header>
+<main>
+<p class="label">Request REQ-020 · Day 6</p>
+<h1>Team OPS asked to buy &quot;More safety barriers for the loading area&quot; from Pallet &amp; Pine for USD 4,500.</h1>
+<p class="small muted">Reason given: &quot;The first order did not cover the side entrance.&quot; · Written quotes attached: 1</p>
+<div class="summary">
+<p class="label">Outcome</p>
+<span class="outcome reject">Rejected</span>
+<p class="lead">The policy does not allow it (clause 2.3). Precedents P-001, P-002, P-003 and P-005 were considered and did not apply.</p>
+<p><span class="muted">The decision agent's explanation:</span> The OPS team asked to buy USD 4,500 of extra safety barriers for the loading area from Pallet &amp; Pine, which is on the approved list. Because this order and the USD 9,800 order approved on day 5 both went to the same vendor from the same team, they count together as USD 14,300, which needs two written quotes from different vendors. The team attached only one quote, and no urgency form exists to reduce that requirement, so the request is rejected under clause 2.3. None of the existing precedents covers this case: the vendor has no framework agreement, the request is not a renewal, there is no budget shortfall, and it is not for gift cards. The team can resubmit with a second quote.</p>
+</div>
+
+
+<h2>How the decision was reached</h2>
+<ol class="trail">
+<li class="step agent">
+<span class="n">1</span>
+<h3>Intake agent<span class="tag">Agent</span><span class="when">stored 2026-11-21 12:06:35.286000+00:00</span></h3>
+<p class="lead">Read the request and looked up the facts.</p><p>The OPS team wants more safety barriers for the loading area from Pallet &amp; Pine, for USD 4,500, as a follow-on to an earlier order.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Purchase request REQ-020, received on day 6 from team OPS. Item: More safety barriers for the loading area. Vendor: Pallet &amp; Pine. Category on the form: facilities. Amount: USD 4,500. Written quotes attached: 1. Business reason: &quot;The first order did not cover the side entrance.&quot;.</p>
+<h4>Wrote</h4><p>The OPS team wants more safety barriers for the loading area from Pallet &amp; Pine, for USD 4,500, as a follow-on to an earlier order.</p>
+<h4>Reasoning</h4><p>Looked up in the ledger: vendor list: Pallet &amp; Pine is approved; budget of OPS: USD 128,360 left; same team and vendor in the 7-day window: REQ-019 (USD 9,800), so the counted amount is USD 14,300. Read the item text to say what is being bought: new purchase. Flags: The team says this request covers the side entrance, which the earlier order (REQ-019, day 5, USD 9,800, same team and vendor) did not cover; Together with REQ-019, the team has USD 14,300 with this vendor in the current window; The vendor is on the approved list but has no framework agreement; Only one written quote is attached; No urgency form, security review or owner confirmation is attached; The form lists the category as facilities; Budget left is sufficient; there is no shortfall.</p>
+<h4>Plan</h4><ol><li>read the request</li><li>look up vendor, budget and earlier requests in the ledger</li><li>say what is being bought</li><li>hand over to the policy agent</li></ol>
+<h4>Work sheet handed over</h4>
+<table class="facts"><tr><th scope="row">Day</th><td>6</td></tr><tr><th scope="row">Team</th><td>OPS</td></tr><tr><th scope="row">Item</th><td>More safety barriers for the loading area</td></tr><tr><th scope="row">Category on the form</th><td>facilities</td></tr><tr><th scope="row">Amount (USD)</th><td>4,500</td></tr><tr><th scope="row">Vendor</th><td>name: Pallet &amp; Pine; on approved list: yes; framework agreement: no</td></tr><tr><th scope="row">Business reason</th><td>The first order did not cover the side entrance.</td></tr><tr><th scope="row">Written quotes attached</th><td>1</td></tr><tr><th scope="row">Attachments</th><td>urgency form: no; security review: no; owner confirmation: no</td></tr><tr><th scope="row">Renewal</th><td><span class="muted">not stated</span></td></tr><tr><th scope="row">Customer data, as the form says</th><td><span class="muted">not stated</span></td></tr><tr><th scope="row">Earlier approved same team same vendor in window</th><td><ul><li>request id: REQ-019; day: 5; amount: 9,800</li></ul></td></tr><tr><th scope="row">Counted amount</th><td>14,300</td></tr><tr><th scope="row">Budget left</th><td>128,360</td></tr><tr><th scope="row">Budget shortfall</th><td>0</td></tr><tr><th scope="row">Summary</th><td>The OPS team wants more safety barriers for the loading area from Pallet &amp; Pine, for USD 4,500, as a follow-on to an earlier order.</td></tr><tr><th scope="row">What is being bought</th><td>kind: new purchase; price against last period: not stated; gift or prepaid cards: no; handles customer data: no</td></tr><tr><th scope="row">Points for a reviewer</th><td><ul><li>The team says this request covers the side entrance, which the earlier order (REQ-019, day 5, USD 9,800, same team and vendor) did not cover.</li><li>Together with REQ-019, the team has USD 14,300 with this vendor in the current window.</li><li>The vendor is on the approved list but has no framework agreement.</li><li>Only one written quote is attached.</li><li>No urgency form, security review or owner confirmation is attached.</li><li>The form lists the category as facilities.</li><li>Budget left is sufficient; there is no shortfall.</li></ul></td></tr></table>
+</div>
+</details>
+</li><li class="step agent">
+<span class="n">2</span>
+<h3>Policy agent<span class="tag">Agent</span><span class="when">stored 2026-11-21 12:07:01.604000+00:00</span></h3>
+<p class="lead">By the policy alone: Reject, under clause 2.3.</p><p>The team&#39;s request, together with its earlier order from the same vendor in the same week, comes to USD 14,300. That amount needs two written quotes from different vendors, and the team attached only one.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Policy check for REQ-020. The OPS team wants more safety barriers for the loading area from Pallet &amp; Pine, for USD 4,500, as a follow-on to an earlier order.</p>
+<h4>Wrote</h4><p>By the policy alone: reject (clause 2.3). The team&#39;s request, together with its earlier order from the same vendor in the same week, comes to USD 14,300. That amount needs two written quotes from different vendors, and the team attached only one. The request is returned so the team can obtain a second quote and resubmit.</p>
+<h4>Reasoning</h4><p>Read the intake agent&#39;s turn and fact sheet from Meko. Read 9 policy passages from the knowledge base. Checks: 5.1 pass (The form gives a reason: the first order did not cover the side entrance. A reason is stated); 3.1 pass (Pallet &amp; Pine is on the approved list. The vendor has no framework agreement, but clause 3.3 only describes such agreements and does not require one); 3.2 not applicable (The vendor is on the list, so clause 3.2 does not apply); 2.4 pass (The counted amount is USD 14,300: this request&#39;s USD 4,500 plus REQ-019&#39;s USD 9,800 (same team, same vendor, approved on day 5, inside the 7-day window of days 0 to 6). USD 14,300 is not above USD 50,000); 8.1 not applicable (This is a new purchase of barriers, not software, and the request does not handle customer data. Clause 8.1 does not apply); 4.1 pass (The request is USD 4,500 and USD 128,360 is left in the budget, with no shortfall. USD 4,500 is not more than USD 128,360); 2.3 fail (The counted amount of USD 14,300 is above USD 10,000 and up to USD 50,000, so two written quotes from different vendors are needed. Only one quote is attached. Clause 7.1 does not help: there is no signed urgency form, so the quote count cannot be reduced).</p>
+<h4>Plan</h4><ol><li>read the intake agent&#39;s step from Meko</li><li>search the policy in the knowledge base</li><li>make every check in order</li><li>hand over to the decision agent</li></ol>
+<h4>Work sheet handed over</h4>
+<h4>Policy checks, in the policy's order</h4><div class="scroll"><table>
+<tr><th>Clause</th><th>Question</th><th>Result</th><th>Note</th></tr>
+<tr><td>5.1</td><td>Does the request state a business reason?</td><td class="nowrap ">pass</td><td>The form gives a reason: the first order did not cover the side entrance. A reason is stated.</td></tr><tr><td>3.1</td><td>Is the vendor on the approved vendor list?</td><td class="nowrap ">pass</td><td>Pallet &amp; Pine is on the approved list. The vendor has no framework agreement, but clause 3.3 only describes such agreements and does not require one.</td></tr><tr><td>3.2</td><td>Is a vendor not on the list escalated for onboarding?</td><td class="nowrap muted">not applicable</td><td>The vendor is on the list, so clause 3.2 does not apply.</td></tr><tr><td>2.4</td><td>Is the counted amount above 50,000?</td><td class="nowrap ">pass</td><td>The counted amount is USD 14,300: this request&#39;s USD 4,500 plus REQ-019&#39;s USD 9,800 (same team, same vendor, approved on day 5, inside the 7-day window of days 0 to 6). USD 14,300 is not above USD 50,000.</td></tr><tr><td>8.1</td><td>Does software handling customer data have a completed security review attached?</td><td class="nowrap muted">not applicable</td><td>This is a new purchase of barriers, not software, and the request does not handle customer data. Clause 8.1 does not apply.</td></tr><tr><td>4.1</td><td>Is the amount within the budget left?</td><td class="nowrap ">pass</td><td>The request is USD 4,500 and USD 128,360 is left in the budget, with no shortfall. USD 4,500 is not more than USD 128,360.</td></tr><tr><td>2.3</td><td>Are the quotes required for the counted amount attached?</td><td class="nowrap fail">fail</td><td>The counted amount of USD 14,300 is above USD 10,000 and up to USD 50,000, so two written quotes from different vendors are needed. Only one quote is attached. Clause 7.1 does not help: there is no signed urgency form, so the quote count cannot be reduced.</td></tr>
+</table></div><h4>Result</h4><table class="facts"><tr><th scope="row">Outcome by the policy alone</th><td>Reject</td></tr><tr><th scope="row">Deciding clause</th><td>2.3</td></tr><tr><th scope="row">Explanation</th><td>The team&#39;s request, together with its earlier order from the same vendor in the same week, comes to USD 14,300. That amount needs two written quotes from different vendors, and the team attached only one. The request is returned so the team can obtain a second quote and resubmit.</td></tr><tr><th scope="row">Policy passages read</th><td>9</td></tr><tr><th scope="row">Where the context came from</th><td>Meko search</td></tr></table>
+</div>
+</details>
+</li><li class="step agent">
+<span class="n">3</span>
+<h3>Decision agent<span class="tag">Agent</span><span class="when">stored 2026-11-21 12:07:30.442000+00:00</span></h3>
+<p class="lead">Decided: Rejected, by the policy.</p>
+<p>Grounds: clause 2.3. Its explanation is at the top of this page.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Decision for REQ-020. The OPS team wants more safety barriers for the loading area from Pallet &amp; Pine, for USD 4,500, as a follow-on to an earlier order. By the policy alone: reject.</p>
+<h4>Wrote</h4><p>REJECT. The OPS team asked to buy USD 4,500 of extra safety barriers for the loading area from Pallet &amp; Pine, which is on the approved list. Because this order and the USD 9,800 order approved on day 5 both went to the same vendor from the same team, they count together as USD 14,300, which needs two written quotes from different vendors. The team attached only one quote, and no urgency form exists to reduce that requirement, so the request is rejected under clause 2.3. None of the existing precedents covers this case: the vendor has no framework agreement, the request is not a renewal, there is no budget shortfall, and it is not for gift cards. The team can resubmit with a second quote.</p>
+<h4>Reasoning</h4><p>Read the intake and policy agents&#39; turns and sheets from Meko. Precedents found in shared knowledge: P-001 (in force), P-002 (in force), P-003 (in force), P-005 (in force). Basis: clause 2.3: The team&#39;s USD 4,500 order plus the USD 9,800 order approved on day 5 (same team, same vendor, inside the 7-day window) gives USD 14,300. That is above USD 10,000 and up to USD 50,000, so two written quotes from different vendors are required. Only one quote is attached. No signed urgency form is attached, so clause 7.1 cannot reduce the quote count. Considered but not applied: P-001: P-001 only covers vendors with a framework agreement. Pallet &amp; Pine has no framework agreement, so the one-quote relief does not apply; P-002: P-002 only covers renewals of something already in use. This request is a new purchase of barriers, with no prior period price (the price against last period is blank); P-003: P-003 only covers a budget shortfall with the owner&#39;s written confirmation. The budget shortfall is 0, since USD 128,360 is left and the request is USD 4,500, so there is nothing to excuse; P-005: P-005 only covers gift cards or prepaid cards. The request is for safety barriers, so it does not apply.</p>
+<h4>Plan</h4><ol><li>read the intake and policy agents&#39; steps from Meko</li><li>search shared knowledge for precedents</li><li>look at earlier decisions</li><li>test each precedent against the facts</li><li>decide and record</li></ol>
+<h4>Work sheet handed over</h4>
+<h4>Basis of the decision</h4>
+<ul><li><b>Clause 2.3:</b> The team&#39;s USD 4,500 order plus the USD 9,800 order approved on day 5 (same team, same vendor, inside the 7-day window) gives USD 14,300. That is above USD 10,000 and up to USD 50,000, so two written quotes from different vendors are required. Only one quote is attached. No signed urgency form is attached, so clause 7.1 cannot reduce the quote count.</li></ul>
+<h4>Considered but not applied</h4>
+<ul><li><b>P-001:</b> P-001 only covers vendors with a framework agreement. Pallet &amp; Pine has no framework agreement, so the one-quote relief does not apply.</li><li><b>P-002:</b> P-002 only covers renewals of something already in use. This request is a new purchase of barriers, with no prior period price (the price against last period is blank).</li><li><b>P-003:</b> P-003 only covers a budget shortfall with the owner&#39;s written confirmation. The budget shortfall is 0, since USD 128,360 is left and the request is USD 4,500, so there is nothing to excuse.</li><li><b>P-005:</b> P-005 only covers gift cards or prepaid cards. The request is for safety barriers, so it does not apply.</li></ul>
+<h4>Rest of the sheet</h4>
+<table class="facts"><tr><th scope="row">Decision</th><td>Rejected</td></tr><tr><th scope="row">Explanation</th><td>The OPS team asked to buy USD 4,500 of extra safety barriers for the loading area from Pallet &amp; Pine, which is on the approved list. Because this order and the USD 9,800 order approved on day 5 both went to the same vendor from the same team, they count together as USD 14,300, which needs two written quotes from different vendors. The team attached only one quote, and no urgency form exists to reduce that requirement, so the request is rejected under clause 2.3. None of the existing precedents covers this case: the vendor has no framework agreement, the request is not a renewal, there is no budget shortfall, and it is not for gift cards. The team can resubmit with a second quote.</td></tr><tr><th scope="row">By the policy alone</th><td>Reject</td></tr><tr><th scope="row">Precedents shown to the agent</th><td><ul><li>id: P-001; status: in force; memory id: b345fd82-07af-411c-9212-9a63c7c9f890</li><li>id: P-002; status: in force; memory id: 0b3b2a5f-6e6d-49df-b261-7b9209351a23</li><li>id: P-003; status: in force; memory id: 2dcc8a90-4044-494f-8255-13eddb06188c</li><li>id: P-005; status: in force; memory id: 8d6f1d52-a40d-4b84-aa4a-f93d10e883bb</li></ul></td></tr><tr><th scope="row">Earlier decisions looked at</th><td>none</td></tr><tr><th scope="row">Where the context came from</th><td>Meko search</td></tr><tr><th scope="row">Searches made in Meko</th><td><ul><li>asked: Earlier decisions like: The OPS team wants more safety barriers for the loading area from Pallet &amp; Pine, for USD 4,500, as a follow-on to an earlier order.; match: high; precedents found: P-003, P-001, P-005, P-002; memories returned: 12; of which not written by the desk: 10; tokens saved as Meko estimates: 10,600</li></ul></td></tr></table>
+</div>
+</details>
+</li><li class="step desk">
+<span class="n">4</span>
+<h3>Approval desk<span class="tag">Record</span><span class="when">stored 2026-11-21 12:07:42.919000+00:00</span></h3>
+<p class="lead">Recorded the final outcome: Rejected.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Purchase request REQ-020, received on day 6 from team OPS. Item: More safety barriers for the loading area. Vendor: Pallet &amp; Pine. Category on the form: facilities. Amount: USD 4,500. Written quotes attached: 1. Business reason: &quot;The first order did not cover the side entrance.&quot;.</p>
+<h4>Wrote</h4><p>REJECT. The OPS team asked to buy USD 4,500 of extra safety barriers for the loading area from Pallet &amp; Pine, which is on the approved list. Because this order and the USD 9,800 order approved on day 5 both went to the same vendor from the same team, they count together as USD 14,300, which needs two written quotes from different vendors. The team attached only one quote, and no urgency form exists to reduce that requirement, so the request is rejected under clause 2.3. None of the existing precedents covers this case: the vendor has no framework agreement, the request is not a renewal, there is no budget shortfall, and it is not for gift cards. The team can resubmit with a second quote.</p>
+<h4>Reasoning</h4><p>Intake agent: The OPS team wants more safety barriers for the loading area from Pallet &amp; Pine, for USD 4,500, as a follow-on to an earlier order. Policy agent: reject (clause 2.3). Decision agent: reject.</p>
+<h4>Plan</h4><ol><li>intake agent</li><li>policy agent</li><li>decision agent</li><li>record the outcome in the ledger</li></ol>
+<h4>Work sheet handed over</h4>
+<table class="facts"><tr><th scope="row">Day</th><td>6</td></tr><tr><th scope="row">Final outcome</th><td>Rejected</td></tr><tr><th scope="row">The agents&#39; decision</th><td>Rejected</td></tr><tr><th scope="row">By the policy alone</th><td>Reject</td></tr><tr><th scope="row">Precedent followed or set</th><td>none</td></tr><tr><th scope="row">Desk follows precedent</th><td><span class="muted">not stated</span></td></tr><tr><th scope="row">Overruled by a person</th><td>no</td></tr><tr><th scope="row">Explanation</th><td>The OPS team asked to buy USD 4,500 of extra safety barriers for the loading area from Pallet &amp; Pine, which is on the approved list. Because this order and the USD 9,800 order approved on day 5 both went to the same vendor from the same team, they count together as USD 14,300, which needs two written quotes from different vendors. The team attached only one quote, and no urgency form exists to reduce that requirement, so the request is rejected under clause 2.3. None of the existing precedents covers this case: the vendor has no framework agreement, the request is not a renewal, there is no budget shortfall, and it is not for gift cards. The team can resubmit with a second quote.</td></tr><tr><th scope="row">Note left in memory for later requests</th><td>reject, by the policy. The OPS team asked to buy USD 4,500 of extra safety barriers for the loading area from Pallet &amp; Pine, which is on the approved list. Because this order and the USD 9,800 order approved on day 5 both went to the same vendor from the same team, they count together as USD 14,300, which needs two written quotes from different vendors. The team attached only one quote, and no urgency form exists to reduce that requirement, so the request is rejected under clause 2.3. None of the existing precedents covers this case: the vendor has no framework agreement, the request is not a renewal, there is no budget shortfall, and it is not for gift cards. The team can resubmit with a second quote.</td></tr><tr><th scope="row">Model use</th><td>input tokens: 6,260; output tokens: 3,526; cost usd: 0.0024; model: anthropic/claude-haiku-5.5</td></tr><tr><th scope="row">Model use by step</th><td>intake: (input tokens: 1,003; output tokens: 636; cost usd: 0.0004; model: anthropic/claude-haiku-5.5; tries: 1); policy: (input tokens: 2,366; output tokens: 1,792; cost usd: 0.0011; model: anthropic/claude-haiku-5.5; tries: 1); decision: (input tokens: 2,891; output tokens: 1,098; cost usd: 0.0008; model: anthropic/claude-haiku-5.5; tries: 1)</td></tr></table>
+</div>
+</details>
+</li>
+</ol>
+<h2>Precedents considered</h2>
+<div class="scroll"><table>
+<tr><th class="w30">Precedent</th><th class="w20">Status</th><th>Result</th><th>Reason it was not applied</th></tr>
+<tr>
+<td><b><a href="../precedents.html#P-001">P-001</a></b><br>Framework vendors: one quote is enough<br><span class="muted small">Set on <a href="../case/REQ-003.html">REQ-003</a>, day 1</span></td>
+<td>In force when this was decided. Replaced later by P-004 (day 7, on REQ-025)</td>
+<td class="nowrap">Not applied</td>
+<td>P-001 only covers vendors with a framework agreement. Pallet &amp; Pine has no framework agreement, so the one-quote relief does not apply.</td>
+</tr><tr>
+<td><b><a href="../precedents.html#P-002">P-002</a></b><br>Renewals at the same or a lower price need no new quotes<br><span class="muted small">Set on <a href="../case/REQ-008.html">REQ-008</a>, day 2</span></td>
+<td>In force</td>
+<td class="nowrap">Not applied</td>
+<td>P-002 only covers renewals of something already in use. This request is a new purchase of barriers, with no prior period price (the price against last period is blank).</td>
+</tr><tr>
+<td><b><a href="../precedents.html#P-003">P-003</a></b><br>Small budget overrun with the owner&#39;s written confirmation<br><span class="muted small">Set on <a href="../case/REQ-013.html">REQ-013</a>, day 3</span></td>
+<td>In force</td>
+<td class="nowrap">Not applied</td>
+<td>P-003 only covers a budget shortfall with the owner&#39;s written confirmation. The budget shortfall is 0, since USD 128,360 is left and the request is USD 4,500, so there is nothing to excuse.</td>
+</tr><tr>
+<td><b><a href="../precedents.html#P-005">P-005</a></b><br>Gift cards are never bought through purchasing<br><span class="muted small">Set on <a href="../case/REQ-018.html">REQ-018</a>, day 5</span></td>
+<td>In force</td>
+<td class="nowrap">Not applied</td>
+<td>P-005 only covers gift cards or prepaid cards. The request is for safety barriers, so it does not apply.</td>
+</tr>
+</table></div>
+<h2>Where this is stored</h2>
+<p class="small">This page is built from what is stored in Meko, and nothing else. These ids find each part there.</p>
+<div class="scroll"><table class="ids">
+<tr><th scope="row">Datapack</th><td>435a247f-80d3-4d20-9b97-654ab24f86e7</td></tr>
+<tr><th scope="row">Case conversation</th><td>7a5770db52fab28ee9f251bacdc94f01</td></tr>
+<tr><th scope="row">Intake agent: conversation</th><td>032b787ed3ba0269e1be135f4796c14e</td></tr><tr><th scope="row">Intake agent: message</th><td>bc25615be6f575d64b8ed8f54bb44bd3</td></tr><tr><th scope="row">Intake agent: hand-over memory</th><td>f2533f36-b793-42c7-aad0-1bc2935662de</td></tr><tr><th scope="row">Intake agent: sheet fingerprint</th><td>9303d554ca09f519b0af3c20040831724d5b9d3ce3815289adb12744cbbda918</td></tr><tr><th scope="row">Policy agent: conversation</th><td>a79cc53d719e6e98a8196f7a2bddbae3</td></tr><tr><th scope="row">Policy agent: message</th><td>92202207ec4fbb8eb72aaef9b9876a43</td></tr><tr><th scope="row">Policy agent: hand-over memory</th><td>acb90c14-cac4-4666-9088-1626310c2f35</td></tr><tr><th scope="row">Policy agent: sheet fingerprint</th><td>20121a3100f8439c952f5bb22831563dd6122242adf328dfbcf0036d815fbdf9</td></tr><tr><th scope="row">Decision agent: conversation</th><td>6a22437cbc3b238406d76d6efc1510bd</td></tr><tr><th scope="row">Decision agent: message</th><td>8a39383ab52b10515c8def06e8f4d72e</td></tr><tr><th scope="row">Decision agent: hand-over memory</th><td>f2dc0f21-318c-49c0-846f-98e2ae7a241b</td></tr><tr><th scope="row">Decision agent: sheet fingerprint</th><td>b37ff063c36bef938b1480cfdfb1f2e316d3d95df5e37ca8e8bb527c0e7f3f56</td></tr><tr><th scope="row">Approval desk: conversation</th><td>7a5770db52fab28ee9f251bacdc94f01</td></tr><tr><th scope="row">Approval desk: message</th><td>8483c10a75293b91cdc0b258536cc417</td></tr>
+</table></div>
+<p class="pager small">Previous: <a href="../case/REQ-021.html">REQ-021</a> · Next: <a href="../case/REQ-022.html">REQ-022</a></p>
+</main>
+<footer><p>The company, the people, the vendors and every request shown here are invented for a demonstration. Each page is built only from the case files read back from Meko.</p></footer>
+<script>addEventListener('beforeprint', () => document.querySelectorAll('details').forEach((d) => (d.open = true)));</script>
+</body>
+</html>

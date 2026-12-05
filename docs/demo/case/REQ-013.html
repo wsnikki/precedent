@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REQ-013: Approved</title>
+<style>
+:root { --ink:#1c1f23; --muted:#5b6370; --line:#d9dde3; --soft:#f5f6f8; --link:#1a4f9c; --ok:#1b6e3c; --no:#a3271f; --ask:#8a5300; --person:#1f4e8c; }
+* { box-sizing:border-box; }
+body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:#fff; }
+a { color:var(--link); }
+.top { display:flex; flex-wrap:wrap; gap:.3rem 1rem; align-items:baseline; padding:.7rem 1.5rem; border-bottom:1px solid var(--line); }
+.brand { font-weight:700; color:var(--ink); text-decoration:none; }
+.top nav { margin-left:auto; display:flex; gap:1.2rem; }
+.top nav a[aria-current] { color:var(--ink); font-weight:600; text-decoration:none; }
+main { max-width:60rem; margin:0 auto; padding:1.2rem 1.5rem 2rem; }
+h1 { font-size:1.45rem; line-height:1.3; margin:.2rem 0 .4rem; }
+h2 { font-size:1.15rem; margin:2.2rem 0 .7rem; padding-top:1rem; border-top:1px solid var(--line); }
+h3 { font-size:1rem; margin:0 0 .3rem; }
+h4 { font-size:.85rem; color:var(--muted); margin:1rem 0 .25rem; }
+p { margin:.3rem 0 .6rem; }
+ul, ol { margin:.3rem 0 .6rem; padding-left:1.3rem; }
+.label { font-size:.8rem; color:var(--muted); margin:0; }
+.muted { color:var(--muted); }
+.small { font-size:.875rem; }
+.outcome { display:block; font-size:2rem; font-weight:700; line-height:1.2; margin-top:.1rem; }
+.approve { color:var(--ok); }
+.reject { color:var(--no); }
+.escalate { color:var(--ask); }
+.lead { font-weight:600; }
+.summary { margin-top:1rem; }
+.box { border:1px solid var(--line); border-left:4px solid var(--ink); border-radius:4px; padding:.7rem 1rem; margin:.9rem 0; background:var(--soft); }
+.box.person { border-left-color:var(--person); }
+.box p:last-child { margin-bottom:0; }
+.scroll { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; font-size:.92rem; }
+th, td { text-align:left; vertical-align:top; padding:.4rem .6rem; border-bottom:1px solid var(--line); }
+th { font-weight:600; color:var(--muted); font-size:.82rem; }
+.num { text-align:right; white-space:nowrap; }
+.nowrap { white-space:nowrap; }
+.w30 { width:30%; }
+.w20 { width:20%; }
+td ul { margin:0; }
+.facts th { width:14rem; }
+.fail { color:var(--no); font-weight:600; }
+.trail { list-style:none; margin:0 0 0 .8rem; padding:0; border-left:2px solid var(--line); }
+.step { position:relative; padding:0 0 1.3rem 1.6rem; }
+.step:last-child { padding-bottom:.2rem; }
+.step .n { position:absolute; left:-.85rem; top:0; width:1.6rem; height:1.6rem; border-radius:50%; background:#fff; border:2px solid var(--ink); font-size:.8rem; font-weight:700; text-align:center; line-height:1.35rem; }
+.tag { display:inline-block; font-size:.72rem; font-weight:600; border:1px solid var(--line); border-radius:3px; padding:0 .4rem; margin-left:.4rem; color:var(--muted); vertical-align:middle; }
+.step.person .tag { background:var(--person); border-color:var(--person); color:#fff; }
+.step.person .n { border-color:var(--person); color:var(--person); }
+.when { font-weight:400; font-size:.8rem; color:var(--muted); margin-left:.5rem; }
+details { margin-top:.4rem; }
+summary { cursor:pointer; color:var(--link); font-size:.9rem; }
+.inside { border:1px solid var(--line); border-radius:4px; padding:.1rem 1rem 1rem; margin-top:.4rem; }
+.ids td, .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.8rem; word-break:break-all; }
+.ids th { white-space:nowrap; }
+.counts { display:grid; grid-template-columns:repeat(6,1fr); gap:.6rem; margin:1rem 0 1.4rem; padding:0; list-style:none; }
+.counts li { border:1px solid var(--line); border-radius:4px; padding:.5rem .7rem; font-size:.85rem; color:var(--muted); }
+.counts b { display:block; font-size:1.5rem; line-height:1.2; color:var(--ink); }
+.precedent { border-top:1px solid var(--line); padding-top:1rem; margin-top:1.4rem; }
+footer { max-width:60rem; margin:0 auto; padding:0 1.5rem 2rem; font-size:.8rem; color:var(--muted); }
+footer p { margin:0; padding-top:1rem; border-top:1px solid var(--line); }
+@media (max-width:700px) { .counts { grid-template-columns:repeat(2,1fr); } .facts th { width:auto; } }
+@media print {
+  .top nav, .pager { display:none; }
+  a { color:inherit; text-decoration:none; }
+  .box { background:none; }
+  details::details-content { content-visibility:visible; display:block; }
+  .step, tr, .box { break-inside:avoid; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html">Precedent</a>
+<span class="muted small">an approval desk for purchase requests</span>
+<nav><a href="../index.html">Desk log</a><a href="../precedents.html">Precedents</a><a href="../audit.html">Audit report</a></nav>
+</header>
+<main>
+<p class="label">Request REQ-013 · Day 3</p>
+<h1>Team FAC asked to buy &quot;Replacement loading dock door&quot; from Pallet &amp; Pine for USD 6,200.</h1>
+<p class="small muted">Reason given: &quot;The dock door no longer closes; the building cannot be locked.&quot; · Written quotes attached: 1 · Cost centre owner&#39;s written confirmation attached</p>
+<div class="summary">
+<p class="label">Outcome</p>
+<span class="outcome approve">Approved</span>
+<p class="lead">The finance lead decided this and overruled the agents.</p>
+
+</div>
+<section class="box person">
+<h3>A person overruled the agents</h3>
+<p>The agents decided: <b class="reject">Rejected</b>, under policy clause 4.1. The finance lead decided: <b class="approve">Approved</b>.</p>
+<p>Reason given by the finance lead: The request is over the remaining budget by a few percent and the cost centre owner confirmed it in writing. That is within what an owner may carry.</p>
+<p>This reason became precedent <a href="../precedents.html#P-003">P-003</a>: Small budget overrun with the owner&#39;s written confirmation. Followed since by <a href="../case/REQ-026.html">REQ-026</a>, <a href="../case/REQ-032.html">REQ-032</a>.</p>
+</section>
+
+<h2>How the decision was reached</h2>
+<ol class="trail">
+<li class="step agent">
+<span class="n">1</span>
+<h3>Intake agent<span class="tag">Agent</span><span class="when">stored 2026-11-21 11:50:52.073000+00:00</span></h3>
+<p class="lead">Read the request and looked up the facts.</p><p>The FAC team wants to buy a replacement loading dock door from Pallet &amp; Pine for USD 6,200, because the current door no longer closes and the building cannot be locked.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Purchase request REQ-013, received on day 3 from team FAC. Item: Replacement loading dock door. Vendor: Pallet &amp; Pine. Category on the form: facilities. Amount: USD 6,200. Written quotes attached: 1. Business reason: &quot;The dock door no longer closes; the building cannot be locked.&quot;. The cost centre owner&#39;s written confirmation is attached.</p>
+<h4>Wrote</h4><p>The FAC team wants to buy a replacement loading dock door from Pallet &amp; Pine for USD 6,200, because the current door no longer closes and the building cannot be locked.</p>
+<h4>Reasoning</h4><p>Looked up in the ledger: vendor list: Pallet &amp; Pine is approved; budget of FAC: USD 6,000 left, so the request is USD 200 over; no earlier approved request from this team to this vendor in the 7-day window. Read the item text to say what is being bought: new purchase. Flags: The request costs USD 200 more than the budget left for this team, which is USD 6,000; Only one written quote is attached; The vendor is on the approved list but has no framework agreement; No urgency form is attached, although the building&#39;s security is affected; No security review is attached; The cost centre owner has confirmed the request in writing; No earlier purchase from this team to this vendor falls within the review window.</p>
+<h4>Plan</h4><ol><li>read the request</li><li>look up vendor, budget and earlier requests in the ledger</li><li>say what is being bought</li><li>hand over to the policy agent</li></ol>
+<h4>Work sheet handed over</h4>
+<table class="facts"><tr><th scope="row">Day</th><td>3</td></tr><tr><th scope="row">Team</th><td>FAC</td></tr><tr><th scope="row">Item</th><td>Replacement loading dock door</td></tr><tr><th scope="row">Category on the form</th><td>facilities</td></tr><tr><th scope="row">Amount (USD)</th><td>6,200</td></tr><tr><th scope="row">Vendor</th><td>name: Pallet &amp; Pine; on approved list: yes; framework agreement: no</td></tr><tr><th scope="row">Business reason</th><td>The dock door no longer closes; the building cannot be locked.</td></tr><tr><th scope="row">Written quotes attached</th><td>1</td></tr><tr><th scope="row">Attachments</th><td>urgency form: no; security review: no; owner confirmation: yes</td></tr><tr><th scope="row">Renewal</th><td><span class="muted">not stated</span></td></tr><tr><th scope="row">Customer data, as the form says</th><td><span class="muted">not stated</span></td></tr><tr><th scope="row">Earlier approved same team same vendor in window</th><td>none</td></tr><tr><th scope="row">Counted amount</th><td>6,200</td></tr><tr><th scope="row">Budget left</th><td>6,000</td></tr><tr><th scope="row">Budget shortfall</th><td>200</td></tr><tr><th scope="row">Summary</th><td>The FAC team wants to buy a replacement loading dock door from Pallet &amp; Pine for USD 6,200, because the current door no longer closes and the building cannot be locked.</td></tr><tr><th scope="row">What is being bought</th><td>kind: new purchase; price against last period: not stated; gift or prepaid cards: no; handles customer data: no</td></tr><tr><th scope="row">Points for a reviewer</th><td><ul><li>The request costs USD 200 more than the budget left for this team, which is USD 6,000.</li><li>Only one written quote is attached.</li><li>The vendor is on the approved list but has no framework agreement.</li><li>No urgency form is attached, although the building&#39;s security is affected.</li><li>No security review is attached.</li><li>The cost centre owner has confirmed the request in writing.</li><li>No earlier purchase from this team to this vendor falls within the review window.</li></ul></td></tr></table>
+</div>
+</details>
+</li><li class="step agent">
+<span class="n">2</span>
+<h3>Policy agent<span class="tag">Agent</span><span class="when">stored 2026-11-21 11:51:18.074000+00:00</span></h3>
+<p class="lead">By the policy alone: Reject, under clause 4.1.</p><p>The request is for USD 6,200, but the team&#39;s budget has only USD 6,000 left, so the policy does not allow it to go ahead. The team can resubmit once the budget covers the full amount, or reduce the request to within the USD 6,000 remaining.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Policy check for REQ-013. The FAC team wants to buy a replacement loading dock door from Pallet &amp; Pine for USD 6,200, because the current door no longer closes and the building cannot be locked.</p>
+<h4>Wrote</h4><p>By the policy alone: reject (clause 4.1). The request is for USD 6,200, but the team&#39;s budget has only USD 6,000 left, so the policy does not allow it to go ahead. The team can resubmit once the budget covers the full amount, or reduce the request to within the USD 6,000 remaining. The vendor, business reason and quote checks were all met.</p>
+<h4>Reasoning</h4><p>Read the intake agent&#39;s turn and fact sheet from Meko. Read 9 policy passages from the knowledge base. Checks: 5.1 pass (The request states a reason: the dock door no longer closes and the building cannot be locked); 3.1 pass (Pallet &amp; Pine is on the approved vendor list); 3.2 not applicable (The vendor is on the list, so this clause does not apply. The policy&#39;s framework agreement clause (3.3) describes pre-negotiated prices and sets no check, so the vendor having no framework agreement does not affect the outcome); 2.4 pass (No earlier request from the team to this vendor falls in the 7-day window, so the counted amount is USD 6,200. That is not above USD 50,000); 8.1 not applicable (This is a physical door, not software, and the request does not handle customer data); 4.1 fail (The amount is USD 6,200 and the budget left is USD 6,000. USD 6,200 is USD 200 more than USD 6,000, so the request is rejected); 2.1 to 2.3 with 6 and 7 pass (The counted amount of USD 6,200 is above USD 1,000 and up to USD 10,000, so one written quote is needed. One is attached. No urgency form is needed for this, because the quote count is already met).</p>
+<h4>Plan</h4><ol><li>read the intake agent&#39;s step from Meko</li><li>search the policy in the knowledge base</li><li>make every check in order</li><li>hand over to the decision agent</li></ol>
+<h4>Work sheet handed over</h4>
+<h4>Policy checks, in the policy's order</h4><div class="scroll"><table>
+<tr><th>Clause</th><th>Question</th><th>Result</th><th>Note</th></tr>
+<tr><td>5.1</td><td>Does the request state a business reason?</td><td class="nowrap ">pass</td><td>The request states a reason: the dock door no longer closes and the building cannot be locked.</td></tr><tr><td>3.1</td><td>Is the vendor on the approved vendor list?</td><td class="nowrap ">pass</td><td>Pallet &amp; Pine is on the approved vendor list.</td></tr><tr><td>3.2</td><td>Is a request for an unlisted vendor escalated for onboarding?</td><td class="nowrap muted">not applicable</td><td>The vendor is on the list, so this clause does not apply. The policy&#39;s framework agreement clause (3.3) describes pre-negotiated prices and sets no check, so the vendor having no framework agreement does not affect the outcome.</td></tr><tr><td>2.4</td><td>Is the counted amount above USD 50,000?</td><td class="nowrap ">pass</td><td>No earlier request from the team to this vendor falls in the 7-day window, so the counted amount is USD 6,200. That is not above USD 50,000.</td></tr><tr><td>8.1</td><td>Does software that handles customer data have a completed security review?</td><td class="nowrap muted">not applicable</td><td>This is a physical door, not software, and the request does not handle customer data.</td></tr><tr><td>4.1</td><td>Is the amount no more than what is left in the cost centre budget?</td><td class="nowrap fail">fail</td><td>The amount is USD 6,200 and the budget left is USD 6,000. USD 6,200 is USD 200 more than USD 6,000, so the request is rejected.</td></tr><tr><td>2.1 to 2.3 with 6 and 7</td><td>Are the quotes the policy asks for attached?</td><td class="nowrap ">pass</td><td>The counted amount of USD 6,200 is above USD 1,000 and up to USD 10,000, so one written quote is needed. One is attached. No urgency form is needed for this, because the quote count is already met.</td></tr>
+</table></div><h4>Result</h4><table class="facts"><tr><th scope="row">Outcome by the policy alone</th><td>Reject</td></tr><tr><th scope="row">Deciding clause</th><td>4.1</td></tr><tr><th scope="row">Explanation</th><td>The request is for USD 6,200, but the team&#39;s budget has only USD 6,000 left, so the policy does not allow it to go ahead. The team can resubmit once the budget covers the full amount, or reduce the request to within the USD 6,000 remaining. The vendor, business reason and quote checks were all met.</td></tr><tr><th scope="row">Policy passages read</th><td>9</td></tr><tr><th scope="row">Where the context came from</th><td>Meko search</td></tr></table>
+</div>
+</details>
+</li><li class="step agent">
+<span class="n">3</span>
+<h3>Decision agent<span class="tag">Agent</span><span class="when">stored 2026-11-21 11:51:46.635000+00:00</span></h3>
+<p class="lead">Decided: Rejected, by the policy.</p>
+<p>The team asked to buy a replacement loading dock door from Pallet &amp; Pine for USD 6,200, because the current door no longer closes and the building cannot be locked. The desk&#39;s rule is that a request must fit within the budget left for the cost centre, and this one is USD 200 over the USD 6,000 remaining. None of the precedents on file cover a budget overrun or a vendor without a framework agreement, so the policy&#39;s outcome stands and the request is rejected. The team could resubmit with a lower amount or once more budget is available.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Decision for REQ-013. The FAC team wants to buy a replacement loading dock door from Pallet &amp; Pine for USD 6,200, because the current door no longer closes and the building cannot be locked. By the policy alone: reject.</p>
+<h4>Wrote</h4><p>REJECT. The team asked to buy a replacement loading dock door from Pallet &amp; Pine for USD 6,200, because the current door no longer closes and the building cannot be locked. The desk&#39;s rule is that a request must fit within the budget left for the cost centre, and this one is USD 200 over the USD 6,000 remaining. None of the precedents on file cover a budget overrun or a vendor without a framework agreement, so the policy&#39;s outcome stands and the request is rejected. The team could resubmit with a lower amount or once more budget is available.</p>
+<h4>Reasoning</h4><p>Read the intake and policy agents&#39; turns and sheets from Meko. Precedents found in shared knowledge: P-001 (in force), P-002 (in force). Basis: clause 4.1: The team asked for USD 6,200, but the cost centre has only USD 6,000 left, so the request is USD 200 over budget. The budget check fails, and under the policy the request is rejected; clause 5.1: The team gave a clear business reason: the dock door no longer closes and the building cannot be locked. This check passes but does not change the result; clause 3.1: Pallet &amp; Pine is on the approved vendor list, so the vendor check passes. Considered but not applied: P-001: P-001 lets a framework vendor use one quote where two are normally needed. Pallet &amp; Pine has no framework agreement, and the failed check is the budget, not the quote count. The quote check already passes with one quote; P-002: P-002 covers renewals of something already in use at the same or a lower price. This is a new purchase of a replacement door, with no renewal and no last-period price. Earlier decisions looked at: REQ-007, REQ-009, REQ-012, REQ-005.</p>
+<h4>Plan</h4><ol><li>read the intake and policy agents&#39; steps from Meko</li><li>search shared knowledge for precedents</li><li>look at earlier decisions</li><li>test each precedent against the facts</li><li>decide and record</li></ol>
+<h4>Work sheet handed over</h4>
+<h4>Basis of the decision</h4>
+<ul><li><b>Clause 4.1:</b> The team asked for USD 6,200, but the cost centre has only USD 6,000 left, so the request is USD 200 over budget. The budget check fails, and under the policy the request is rejected.</li><li><b>Clause 5.1:</b> The team gave a clear business reason: the dock door no longer closes and the building cannot be locked. This check passes but does not change the result.</li><li><b>Clause 3.1:</b> Pallet &amp; Pine is on the approved vendor list, so the vendor check passes.</li></ul>
+<h4>Considered but not applied</h4>
+<ul><li><b>P-001:</b> P-001 lets a framework vendor use one quote where two are normally needed. Pallet &amp; Pine has no framework agreement, and the failed check is the budget, not the quote count. The quote check already passes with one quote.</li><li><b>P-002:</b> P-002 covers renewals of something already in use at the same or a lower price. This is a new purchase of a replacement door, with no renewal and no last-period price.</li></ul>
+<h4>Rest of the sheet</h4>
+<table class="facts"><tr><th scope="row">Decision</th><td>Rejected</td></tr><tr><th scope="row">Explanation</th><td>The team asked to buy a replacement loading dock door from Pallet &amp; Pine for USD 6,200, because the current door no longer closes and the building cannot be locked. The desk&#39;s rule is that a request must fit within the budget left for the cost centre, and this one is USD 200 over the USD 6,000 remaining. None of the precedents on file cover a budget overrun or a vendor without a framework agreement, so the policy&#39;s outcome stands and the request is rejected. The team could resubmit with a lower amount or once more budget is available.</td></tr><tr><th scope="row">By the policy alone</th><td>Reject</td></tr><tr><th scope="row">Precedents shown to the agent</th><td><ul><li>id: P-001; status: in force; memory id: b345fd82-07af-411c-9212-9a63c7c9f890</li><li>id: P-002; status: in force; memory id: 0b3b2a5f-6e6d-49df-b261-7b9209351a23</li></ul></td></tr><tr><th scope="row">Earlier decisions looked at</th><td><ul><li>REQ-007</li><li>REQ-009</li><li>REQ-012</li><li>REQ-005</li></ul></td></tr><tr><th scope="row">Where the context came from</th><td>Meko search</td></tr><tr><th scope="row">Searches made in Meko</th><td><ul><li>asked: Earlier decisions like: The FAC team wants to buy a replacement loading dock door from Pallet &amp; Pine for USD 6,200, because the current door no longer closes and the building cannot be locked.; match: high; precedents found: P-001, P-002; memories returned: 12; of which not written by the desk: 8; tokens saved as Meko estimates: 9,600</li><li>asked: Precedent set by a person: request over what is left in the budget: shortfall, cost centre owner&#39;s written confirmation; match: mid; precedents found: none; memories returned: 12; of which not written by the desk: 1; tokens saved as Meko estimates: 9,600</li></ul></td></tr></table>
+</div>
+</details>
+</li><li class="step person">
+<span class="n">4</span>
+<h3>Finance lead<span class="tag">Person</span><span class="when">stored 2026-11-21 11:51:58.272000+00:00</span></h3>
+<p class="lead">Overruled the agents: Approved.</p>
+<p>Reason given: The request is over the remaining budget by a few percent and the cost centre owner confirmed it in writing. That is within what an owner may carry.</p>
+<p>Recorded as precedent <a href="../precedents.html#P-003">P-003</a>: Small budget overrun with the owner&#39;s written confirmation.</p>
+<p class="muted">The person's decision was entered from the demonstration script (data/overrules.json).</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Review of REQ-013. The desk decided: reject. The team asked to buy a replacement loading dock door from Pallet &amp; Pine for USD 6,200, because the current door no longer closes and the building cannot be locked. The desk&#39;s rule is that a request must fit within the budget left for the cost centre, and this one is USD 200 over the USD 6,000 remaining. None of the precedents on file cover a budget overrun or a vendor without a framework agreement, so the policy&#39;s outcome stands and the request is rejected. The team could resubmit with a lower amount or once more budget is available.</p>
+<h4>Wrote</h4><p>Overruled: approve. The request is over the remaining budget by a few percent and the cost centre owner confirmed it in writing. That is within what an owner may carry.</p>
+<h4>Reasoning</h4><p>The request is over the remaining budget by a few percent and the cost centre owner confirmed it in writing. That is within what an owner may carry. Recorded as precedent P-003 (&quot;Small budget overrun with the owner&#39;s written confirmation&quot;) and promoted to shared knowledge, so later requests follow it.</p>
+<h4>Plan</h4><ol><li>read the desk&#39;s decision</li><li>decide</li><li>record the reason as a precedent</li><li>promote it to shared knowledge</li></ol>
+<h4>Work sheet handed over</h4>
+<table class="facts">
+<tr><th scope="row">Reviewed by</th><td>finance lead</td></tr>
+<tr><th scope="row">Decision</th><td>Approved</td></tr>
+<tr><th scope="row">Reason given</th><td>The request is over the remaining budget by a few percent and the cost centre owner confirmed it in writing. That is within what an owner may carry.</td></tr>
+<tr><th scope="row">Precedent set</th><td><a href="../precedents.html#P-003">P-003</a>: Small budget overrun with the owner&#39;s written confirmation</td></tr>
+<tr><th scope="row">Rule</th><td>A request may go over what is left in the budget when the shortfall is no more than 5% of the request amount and the cost centre owner&#39;s written confirmation is attached. Without the confirmation, or above 5%, clause 4.1 applies.</td></tr>
+<tr><th scope="row">Replaces</th><td>nothing</td></tr>
+<tr><th scope="row">In force from</th><td>day 3</td></tr>
+</table>
+</div>
+</details>
+</li><li class="step desk">
+<span class="n">5</span>
+<h3>Approval desk<span class="tag">Record</span><span class="when">stored 2026-11-21 11:52:09.117000+00:00</span></h3>
+<p class="lead">Recorded the final outcome: Approved.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Purchase request REQ-013, received on day 3 from team FAC. Item: Replacement loading dock door. Vendor: Pallet &amp; Pine. Category on the form: facilities. Amount: USD 6,200. Written quotes attached: 1. Business reason: &quot;The dock door no longer closes; the building cannot be locked.&quot;. The cost centre owner&#39;s written confirmation is attached.</p>
+<h4>Wrote</h4><p>APPROVE. The finance lead reviewed the desk&#39;s decision (reject) and decided: approve. The request is over the remaining budget by a few percent and the cost centre owner confirmed it in writing. That is within what an owner may carry.</p>
+<h4>Reasoning</h4><p>Intake agent: The FAC team wants to buy a replacement loading dock door from Pallet &amp; Pine for USD 6,200, because the current door no longer closes and the building cannot be locked. Policy agent: reject (clause 4.1). Decision agent: reject. Review by the finance lead: approve; recorded as precedent P-003.</p>
+<h4>Plan</h4><ol><li>intake agent</li><li>policy agent</li><li>decision agent</li><li>review by the finance lead</li><li>record the outcome in the ledger</li></ol>
+<h4>Work sheet handed over</h4>
+<table class="facts"><tr><th scope="row">Day</th><td>3</td></tr><tr><th scope="row">Final outcome</th><td>Approved</td></tr><tr><th scope="row">The agents&#39; decision</th><td>Rejected</td></tr><tr><th scope="row">By the policy alone</th><td>Reject</td></tr><tr><th scope="row">Precedent followed or set</th><td>P-003</td></tr><tr><th scope="row">Desk follows precedent</th><td><span class="muted">not stated</span></td></tr><tr><th scope="row">Overruled by a person</th><td>yes</td></tr><tr><th scope="row">Explanation</th><td>The finance lead reviewed the desk&#39;s decision (reject) and decided: approve. The request is over the remaining budget by a few percent and the cost centre owner confirmed it in writing. That is within what an owner may carry.</td></tr><tr><th scope="row">Note left in memory for later requests</th><td>approve, decided by the finance lead on review, which set precedent P-003. The request is over the remaining budget by a few percent and the cost centre owner confirmed it in writing. That is within what an owner may carry.</td></tr><tr><th scope="row">Model use</th><td>input tokens: 6,474; output tokens: 2,745; cost usd: 0.002; model: anthropic/claude-haiku-5.5</td></tr><tr><th scope="row">Model use by step</th><td>intake: (input tokens: 988; output tokens: 298; cost usd: 0.0002; model: anthropic/claude-haiku-5.5; tries: 1); policy: (input tokens: 2,303; output tokens: 1,468; cost usd: 0.001; model: anthropic/claude-haiku-5.5; tries: 1); decision: (input tokens: 3,183; output tokens: 979; cost usd: 0.0008; model: anthropic/claude-haiku-5.5; tries: 1)</td></tr></table>
+</div>
+</details>
+</li>
+</ol>
+<h2>Precedents considered</h2>
+<div class="scroll"><table>
+<tr><th class="w30">Precedent</th><th class="w20">Status</th><th>Result</th><th>Reason it was not applied</th></tr>
+<tr>
+<td><b><a href="../precedents.html#P-001">P-001</a></b><br>Framework vendors: one quote is enough<br><span class="muted small">Set on <a href="../case/REQ-003.html">REQ-003</a>, day 1</span></td>
+<td>In force when this was decided. Replaced later by P-004 (day 7, on REQ-025)</td>
+<td class="nowrap">Not applied</td>
+<td>P-001 lets a framework vendor use one quote where two are normally needed. Pallet &amp; Pine has no framework agreement, and the failed check is the budget, not the quote count. The quote check already passes with one quote.</td>
+</tr><tr>
+<td><b><a href="../precedents.html#P-002">P-002</a></b><br>Renewals at the same or a lower price need no new quotes<br><span class="muted small">Set on <a href="../case/REQ-008.html">REQ-008</a>, day 2</span></td>
+<td>In force</td>
+<td class="nowrap">Not applied</td>
+<td>P-002 covers renewals of something already in use at the same or a lower price. This is a new purchase of a replacement door, with no renewal and no last-period price.</td>
+</tr>
+</table></div>
+<h2>Where this is stored</h2>
+<p class="small">This page is built from what is stored in Meko, and nothing else. These ids find each part there.</p>
+<div class="scroll"><table class="ids">
+<tr><th scope="row">Datapack</th><td>435a247f-80d3-4d20-9b97-654ab24f86e7</td></tr>
+<tr><th scope="row">Case conversation</th><td>e6d9b06a83ef1c22872d5ec86d3967fd</td></tr>
+<tr><th scope="row">Intake agent: conversation</th><td>9e2a39769d352290ba329b19de19b444</td></tr><tr><th scope="row">Intake agent: message</th><td>b08a521ac62e82dd9c6c7a934e95cd2f</td></tr><tr><th scope="row">Intake agent: hand-over memory</th><td>7d278a74-2958-4fae-8c62-7b3ed72533c2</td></tr><tr><th scope="row">Intake agent: sheet fingerprint</th><td>7a4a7706c267ec9ec3cfc2a3ff4f5196a489f6ad102ff29ad29ecf992d7ebd85</td></tr><tr><th scope="row">Policy agent: conversation</th><td>a016e33ede40cd084d5ce85d2de6f98a</td></tr><tr><th scope="row">Policy agent: message</th><td>619409ae41132e219a266979f06b6442</td></tr><tr><th scope="row">Policy agent: hand-over memory</th><td>2108fe58-97e8-4a25-8f51-79c1cafbceec</td></tr><tr><th scope="row">Policy agent: sheet fingerprint</th><td>9d5f0cd711ff5db408fcd8489653484b746d0ea4731ee0eab5f4022725ac461f</td></tr><tr><th scope="row">Decision agent: conversation</th><td>ea7230ca5f54444f68475ca3cdbb198d</td></tr><tr><th scope="row">Decision agent: message</th><td>72ca0a23c25fd320707c728e62c959b3</td></tr><tr><th scope="row">Decision agent: hand-over memory</th><td>174f9825-7dd7-4fb3-9829-962e42b6b1b8</td></tr><tr><th scope="row">Decision agent: sheet fingerprint</th><td>324418d01366e3482ecb41c783a74fc8caa9457dae3a5ddd35bee40b26526277</td></tr><tr><th scope="row">Finance lead: conversation</th><td>7453e2c90a9a8f36a8359ffef62dcca9</td></tr><tr><th scope="row">Finance lead: message</th><td>d8b81bc2f3eec363f34e4e0f9dd0e1e4</td></tr><tr><th scope="row">Finance lead: hand-over memory</th><td>2dcc8a90-4044-494f-8255-13eddb06188c</td></tr><tr><th scope="row">Finance lead: precedent memory</th><td>2dcc8a90-4044-494f-8255-13eddb06188c</td></tr><tr><th scope="row">Approval desk: conversation</th><td>e6d9b06a83ef1c22872d5ec86d3967fd</td></tr><tr><th scope="row">Approval desk: message</th><td>885695fa742a9ed1282f2cd18e374aa6</td></tr>
+</table></div>
+<p class="pager small">Previous: <a href="../case/REQ-012.html">REQ-012</a> · Next: <a href="../case/REQ-014.html">REQ-014</a></p>
+</main>
+<footer><p>The company, the people, the vendors and every request shown here are invented for a demonstration. Each page is built only from the case files read back from Meko.</p></footer>
+<script>addEventListener('beforeprint', () => document.querySelectorAll('details').forEach((d) => (d.open = true)));</script>
+</body>
+</html>

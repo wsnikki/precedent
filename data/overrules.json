@@ -1,0 +1,65 @@
+{
+  "note": "Invented. What the finance lead decides when she reviews an agent decision, and the precedent each overrule creates.",
+  "overrules": [
+    {
+      "request": "REQ-003",
+      "by": "finance lead",
+      "decision": "approve",
+      "reason": "Northwind Devices is a framework vendor. Its prices were negotiated for the year, so a second quote adds nothing.",
+      "precedent": {
+        "id": "P-001",
+        "title": "Framework vendors: one quote is enough",
+        "rule": "A request to a vendor with a framework agreement needs only one written quote where clause 2.3 asks for two. Every other clause still applies.",
+        "replaces": null
+      }
+    },
+    {
+      "request": "REQ-008",
+      "by": "finance lead",
+      "decision": "approve",
+      "reason": "This is a renewal of software already in use, at last year's price. Asking for new quotes for an unchanged renewal wastes everyone's time.",
+      "precedent": {
+        "id": "P-002",
+        "title": "Renewals at the same or a lower price need no new quotes",
+        "rule": "A renewal of something already in use, priced the same as or lower than the last period, needs no quotes. A renewal at a higher price follows clause 2 as a new purchase.",
+        "replaces": null
+      }
+    },
+    {
+      "request": "REQ-013",
+      "by": "finance lead",
+      "decision": "approve",
+      "reason": "The request is over the remaining budget by a few percent and the cost centre owner confirmed it in writing. That is within what an owner may carry.",
+      "precedent": {
+        "id": "P-003",
+        "title": "Small budget overrun with the owner's written confirmation",
+        "rule": "A request may go over what is left in the budget when the shortfall is no more than 5% of the request amount and the cost centre owner's written confirmation is attached. Without the confirmation, or above 5%, clause 4.1 applies.",
+        "replaces": null
+      }
+    },
+    {
+      "request": "REQ-018",
+      "by": "finance lead",
+      "decision": "reject",
+      "reason": "Gift cards are the same as cash. They are never bought through purchasing, whatever the amount; staff rewards go through payroll.",
+      "precedent": {
+        "id": "P-005",
+        "title": "Gift cards are never bought through purchasing",
+        "rule": "A request for gift cards or prepaid cards is rejected whatever the amount and whoever the vendor. Branded goods and printed items are not gift cards.",
+        "replaces": null
+      }
+    },
+    {
+      "request": "REQ-025",
+      "by": "finance lead",
+      "decision": "reject",
+      "reason": "The audit found single-quote framework purchases growing too large. From today the framework exception stops at 25,000.",
+      "precedent": {
+        "id": "P-004",
+        "title": "Framework vendors: one quote is enough, up to 25,000",
+        "rule": "A request to a vendor with a framework agreement needs only one written quote where clause 2.3 asks for two, when the counted amount is 25,000 or less. Above 25,000, clause 2.3 applies in full.",
+        "replaces": "P-001"
+      }
+    }
+  ]
+}

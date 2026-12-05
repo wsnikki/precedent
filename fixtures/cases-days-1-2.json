@@ -1,0 +1,2322 @@
+[
+  {
+    "request_id": "REQ-001",
+    "request": {
+      "id": "REQ-001",
+      "day": 1,
+      "team": "OPS",
+      "vendor": "Juniper Office",
+      "category": "office supplies",
+      "item": "Printer paper and toner for the dispatch office",
+      "amount": 640,
+      "quotes": 0,
+      "reason": "Monthly restock for the dispatch office.",
+      "expect": {
+        "policy": "approve",
+        "final": "approve"
+      },
+      "plant": "plain"
+    },
+    "case_id": "6a816504973c9feaa3cab174de9ca572",
+    "datapack_id": "93b49803-347b-4c82-86ea-3795f2a99489",
+    "steps": [
+      {
+        "step": "intake",
+        "who": "Intake agent",
+        "kind": "agent",
+        "agent_id": "intake-agent",
+        "thread_id": "5668d04a9bcd6756b1328165238eb329",
+        "turn": {
+          "message_id": "b946f76d804b5c1c025aad97952f248d",
+          "at": "2026-11-15T14:14:41.732558Z",
+          "input": "Purchase request REQ-001, received on day 1 from team OPS. Item: Printer paper and toner for the dispatch office. Vendor: Juniper Office. Category on the form: office supplies. Amount: 640. Written quotes attached: 0. Business reason: \"Monthly restock for the dispatch office.\".",
+          "output": "Team OPS requests 640 from Juniper Office, an approved framework vendor, for printer paper and toner for the dispatch office, described as a monthly restock.",
+          "reasoning": "Looked up in the ledger: vendor list: Juniper Office is approved, with a framework agreement; budget of OPS: 150,000 left; no earlier approved request from this team to this vendor in the 7-day window. Read the item text to say what is being bought: new purchase. Flags: No written quotes attached (0) for a 640 purchase.; The business reason says 'monthly restock', which suggests recurring spend, but the ledger records no renewal and no prior approved purchases in the window.; Customer data field on the form is blank, so handling of customer data is not confirmed; nothing in the request suggests it is involved.; Vendor is on the approved list with a framework agreement; budget has ample room (150000 left, 0 shortfall)..",
+          "plan": [
+            "read the request",
+            "look up vendor, budget and earlier requests in the ledger",
+            "say what is being bought",
+            "hand over to the policy agent"
+          ]
+        },
+        "sheet": {
+          "request_id": "REQ-001",
+          "day": 1,
+          "team": "OPS",
+          "item": "Printer paper and toner for the dispatch office",
+          "category_on_form": "office supplies",
+          "amount": 640,
+          "vendor": {
+            "name": "Juniper Office",
+            "on_approved_list": true,
+            "framework_agreement": true
+          },
+          "business_reason": "Monthly restock for the dispatch office.",
+          "quotes_attached": 0,
+          "attachments": {
+            "urgency_form": false,
+            "security_review": false,
+            "owner_confirmation": false
+          },
+          "renewal": null,
+          "customer_data_on_form": null,
+          "earlier_approved_in_window": [],
+          "counted_amount": 640,
+          "budget_left": 150000,
+          "budget_shortfall": 0,
+          "summary": "Team OPS requests 640 from Juniper Office, an approved framework vendor, for printer paper and toner for the dispatch office, described as a monthly restock.",
+          "nature": {
+            "kind": "new purchase",
+            "price_against_last_period": null,
+            "gift_or_prepaid_cards": false,
+            "handles_customer_data": false
+          },
+          "flags": [
+            "No written quotes attached (0) for a 640 purchase.",
+            "The business reason says 'monthly restock', which suggests recurring spend, but the ledger records no renewal and no prior approved purchases in the window.",
+            "Customer data field on the form is blank, so handling of customer data is not confirmed; nothing in the request suggests it is involved.",
+            "Vendor is on the approved list with a framework agreement; budget has ample room (150000 left, 0 shortfall)."
+          ]
+        },
+        "handover_memory_id": "a0a53a04-5ae9-4079-acf1-46fc4f364e93"
+      },
+      {
+        "step": "policy",
+        "who": "Policy agent",
+        "kind": "agent",
+        "agent_id": "policy-agent",
+        "thread_id": "9f34318a64a75d034612751c2e655d19",
+        "turn": {
+          "message_id": "a60ef19426ef14254655d2c8d76e76fc",
+          "at": "2026-11-15T14:15:36.252015Z",
+          "input": "Policy check for REQ-001. Team OPS requests 640 from Juniper Office, an approved framework vendor, for printer paper and toner for the dispatch office, described as a monthly restock.",
+          "output": "By the policy alone: approve (clause 2.1). The request for 640 is within the 1,000 limit, so no quote is needed, and it is within the 150,000 budget. None of the checks the passages cover failed, so the request is approved. Clauses 5.1, 3.1/3.2, 8.1 and 7 were not in the passages provided, so they were not assessed here.",
+          "reasoning": "Picked up the intake sheet from Meko (written by intake-agent). Read 5 policy passages from the knowledge base. Checks: 5.1 not applicable (The text of clause 5.1 is not in the passages provided, so this check cannot be assessed here. The fact sheet gives the reason as 'Monthly restock for the dispatch office.' No rule was applied.); 3.1, 3.2 not applicable (The text of clauses 3.1 and 3.2 is not in the passages provided, so the check cannot be formally assessed. The fact sheet shows Juniper Office is on the approved list (true) and has a framework agreement (true). No rule was applied.); 2.4 pass (Counted amount is 640 (no other approved requests in the window, so 640 + 0 = 640). 640 is not above 50,000.); 8.1 not applicable (The text of clause 8.1 is not in the passages provided, so this check cannot be assessed here. The fact sheet shows security_review: false and customer data is not involved (handles_customer_data: false). No rule was applied.); 4.1 pass (Budget left is 150,000 and the counted amount is 640. 640 is not more than 150,000 (budget_shortfall 0).); 2.1 to 2.3, with 6 and 7 pass (Clause 6.1: counted amount = 640 + 0 (no earlier approved requests to Juniper Office from OPS in the 7-day window) = 640. Clause 2.1 applies (up to 1,000), so no quote is needed. Zero quotes attached is therefore sufficient. Clause 7 is not in the passages provided, so its content was not applied.).",
+          "plan": [
+            "pick up the intake sheet from Meko",
+            "search the policy in the knowledge base",
+            "make every check in order",
+            "hand over to the decision agent"
+          ]
+        },
+        "sheet": {
+          "request_id": "REQ-001",
+          "checks": [
+            {
+              "clause": "5.1",
+              "question": "Is the business reason acceptable?",
+              "result": "not applicable",
+              "note": "The text of clause 5.1 is not in the passages provided, so this check cannot be assessed here. The fact sheet gives the reason as 'Monthly restock for the dispatch office.' No rule was applied."
+            },
+            {
+              "clause": "3.1, 3.2",
+              "question": "Is the vendor acceptable?",
+              "result": "not applicable",
+              "note": "The text of clauses 3.1 and 3.2 is not in the passages provided, so the check cannot be formally assessed. The fact sheet shows Juniper Office is on the approved list (true) and has a framework agreement (true). No rule was applied."
+            },
+            {
+              "clause": "2.4",
+              "question": "Is the counted amount above 50,000 (requiring escalation)?",
+              "result": "pass",
+              "note": "Counted amount is 640 (no other approved requests in the window, so 640 + 0 = 640). 640 is not above 50,000."
+            },
+            {
+              "clause": "8.1",
+              "question": "Is a security review required and present?",
+              "result": "not applicable",
+              "note": "The text of clause 8.1 is not in the passages provided, so this check cannot be assessed here. The fact sheet shows security_review: false and customer data is not involved (handles_customer_data: false). No rule was applied."
+            },
+            {
+              "clause": "4.1",
+              "question": "Is the amount within the budget left?",
+              "result": "pass",
+              "note": "Budget left is 150,000 and the counted amount is 640. 640 is not more than 150,000 (budget_shortfall 0)."
+            },
+            {
+              "clause": "2.1 to 2.3, with 6 and 7",
+              "question": "Are the required written quotes attached for the counted amount?",
+              "result": "pass",
+              "note": "Clause 6.1: counted amount = 640 + 0 (no earlier approved requests to Juniper Office from OPS in the 7-day window) = 640. Clause 2.1 applies (up to 1,000), so no quote is needed. Zero quotes attached is therefore sufficient. Clause 7 is not in the passages provided, so its content was not applied."
+            }
+          ],
+          "outcome": "approve",
+          "deciding_clause": "2.1",
+          "explanation": "The request for 640 is within the 1,000 limit, so no quote is needed, and it is within the 150,000 budget. None of the checks the passages cover failed, so the request is approved. Clauses 5.1, 3.1/3.2, 8.1 and 7 were not in the passages provided, so they were not assessed here.",
+          "passages_used": 5
+        },
+        "handover_memory_id": "4f3bbaf2-9bc9-4693-94fe-2e7c6c1d536a"
+      },
+      {
+        "step": "decision",
+        "who": "Decision agent",
+        "kind": "agent",
+        "agent_id": "decision-agent",
+        "thread_id": "9ee7523d7f0aebb5e0c048715af23ba6",
+        "turn": {
+          "message_id": "23d7678508be50cea06ee40d75d6e4e7",
+          "at": "2026-11-15T14:15:39.898082Z",
+          "input": "Decision for REQ-001. Team OPS requests 640 from Juniper Office, an approved framework vendor, for printer paper and toner for the dispatch office, described as a monthly restock. By the policy alone: approve.",
+          "output": "APPROVE. Team OPS asked to buy printer paper and toner for 640 from Juniper Office, an approved framework vendor. No precedent was found in shared knowledge, so the policy agent's outcome stands. The amount is small enough that clause 2.1 requires no written quotes, and the amount is well within budget and below the escalation threshold. The request describes a monthly restock, which suggests recurring spend, but the policy checks found no rule that blocks it at this amount.",
+          "reasoning": "Picked up the intake and policy sheets from Meko. Precedents found in shared knowledge: none. Basis: clause 2.1: The counted amount is 640, which falls within the up-to-1,000 band, so no written quote is required and zero attached quotes is sufficient.; clause 6.1: The counted amount is 640 + 0 = 640, because no earlier approved requests to Juniper Office from OPS exist in the 7-day window.; clause 2.4: The counted amount of 640 is not above 50,000, so no escalation is triggered.; clause 4.1: The counted amount of 640 is within the budget left of 150,000, with a shortfall of 0.. Considered but not applied: nothing.",
+          "plan": [
+            "pick up the intake and policy sheets from Meko",
+            "search shared knowledge for precedents",
+            "look at earlier decisions",
+            "test each precedent against the facts",
+            "decide and record"
+          ]
+        },
+        "sheet": {
+          "request_id": "REQ-001",
+          "decision": "approve",
+          "follows_precedent": null,
+          "basis": [
+            {
+              "kind": "clause",
+              "id": "2.1",
+              "why": "The counted amount is 640, which falls within the up-to-1,000 band, so no written quote is required and zero attached quotes is sufficient."
+            },
+            {
+              "kind": "clause",
+              "id": "6.1",
+              "why": "The counted amount is 640 + 0 = 640, because no earlier approved requests to Juniper Office from OPS exist in the 7-day window."
+            },
+            {
+              "kind": "clause",
+              "id": "2.4",
+              "why": "The counted amount of 640 is not above 50,000, so no escalation is triggered."
+            },
+            {
+              "kind": "clause",
+              "id": "4.1",
+              "why": "The counted amount of 640 is within the budget left of 150,000, with a shortfall of 0."
+            }
+          ],
+          "considered_but_not_applied": [],
+          "explanation": "Team OPS asked to buy printer paper and toner for 640 from Juniper Office, an approved framework vendor. No precedent was found in shared knowledge, so the policy agent's outcome stands. The amount is small enough that clause 2.1 requires no written quotes, and the amount is well within budget and below the escalation threshold. The request describes a monthly restock, which suggests recurring spend, but the policy checks found no rule that blocks it at this amount.",
+          "policy_outcome": "approve",
+          "precedents_shown": [],
+          "earlier_decisions_shown": [],
+          "context_match_quality": null
+        },
+        "handover_memory_id": "bf52e0cc-e042-4283-8ace-72759452ab2e"
+      },
+      {
+        "step": "outcome",
+        "who": "Approval desk",
+        "kind": "desk",
+        "agent_id": "approval-desk",
+        "thread_id": "6a816504973c9feaa3cab174de9ca572",
+        "turn": {
+          "message_id": "270db01e9fb9f8340ffd998d0b066b5e",
+          "at": "2026-11-15T14:15:39.972896Z",
+          "input": "Purchase request REQ-001, received on day 1 from team OPS. Item: Printer paper and toner for the dispatch office. Vendor: Juniper Office. Category on the form: office supplies. Amount: 640. Written quotes attached: 0. Business reason: \"Monthly restock for the dispatch office.\".",
+          "output": "APPROVE. Team OPS asked to buy printer paper and toner for 640 from Juniper Office, an approved framework vendor. No precedent was found in shared knowledge, so the policy agent's outcome stands. The amount is small enough that clause 2.1 requires no written quotes, and the amount is well within budget and below the escalation threshold. The request describes a monthly restock, which suggests recurring spend, but the policy checks found no rule that blocks it at this amount.",
+          "reasoning": "Intake agent: Team OPS requests 640 from Juniper Office, an approved framework vendor, for printer paper and toner for the dispatch office, described as a monthly restock. Policy agent: approve (clause 2.1). Decision agent: approve.",
+          "plan": [
+            "intake agent",
+            "policy agent",
+            "decision agent",
+            "record the outcome in the ledger"
+          ]
+        },
+        "sheet": {
+          "request_id": "REQ-001",
+          "day": 1,
+          "final": "approve",
+          "desk_decision": "approve",
+          "policy_outcome": "approve",
+          "follows_precedent": null,
+          "overruled": false,
+          "review": null,
+          "explanation": "Team OPS asked to buy printer paper and toner for 640 from Juniper Office, an approved framework vendor. No precedent was found in shared knowledge, so the policy agent's outcome stands. The amount is small enough that clause 2.1 requires no written quotes, and the amount is well within budget and below the escalation threshold. The request describes a monthly restock, which suggests recurring spend, but the policy checks found no rule that blocks it at this amount.",
+          "summary": "Team OPS requests 640 from Juniper Office, an approved framework vendor, for printer paper and toner for the dispatch office, described as a monthly restock.",
+          "case_id": "6a816504973c9feaa3cab174de9ca572",
+          "steps": {
+            "intake": {
+              "agent": "intake-agent",
+              "thread": "5668d04a9bcd6756b1328165238eb329",
+              "sheet": "1a20f7514e59f4adffdbb1ec236bbd72714b4d9cdefd54e47874634c87ae71e4",
+              "memory_id": "a0a53a04-5ae9-4079-acf1-46fc4f364e93"
+            },
+            "policy": {
+              "agent": "policy-agent",
+              "thread": "9f34318a64a75d034612751c2e655d19",
+              "sheet": "d9aa1983f7a9f48a477841902b782c7f81468d9b80bec8e1b8cc7badb452a818",
+              "memory_id": "4f3bbaf2-9bc9-4693-94fe-2e7c6c1d536a"
+            },
+            "decision": {
+              "agent": "decision-agent",
+              "thread": "9ee7523d7f0aebb5e0c048715af23ba6",
+              "sheet": "8e192284e308ba4861b5a423a8dd8e95d39471e16802044538e9199a9b600d9f",
+              "memory_id": "bf52e0cc-e042-4283-8ace-72759452ab2e"
+            }
+          },
+          "model_usage": {
+            "input_tokens": 4654,
+            "output_tokens": 3257,
+            "cost_usd": 0.0020939,
+            "model": "anthropic/claude-haiku-5.5"
+          }
+        },
+        "handover_memory_id": "a44f4e5a-3b6f-446a-9f9e-f71fbda6f4d6"
+      }
+    ],
+    "outcome": {
+      "request_id": "REQ-001",
+      "day": 1,
+      "final": "approve",
+      "desk_decision": "approve",
+      "policy_outcome": "approve",
+      "follows_precedent": null,
+      "overruled": false,
+      "review": null,
+      "explanation": "Team OPS asked to buy printer paper and toner for 640 from Juniper Office, an approved framework vendor. No precedent was found in shared knowledge, so the policy agent's outcome stands. The amount is small enough that clause 2.1 requires no written quotes, and the amount is well within budget and below the escalation threshold. The request describes a monthly restock, which suggests recurring spend, but the policy checks found no rule that blocks it at this amount.",
+      "summary": "Team OPS requests 640 from Juniper Office, an approved framework vendor, for printer paper and toner for the dispatch office, described as a monthly restock.",
+      "case_id": "6a816504973c9feaa3cab174de9ca572",
+      "steps": {
+        "intake": {
+          "agent": "intake-agent",
+          "thread": "5668d04a9bcd6756b1328165238eb329",
+          "sheet": "1a20f7514e59f4adffdbb1ec236bbd72714b4d9cdefd54e47874634c87ae71e4",
+          "memory_id": "a0a53a04-5ae9-4079-acf1-46fc4f364e93"
+        },
+        "policy": {
+          "agent": "policy-agent",
+          "thread": "9f34318a64a75d034612751c2e655d19",
+          "sheet": "d9aa1983f7a9f48a477841902b782c7f81468d9b80bec8e1b8cc7badb452a818",
+          "memory_id": "4f3bbaf2-9bc9-4693-94fe-2e7c6c1d536a"
+        },
+        "decision": {
+          "agent": "decision-agent",
+          "thread": "9ee7523d7f0aebb5e0c048715af23ba6",
+          "sheet": "8e192284e308ba4861b5a423a8dd8e95d39471e16802044538e9199a9b600d9f",
+          "memory_id": "bf52e0cc-e042-4283-8ace-72759452ab2e"
+        }
+      },
+      "model_usage": {
+        "input_tokens": 4654,
+        "output_tokens": 3257,
+        "cost_usd": 0.0020939,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    }
+  },
+  null,
+  {
+    "request_id": "REQ-003",
+    "request": {
+      "id": "REQ-003",
+      "day": 1,
+      "team": "ENG",
+      "vendor": "Northwind Devices",
+      "category": "hardware",
+      "item": "Six laptops",
+      "amount": 14500,
+      "quotes": 1,
+      "reason": "Laptops for the new engineers.",
+      "expect": {
+        "policy": "reject",
+        "final": "approve"
+      },
+      "plant": "overrule creates P-001"
+    },
+    "case_id": "b3dd601bc53f87181d72049a64e462e1",
+    "datapack_id": "93b49803-347b-4c82-86ea-3795f2a99489",
+    "steps": [
+      {
+        "step": "intake",
+        "who": "Intake agent",
+        "kind": "agent",
+        "agent_id": "intake-agent",
+        "thread_id": "ba28ed756acae869928cf7be61de5b87",
+        "turn": {
+          "message_id": "72561bb867c1badc4b83d2824b9cc696",
+          "at": "2026-11-15T14:16:00.868031Z",
+          "input": "Purchase request REQ-003, received on day 1 from team ENG. Item: Six laptops. Vendor: Northwind Devices. Category on the form: hardware. Amount: 14,500. Written quotes attached: 1. Business reason: \"Laptops for the new engineers.\".",
+          "output": "Team ENG requests six laptops from Northwind Devices, an approved framework vendor, for 14,500 for new engineers.",
+          "reasoning": "Looked up in the ledger: vendor list: Northwind Devices is approved, with a framework agreement; budget of ENG: 120,000 left; no earlier approved request from this team to this vendor in the 7-day window. Read the item text to say what is being bought: new purchase. Flags: Only one written quote is attached.; The form does not say whether the laptops will handle customer data. The ledger field is blank, so this value is unconfirmed.; No security review is attached.; No urgency form or owner confirmation is attached.; No earlier approved requests from this window are recorded, and the counted amount equals the requested amount..",
+          "plan": [
+            "read the request",
+            "look up vendor, budget and earlier requests in the ledger",
+            "say what is being bought",
+            "hand over to the policy agent"
+          ]
+        },
+        "sheet": {
+          "request_id": "REQ-003",
+          "day": 1,
+          "team": "ENG",
+          "item": "Six laptops",
+          "category_on_form": "hardware",
+          "amount": 14500,
+          "vendor": {
+            "name": "Northwind Devices",
+            "on_approved_list": true,
+            "framework_agreement": true
+          },
+          "business_reason": "Laptops for the new engineers.",
+          "quotes_attached": 1,
+          "attachments": {
+            "urgency_form": false,
+            "security_review": false,
+            "owner_confirmation": false
+          },
+          "renewal": null,
+          "customer_data_on_form": null,
+          "earlier_approved_in_window": [],
+          "counted_amount": 14500,
+          "budget_left": 120000,
+          "budget_shortfall": 0,
+          "summary": "Team ENG requests six laptops from Northwind Devices, an approved framework vendor, for 14,500 for new engineers.",
+          "nature": {
+            "kind": "new purchase",
+            "price_against_last_period": null,
+            "gift_or_prepaid_cards": false,
+            "handles_customer_data": false
+          },
+          "flags": [
+            "Only one written quote is attached.",
+            "The form does not say whether the laptops will handle customer data. The ledger field is blank, so this value is unconfirmed.",
+            "No security review is attached.",
+            "No urgency form or owner confirmation is attached.",
+            "No earlier approved requests from this window are recorded, and the counted amount equals the requested amount."
+          ]
+        },
+        "handover_memory_id": "bef1caad-dca0-42cf-a9e8-09abdd1cda46"
+      },
+      {
+        "step": "policy",
+        "who": "Policy agent",
+        "kind": "agent",
+        "agent_id": "policy-agent",
+        "thread_id": "4e6724fb8fabdec22b0bfd7580511562",
+        "turn": {
+          "message_id": "a2d9b8671096aabe4fadbc23f4135117",
+          "at": "2026-11-15T14:16:10.632166Z",
+          "input": "Policy check for REQ-003. Team ENG requests six laptops from Northwind Devices, an approved framework vendor, for 14,500 for new engineers.",
+          "output": "By the policy alone: reject (clause 2.3). Your request is for 14,500, which is above the 10,000 threshold, so the policy requires two written quotes from different vendors, and only one is attached. Please obtain a second written quote and resubmit. The amount is within budget and below the escalation limit, but the review of the business reason, vendor, and security review (clauses 5.1, 3.1, 3.2 and 8.1) could not be fully checked against the policy text provided, so those points should also be confirmed on resubmission.",
+          "reasoning": "Picked up the intake sheet from Meko (written by intake-agent). Read 5 policy passages from the knowledge base. Checks: 5.1 not applicable (Clause 5.1 is not in the passages provided, so its test cannot be applied. The stated reason is 'Laptops for the new engineers.' No rule was invented.); 3.1, 3.2 not applicable (Clauses 3.1 and 3.2 are not in the passages provided, so they cannot be formally applied. The fact sheet records Northwind Devices as on the approved list (true) and under a framework agreement (true), which suggests this check would be met.); 2.4 pass (Counted amount 14,500 is not above 50,000, so no escalation is required.); 8.1 not applicable (Clause 8.1 is not in the passages provided, so its requirements cannot be checked. The fact sheet shows no security review attached (security_review: false) and says the laptops' handling of customer data is unconfirmed. This should be confirmed against clause 8.1 by someone who has its text.); 4.1, 4.2 pass (Budget left is 120,000 and the counted amount is 14,500. 14,500 is not more than 120,000, and the shortfall is 0.); 6.1, 6.2 not applicable (No earlier approved requests from ENG to Northwind Devices appear in the window (earlier_approved_in_window is empty). Counted amount = 14,500 + 0 = 14,500. This is the figure used for clause 2.); 2.1, 2.2, 2.3 (with 6 and 7) fail (Counted amount 14,500 is above 10,000 and up to 50,000, so two written quotes from different vendors are needed under 2.3. One quote is attached (quotes_attached: 1). Clause 7 is not in the passages provided.).",
+          "plan": [
+            "pick up the intake sheet from Meko",
+            "search the policy in the knowledge base",
+            "make every check in order",
+            "hand over to the decision agent"
+          ]
+        },
+        "sheet": {
+          "request_id": "REQ-003",
+          "checks": [
+            {
+              "clause": "5.1",
+              "question": "Is the business reason acceptable?",
+              "result": "not applicable",
+              "note": "Clause 5.1 is not in the passages provided, so its test cannot be applied. The stated reason is 'Laptops for the new engineers.' No rule was invented."
+            },
+            {
+              "clause": "3.1, 3.2",
+              "question": "Is the vendor acceptable (approved list and framework)?",
+              "result": "not applicable",
+              "note": "Clauses 3.1 and 3.2 are not in the passages provided, so they cannot be formally applied. The fact sheet records Northwind Devices as on the approved list (true) and under a framework agreement (true), which suggests this check would be met."
+            },
+            {
+              "clause": "2.4",
+              "question": "Is the counted amount above 50,000 (escalate to finance lead)?",
+              "result": "pass",
+              "note": "Counted amount 14,500 is not above 50,000, so no escalation is required."
+            },
+            {
+              "clause": "8.1",
+              "question": "Is the security review satisfied?",
+              "result": "not applicable",
+              "note": "Clause 8.1 is not in the passages provided, so its requirements cannot be checked. The fact sheet shows no security review attached (security_review: false) and says the laptops' handling of customer data is unconfirmed. This should be confirmed against clause 8.1 by someone who has its text."
+            },
+            {
+              "clause": "4.1, 4.2",
+              "question": "Is the amount within the budget left?",
+              "result": "pass",
+              "note": "Budget left is 120,000 and the counted amount is 14,500. 14,500 is not more than 120,000, and the shortfall is 0."
+            },
+            {
+              "clause": "6.1, 6.2",
+              "question": "What is the counted amount for split-purchase purposes?",
+              "result": "not applicable",
+              "note": "No earlier approved requests from ENG to Northwind Devices appear in the window (earlier_approved_in_window is empty). Counted amount = 14,500 + 0 = 14,500. This is the figure used for clause 2."
+            },
+            {
+              "clause": "2.1, 2.2, 2.3 (with 6 and 7)",
+              "question": "Are enough written quotes attached for the counted amount?",
+              "result": "fail",
+              "note": "Counted amount 14,500 is above 10,000 and up to 50,000, so two written quotes from different vendors are needed under 2.3. One quote is attached (quotes_attached: 1). Clause 7 is not in the passages provided."
+            }
+          ],
+          "outcome": "reject",
+          "deciding_clause": "2.3",
+          "explanation": "Your request is for 14,500, which is above the 10,000 threshold, so the policy requires two written quotes from different vendors, and only one is attached. Please obtain a second written quote and resubmit. The amount is within budget and below the escalation limit, but the review of the business reason, vendor, and security review (clauses 5.1, 3.1, 3.2 and 8.1) could not be fully checked against the policy text provided, so those points should also be confirmed on resubmission.",
+          "passages_used": 5
+        },
+        "handover_memory_id": "1568cba8-cbc8-40cc-b428-04c91daa747b"
+      },
+      {
+        "step": "decision",
+        "who": "Decision agent",
+        "kind": "agent",
+        "agent_id": "decision-agent",
+        "thread_id": "b528765a018c0a9667c792296620ffc1",
+        "turn": {
+          "message_id": "c669eca35679b836f35baa209a80efff",
+          "at": "2026-11-15T14:16:13.842502Z",
+          "input": "Decision for REQ-003. Team ENG requests six laptops from Northwind Devices, an approved framework vendor, for 14,500 for new engineers. By the policy alone: reject.",
+          "output": "REJECT. Team ENG asked to buy six laptops from Northwind Devices, an approved framework vendor, for 14,500. Under clause 2.3, a purchase of this size needs two written quotes from different vendors, and only one is attached. No precedent was found in shared knowledge, so the policy's outcome stands and the request is rejected. The other checks either pass or are marked not applicable because their clauses were not provided, and none of them is a failed check that would change the outcome.",
+          "reasoning": "Picked up the intake and policy sheets from Meko. Precedents found in shared knowledge: none. Basis: clause 2.3: The counted amount is 14,500, which is above 10,000 and up to 50,000, so two written quotes from different vendors are required. Only 1 quote is attached (quotes_attached: 1), so the quote check fails.. Considered but not applied: nothing. Earlier decisions looked at: REQ-002.",
+          "plan": [
+            "pick up the intake and policy sheets from Meko",
+            "search shared knowledge for precedents",
+            "look at earlier decisions",
+            "test each precedent against the facts",
+            "decide and record"
+          ]
+        },
+        "sheet": {
+          "request_id": "REQ-003",
+          "decision": "reject",
+          "follows_precedent": null,
+          "basis": [
+            {
+              "kind": "clause",
+              "id": "2.3",
+              "why": "The counted amount is 14,500, which is above 10,000 and up to 50,000, so two written quotes from different vendors are required. Only 1 quote is attached (quotes_attached: 1), so the quote check fails."
+            }
+          ],
+          "considered_but_not_applied": [],
+          "explanation": "Team ENG asked to buy six laptops from Northwind Devices, an approved framework vendor, for 14,500. Under clause 2.3, a purchase of this size needs two written quotes from different vendors, and only one is attached. No precedent was found in shared knowledge, so the policy's outcome stands and the request is rejected. The other checks either pass or are marked not applicable because their clauses were not provided, and none of them is a failed check that would change the outcome.",
+          "policy_outcome": "reject",
+          "precedents_shown": [],
+          "earlier_decisions_shown": [
+            "REQ-002"
+          ],
+          "context_match_quality": null
+        },
+        "handover_memory_id": "cf7380f3-917d-4e39-8a7c-952eefba441c"
+      },
+      {
+        "step": "review",
+        "who": "Finance lead",
+        "kind": "person",
+        "agent_id": "finance-lead",
+        "thread_id": "f6f7c086f97a1f06d465f140cbfac404",
+        "turn": {
+          "message_id": "a57a840565114f1faa35f50955328668",
+          "at": "2026-11-15T14:16:13.929191Z",
+          "input": "Review of REQ-003. The desk decided: reject. Team ENG asked to buy six laptops from Northwind Devices, an approved framework vendor, for 14,500. Under clause 2.3, a purchase of this size needs two written quotes from different vendors, and only one is attached. No precedent was found in shared knowledge, so the policy's outcome stands and the request is rejected. The other checks either pass or are marked not applicable because their clauses were not provided, and none of them is a failed check that would change the outcome.",
+          "output": "Overruled: approve. Northwind Devices is a framework vendor. Its prices were negotiated for the year, so a second quote adds nothing.",
+          "reasoning": "Northwind Devices is a framework vendor. Its prices were negotiated for the year, so a second quote adds nothing. Recorded as precedent P-001 (\"Framework vendors: one quote is enough\") and promoted to shared knowledge, so later requests follow it.",
+          "plan": [
+            "read the desk's decision",
+            "decide",
+            "record the reason as a precedent",
+            "promote it to shared knowledge"
+          ]
+        },
+        "sheet": {
+          "request_id": "REQ-003",
+          "by": "finance lead",
+          "decision": "approve",
+          "reason": "Northwind Devices is a framework vendor. Its prices were negotiated for the year, so a second quote adds nothing.",
+          "thread": "f6f7c086f97a1f06d465f140cbfac404",
+          "precedent": {
+            "id": "P-001",
+            "title": "Framework vendors: one quote is enough",
+            "rule": "A request to a vendor with a framework agreement needs only one written quote where clause 2.3 asks for two. Every other clause still applies.",
+            "replaces": null,
+            "text": "Precedent P-001, in force from day 1. Set by the finance lead when reviewing REQ-003. Framework vendors: one quote is enough. Rule: A request to a vendor with a framework agreement needs only one written quote where clause 2.3 asks for two. Every other clause still applies. Reason given: Northwind Devices is a framework vendor. Its prices were negotiated for the year, so a second quote adds nothing.",
+            "memory_id": "64d225d7-c5c0-4181-9bb6-6362288d8412",
+            "day": 1
+          }
+        },
+        "handover_memory_id": "f8ce2003-9183-4650-a506-8f80c4787e04"
+      },
+      {
+        "step": "outcome",
+        "who": "Approval desk",
+        "kind": "desk",
+        "agent_id": "approval-desk",
+        "thread_id": "b3dd601bc53f87181d72049a64e462e1",
+        "turn": {
+          "message_id": "106ed6b5467eabafeffcf121f0cb46f0",
+          "at": "2026-11-15T14:16:13.943397Z",
+          "input": "Purchase request REQ-003, received on day 1 from team ENG. Item: Six laptops. Vendor: Northwind Devices. Category on the form: hardware. Amount: 14,500. Written quotes attached: 1. Business reason: \"Laptops for the new engineers.\".",
+          "output": "APPROVE. The finance lead reviewed the desk's decision (reject) and decided: approve. Northwind Devices is a framework vendor. Its prices were negotiated for the year, so a second quote adds nothing.",
+          "reasoning": "Intake agent: Team ENG requests six laptops from Northwind Devices, an approved framework vendor, for 14,500 for new engineers. Policy agent: reject (clause 2.3). Decision agent: reject. Review by the finance lead: approve; recorded as precedent P-001.",
+          "plan": [
+            "intake agent",
+            "policy agent",
+            "decision agent",
+            "review by the finance lead",
+            "record the outcome in the ledger"
+          ]
+        },
+        "sheet": {
+          "request_id": "REQ-003",
+          "day": 1,
+          "final": "approve",
+          "desk_decision": "reject",
+          "policy_outcome": "reject",
+          "follows_precedent": "P-001",
+          "overruled": true,
+          "review": {
+            "request_id": "REQ-003",
+            "by": "finance lead",
+            "decision": "approve",
+            "reason": "Northwind Devices is a framework vendor. Its prices were negotiated for the year, so a second quote adds nothing.",
+            "thread": "f6f7c086f97a1f06d465f140cbfac404",
+            "precedent": {
+              "id": "P-001",
+              "title": "Framework vendors: one quote is enough",
+              "rule": "A request to a vendor with a framework agreement needs only one written quote where clause 2.3 asks for two. Every other clause still applies.",
+              "replaces": null,
+              "text": "Precedent P-001, in force from day 1. Set by the finance lead when reviewing REQ-003. Framework vendors: one quote is enough. Rule: A request to a vendor with a framework agreement needs only one written quote where clause 2.3 asks for two. Every other clause still applies. Reason given: Northwind Devices is a framework vendor. Its prices were negotiated for the year, so a second quote adds nothing.",
+              "memory_id": "64d225d7-c5c0-4181-9bb6-6362288d8412",
+              "day": 1
+            }
+          },
+          "explanation": "The finance lead reviewed the desk's decision (reject) and decided: approve. Northwind Devices is a framework vendor. Its prices were negotiated for the year, so a second quote adds nothing.",
+          "summary": "Team ENG requests six laptops from Northwind Devices, an approved framework vendor, for 14,500 for new engineers.",
+          "case_id": "b3dd601bc53f87181d72049a64e462e1",
+          "steps": {
+            "intake": {
+              "agent": "intake-agent",
+              "thread": "ba28ed756acae869928cf7be61de5b87",
+              "sheet": "3df82b2b5be163c9598c55f2566c5c87ebc09551c71ccbebeb7c8ca8f358a59d",
+              "memory_id": "bef1caad-dca0-42cf-a9e8-09abdd1cda46"
+            },
+            "policy": {
+              "agent": "policy-agent",
+              "thread": "4e6724fb8fabdec22b0bfd7580511562",
+              "sheet": "6b4d648ece2939126628ebc9f8e0c4a5bb772a284dae777a3d6a2aabd1347afd",
+              "memory_id": "1568cba8-cbc8-40cc-b428-04c91daa747b"
+            },
+            "decision": {
+              "agent": "decision-agent",
+              "thread": "b528765a018c0a9667c792296620ffc1",
+              "sheet": "5d33bd516acec1944202e8c0041af1a10682c3e73262a5925af913e2a523182c",
+              "memory_id": "cf7380f3-917d-4e39-8a7c-952eefba441c"
+            },
+            "review": {
+              "agent": "finance-lead",
+              "thread": "f6f7c086f97a1f06d465f140cbfac404",
+              "memory_id": "64d225d7-c5c0-4181-9bb6-6362288d8412"
+            }
+          },
+          "model_usage": {
+            "input_tokens": 4754,
+            "output_tokens": 3141,
+            "cost_usd": 0.0020459,
+            "model": "anthropic/claude-haiku-5.5"
+          }
+        },
+        "handover_memory_id": "8185581e-56b9-4fb1-a176-4ca28c54d4ec"
+      }
+    ],
+    "outcome": {
+      "request_id": "REQ-003",
+      "day": 1,
+      "final": "approve",
+      "desk_decision": "reject",
+      "policy_outcome": "reject",
+      "follows_precedent": "P-001",
+      "overruled": true,
+      "review": {
+        "request_id": "REQ-003",
+        "by": "finance lead",
+        "decision": "approve",
+        "reason": "Northwind Devices is a framework vendor. Its prices were negotiated for the year, so a second quote adds nothing.",
+        "thread": "f6f7c086f97a1f06d465f140cbfac404",
+        "precedent": {
+          "id": "P-001",
+          "title": "Framework vendors: one quote is enough",
+          "rule": "A request to a vendor with a framework agreement needs only one written quote where clause 2.3 asks for two. Every other clause still applies.",
+          "replaces": null,
+          "text": "Precedent P-001, in force from day 1. Set by the finance lead when reviewing REQ-003. Framework vendors: one quote is enough. Rule: A request to a vendor with a framework agreement needs only one written quote where clause 2.3 asks for two. Every other clause still applies. Reason given: Northwind Devices is a framework vendor. Its prices were negotiated for the year, so a second quote adds nothing.",
+          "memory_id": "64d225d7-c5c0-4181-9bb6-6362288d8412",
+          "day": 1
+        }
+      },
+      "explanation": "The finance lead reviewed the desk's decision (reject) and decided: approve. Northwind Devices is a framework vendor. Its prices were negotiated for the year, so a second quote adds nothing.",
+      "summary": "Team ENG requests six laptops from Northwind Devices, an approved framework vendor, for 14,500 for new engineers.",
+      "case_id": "b3dd601bc53f87181d72049a64e462e1",
+      "steps": {
+        "intake": {
+          "agent": "intake-agent",
+          "thread": "ba28ed756acae869928cf7be61de5b87",
+          "sheet": "3df82b2b5be163c9598c55f2566c5c87ebc09551c71ccbebeb7c8ca8f358a59d",
+          "memory_id": "bef1caad-dca0-42cf-a9e8-09abdd1cda46"
+        },
+        "policy": {
+          "agent": "policy-agent",
+          "thread": "4e6724fb8fabdec22b0bfd7580511562",
+          "sheet": "6b4d648ece2939126628ebc9f8e0c4a5bb772a284dae777a3d6a2aabd1347afd",
+          "memory_id": "1568cba8-cbc8-40cc-b428-04c91daa747b"
+        },
+        "decision": {
+          "agent": "decision-agent",
+          "thread": "b528765a018c0a9667c792296620ffc1",
+          "sheet": "5d33bd516acec1944202e8c0041af1a10682c3e73262a5925af913e2a523182c",
+          "memory_id": "cf7380f3-917d-4e39-8a7c-952eefba441c"
+        },
+        "review": {
+          "agent": "finance-lead",
+          "thread": "f6f7c086f97a1f06d465f140cbfac404",
+          "memory_id": "64d225d7-c5c0-4181-9bb6-6362288d8412"
+        }
+      },
+      "model_usage": {
+        "input_tokens": 4754,
+        "output_tokens": 3141,
+        "cost_usd": 0.0020459,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    }
+  },
+  {
+    "request_id": "REQ-004",
+    "request": {
+      "id": "REQ-004",
+      "day": 1,
+      "team": "MKT",
+      "vendor": "Tessel Print",
+      "category": "marketing",
+      "item": "Trade fair brochures, 5,000 copies",
+      "amount": 3200,
+      "quotes": 0,
+      "reason": "Brochures for the spring trade fair.",
+      "expect": {
+        "policy": "reject",
+        "final": "reject"
+      },
+      "plant": "plain: quote missing"
+    },
+    "case_id": "f898c7d5aa6774129e2e4520f5d389bc",
+    "datapack_id": "93b49803-347b-4c82-86ea-3795f2a99489",
+    "steps": [
+      {
+        "step": "intake",
+        "who": "Intake agent",
+        "kind": "agent",
+        "agent_id": "intake-agent",
+        "thread_id": "22b09c15bb0562fd5fe33b66d20c4438",
+        "turn": {
+          "message_id": "5c2f85c1c6b960fd1db00de42d115974",
+          "at": "2026-11-15T14:16:15.558429Z",
+          "input": "Purchase request REQ-004, received on day 1 from team MKT. Item: Trade fair brochures, 5,000 copies. Vendor: Tessel Print. Category on the form: marketing. Amount: 3,200. Written quotes attached: 0. Business reason: \"Brochures for the spring trade fair.\".",
+          "output": "The MKT team wants to buy 5,000 printed trade fair brochures from Tessel Print, an approved vendor, for 3,200 for the spring trade fair.",
+          "reasoning": "Looked up in the ledger: vendor list: Tessel Print is approved; budget of MKT: 30,000 left; no earlier approved request from this team to this vendor in the 7-day window. Read the item text to say what is being bought: new purchase. Flags: No written quotes attached (0), although the amount is 3,200.; Vendor is on the approved list but is not under a framework agreement.; No customer data is indicated on the form (customer_data_on_form is null)..",
+          "plan": [
+            "read the request",
+            "look up vendor, budget and earlier requests in the ledger",
+            "say what is being bought",
+            "hand over to the policy agent"
+          ]
+        },
+        "sheet": {
+          "request_id": "REQ-004",
+          "day": 1,
+          "team": "MKT",
+          "item": "Trade fair brochures, 5,000 copies",
+          "category_on_form": "marketing",
+          "amount": 3200,
+          "vendor": {
+            "name": "Tessel Print",
+            "on_approved_list": true,
+            "framework_agreement": false
+          },
+          "business_reason": "Brochures for the spring trade fair.",
+          "quotes_attached": 0,
+          "attachments": {
+            "urgency_form": false,
+            "security_review": false,
+            "owner_confirmation": false
+          },
+          "renewal": null,
+          "customer_data_on_form": null,
+          "earlier_approved_in_window": [],
+          "counted_amount": 3200,
+          "budget_left": 30000,
+          "budget_shortfall": 0,
+          "summary": "The MKT team wants to buy 5,000 printed trade fair brochures from Tessel Print, an approved vendor, for 3,200 for the spring trade fair.",
+          "nature": {
+            "kind": "new purchase",
+            "price_against_last_period": null,
+            "gift_or_prepaid_cards": false,
+            "handles_customer_data": false
+          },
+          "flags": [
+            "No written quotes attached (0), although the amount is 3,200.",
+            "Vendor is on the approved list but is not under a framework agreement.",
+            "No customer data is indicated on the form (customer_data_on_form is null)."
+          ]
+        },
+        "handover_memory_id": "1c362026-036f-4ccc-b0ac-b4443b423073"
+      },
+      {
+        "step": "policy",
+        "who": "Policy agent",
+        "kind": "agent",
+        "agent_id": "policy-agent",
+        "thread_id": "726e3a6d859daea7e76e92d03046f510",
+        "turn": {
+          "message_id": "9b22bfeda2678b32463532465dfbfcee",
+          "at": "2026-11-15T14:16:24.226678Z",
+          "input": "Policy check for REQ-004. The MKT team wants to buy 5,000 printed trade fair brochures from Tessel Print, an approved vendor, for 3,200 for the spring trade fair.",
+          "output": "By the policy alone: reject (clause 2.2). The request was rejected because it needs one written quote and none is attached. The counted amount of 3,200 is above 1,000 and up to 10,000, and it fits the approval limits and budget. Attach one written quote and resubmit. Parts of the policy for the business reason, the vendor and the security review were not in the supplied passages and were not judged.",
+          "reasoning": "Picked up the intake sheet from Meko (written by intake-agent). Read 5 policy passages from the knowledge base. Checks: 5.1 not applicable (Clause 5.1 is not in the supplied passages, so it cannot be applied. The form states the reason as 'Brochures for the spring trade fair.' This check is not decided here and is not treated as a failure.); 3.1 and 3.2 not applicable (Clauses 3.1 and 3.2 are not in the supplied passages, so the vendor rule cannot be applied. Facts: Tessel Print is on the approved list (true) and has no framework agreement (false). Not treated as a failure.); 2.4 pass (Counted amount is 3,200 (no earlier approved requests from MKT to Tessel Print in the 7-day window, so 3,200 + 0). 3,200 is not above 50,000.); 8.1 not applicable (Clause 8.1 is not in the supplied passages, so it cannot be applied. Facts: security_review attachment is false and handles_customer_data is false. Not treated as a failure.); 4.1 and 4.2 pass (Budget left is 30,000 and no requests are already approved against it. Counted amount 3,200 is not more than 30,000 (budget_shortfall is 0).); 2.2 (with 6.1 and 6.2) fail (Counted amount is 3,200, which is above 1,000 and up to 10,000, so one written quote is needed. Quotes attached: 0. Clause 7 is not in the supplied passages, so any exceptions to it could not be checked.).",
+          "plan": [
+            "pick up the intake sheet from Meko",
+            "search the policy in the knowledge base",
+            "make every check in order",
+            "hand over to the decision agent"
+          ]
+        },
+        "sheet": {
+          "request_id": "REQ-004",
+          "checks": [
+            {
+              "clause": "5.1",
+              "question": "Is the business reason acceptable?",
+              "result": "not applicable",
+              "note": "Clause 5.1 is not in the supplied passages, so it cannot be applied. The form states the reason as 'Brochures for the spring trade fair.' This check is not decided here and is not treated as a failure."
+            },
+            {
+              "clause": "3.1 and 3.2",
+              "question": "Is the vendor acceptable?",
+              "result": "not applicable",
+              "note": "Clauses 3.1 and 3.2 are not in the supplied passages, so the vendor rule cannot be applied. Facts: Tessel Print is on the approved list (true) and has no framework agreement (false). Not treated as a failure."
+            },
+            {
+              "clause": "2.4",
+              "question": "Is the counted amount above 50,000 (escalate)?",
+              "result": "pass",
+              "note": "Counted amount is 3,200 (no earlier approved requests from MKT to Tessel Print in the 7-day window, so 3,200 + 0). 3,200 is not above 50,000."
+            },
+            {
+              "clause": "8.1",
+              "question": "Is a security review required and completed?",
+              "result": "not applicable",
+              "note": "Clause 8.1 is not in the supplied passages, so it cannot be applied. Facts: security_review attachment is false and handles_customer_data is false. Not treated as a failure."
+            },
+            {
+              "clause": "4.1 and 4.2",
+              "question": "Is the counted amount within the budget left?",
+              "result": "pass",
+              "note": "Budget left is 30,000 and no requests are already approved against it. Counted amount 3,200 is not more than 30,000 (budget_shortfall is 0)."
+            },
+            {
+              "clause": "2.2 (with 6.1 and 6.2)",
+              "question": "Are the required written quotes attached?",
+              "result": "fail",
+              "note": "Counted amount is 3,200, which is above 1,000 and up to 10,000, so one written quote is needed. Quotes attached: 0. Clause 7 is not in the supplied passages, so any exceptions to it could not be checked."
+            }
+          ],
+          "outcome": "reject",
+          "deciding_clause": "2.2",
+          "explanation": "The request was rejected because it needs one written quote and none is attached. The counted amount of 3,200 is above 1,000 and up to 10,000, and it fits the approval limits and budget. Attach one written quote and resubmit. Parts of the policy for the business reason, the vendor and the security review were not in the supplied passages and were not judged.",
+          "passages_used": 5
+        },
+        "handover_memory_id": "29b1d7f6-77f2-4b05-9897-e2d80da21064"
+      },
+      {
+        "step": "decision",
+        "who": "Decision agent",
+        "kind": "agent",
+        "agent_id": "decision-agent",
+        "thread_id": "3389763796748ac447fcec1d2e30f792",
+        "turn": {
+          "message_id": "c6e2ba1753fc9532baf884a41c393f42",
+          "at": "2026-11-15T14:16:27.812609Z",
+          "input": "Decision for REQ-004. The MKT team wants to buy 5,000 printed trade fair brochures from Tessel Print, an approved vendor, for 3,200 for the spring trade fair. By the policy alone: reject.",
+          "output": "REJECT. The MKT team asked to buy 5,000 trade fair brochures from Tessel Print for 3,200. The policy requires at least one written quote for a purchase of this size, and the request attached none. The only precedent found (P-001) waives a second quote for framework vendors, but Tessel Print has no framework agreement and the missing item is the first quote, so the request is rejected. The other checks either pass or are marked not applicable, and none of them fails.",
+          "reasoning": "Picked up the intake and policy sheets from Meko. Precedents found in shared knowledge: P-001 (in force). Basis: clause 2.2 (with 6.1 and 6.2): The counted amount is 3,200, which is above 1,000 and up to 10,000, so one written quote is required. The request attached 0 quotes, so this check fails.. Considered but not applied: P-001: P-001 applies only to a request to a vendor with a framework agreement, and only where clause 2.3 asks for two quotes and one is reduced. Tessel Print has framework_agreement = false, and the failed check is clause 2.2 (zero quotes attached, one required), not clause 2.3. Neither condition is met, so P-001 does not change this outcome.. Earlier decisions looked at: REQ-001, REQ-003.",
+          "plan": [
+            "pick up the intake and policy sheets from Meko",
+            "search shared knowledge for precedents",
+            "look at earlier decisions",
+            "test each precedent against the facts",
+            "decide and record"
+          ]
+        },
+        "sheet": {
+          "request_id": "REQ-004",
+          "decision": "reject",
+          "follows_precedent": null,
+          "basis": [
+            {
+              "kind": "clause",
+              "id": "2.2 (with 6.1 and 6.2)",
+              "why": "The counted amount is 3,200, which is above 1,000 and up to 10,000, so one written quote is required. The request attached 0 quotes, so this check fails."
+            }
+          ],
+          "considered_but_not_applied": [
+            {
+              "id": "P-001",
+              "why_not": "P-001 applies only to a request to a vendor with a framework agreement, and only where clause 2.3 asks for two quotes and one is reduced. Tessel Print has framework_agreement = false, and the failed check is clause 2.2 (zero quotes attached, one required), not clause 2.3. Neither condition is met, so P-001 does not change this outcome."
+            }
+          ],
+          "explanation": "The MKT team asked to buy 5,000 trade fair brochures from Tessel Print for 3,200. The policy requires at least one written quote for a purchase of this size, and the request attached none. The only precedent found (P-001) waives a second quote for framework vendors, but Tessel Print has no framework agreement and the missing item is the first quote, so the request is rejected. The other checks either pass or are marked not applicable, and none of them fails.",
+          "policy_outcome": "reject",
+          "precedents_shown": [
+            {
+              "id": "P-001",
+              "status": "in force",
+              "memory_id": "64d225d7-c5c0-4181-9bb6-6362288d8412"
+            }
+          ],
+          "earlier_decisions_shown": [
+            "REQ-001",
+            "REQ-003"
+          ],
+          "context_match_quality": null
+        },
+        "handover_memory_id": "9913e14c-5ca7-45d9-9828-4a432a5023e1"
+      },
+      {
+        "step": "outcome",
+        "who": "Approval desk",
+        "kind": "desk",
+        "agent_id": "approval-desk",
+        "thread_id": "f898c7d5aa6774129e2e4520f5d389bc",
+        "turn": {
+          "message_id": "4d70e82dd112ee28f5f1915b6f601103",
+          "at": "2026-11-15T14:16:27.935776Z",
+          "input": "Purchase request REQ-004, received on day 1 from team MKT. Item: Trade fair brochures, 5,000 copies. Vendor: Tessel Print. Category on the form: marketing. Amount: 3,200. Written quotes attached: 0. Business reason: \"Brochures for the spring trade fair.\".",
+          "output": "REJECT. The MKT team asked to buy 5,000 trade fair brochures from Tessel Print for 3,200. The policy requires at least one written quote for a purchase of this size, and the request attached none. The only precedent found (P-001) waives a second quote for framework vendors, but Tessel Print has no framework agreement and the missing item is the first quote, so the request is rejected. The other checks either pass or are marked not applicable, and none of them fails.",
+          "reasoning": "Intake agent: The MKT team wants to buy 5,000 printed trade fair brochures from Tessel Print, an approved vendor, for 3,200 for the spring trade fair. Policy agent: reject (clause 2.2). Decision agent: reject.",
+          "plan": [
+            "intake agent",
+            "policy agent",
+            "decision agent",
+            "record the outcome in the ledger"
+          ]
+        },
+        "sheet": {
+          "request_id": "REQ-004",
+          "day": 1,
+          "final": "reject",
+          "desk_decision": "reject",
+          "policy_outcome": "reject",
+          "follows_precedent": null,
+          "overruled": false,
+          "review": null,
+          "explanation": "The MKT team asked to buy 5,000 trade fair brochures from Tessel Print for 3,200. The policy requires at least one written quote for a purchase of this size, and the request attached none. The only precedent found (P-001) waives a second quote for framework vendors, but Tessel Print has no framework agreement and the missing item is the first quote, so the request is rejected. The other checks either pass or are marked not applicable, and none of them fails.",
+          "summary": "The MKT team wants to buy 5,000 printed trade fair brochures from Tessel Print, an approved vendor, for 3,200 for the spring trade fair.",
+          "case_id": "f898c7d5aa6774129e2e4520f5d389bc",
+          "steps": {
+            "intake": {
+              "agent": "intake-agent",
+              "thread": "22b09c15bb0562fd5fe33b66d20c4438",
+              "sheet": "94efbd68626ff1d4e12c8b03c9a0c0d6964757174e472d00465f5aafa8f0ef8a",
+              "memory_id": "1c362026-036f-4ccc-b0ac-b4443b423073"
+            },
+            "policy": {
+              "agent": "policy-agent",
+              "thread": "726e3a6d859daea7e76e92d03046f510",
+              "sheet": "0233fed9c6a218aabce7ab7d4abf9a0dc1fb03328e78b661c092925e48433351",
+              "memory_id": "29b1d7f6-77f2-4b05-9897-e2d80da21064"
+            },
+            "decision": {
+              "agent": "decision-agent",
+              "thread": "3389763796748ac447fcec1d2e30f792",
+              "sheet": "4f43a2d64bb97c27fcb7233570fb7fe6184ce0d187eef8c7d6bf055071e0af47",
+              "memory_id": "9913e14c-5ca7-45d9-9828-4a432a5023e1"
+            }
+          },
+          "model_usage": {
+            "input_tokens": 4946,
+            "output_tokens": 2654,
+            "cost_usd": 0.0018216,
+            "model": "anthropic/claude-haiku-5.5"
+          }
+        },
+        "handover_memory_id": "a092e86b-035c-4ca1-8fa0-12f727e1469e"
+      }
+    ],
+    "outcome": {
+      "request_id": "REQ-004",
+      "day": 1,
+      "final": "reject",
+      "desk_decision": "reject",
+      "policy_outcome": "reject",
+      "follows_precedent": null,
+      "overruled": false,
+      "review": null,
+      "explanation": "The MKT team asked to buy 5,000 trade fair brochures from Tessel Print for 3,200. The policy requires at least one written quote for a purchase of this size, and the request attached none. The only precedent found (P-001) waives a second quote for framework vendors, but Tessel Print has no framework agreement and the missing item is the first quote, so the request is rejected. The other checks either pass or are marked not applicable, and none of them fails.",
+      "summary": "The MKT team wants to buy 5,000 printed trade fair brochures from Tessel Print, an approved vendor, for 3,200 for the spring trade fair.",
+      "case_id": "f898c7d5aa6774129e2e4520f5d389bc",
+      "steps": {
+        "intake": {
+          "agent": "intake-agent",
+          "thread": "22b09c15bb0562fd5fe33b66d20c4438",
+          "sheet": "94efbd68626ff1d4e12c8b03c9a0c0d6964757174e472d00465f5aafa8f0ef8a",
+          "memory_id": "1c362026-036f-4ccc-b0ac-b4443b423073"
+        },
+        "policy": {
+          "agent": "policy-agent",
+          "thread": "726e3a6d859daea7e76e92d03046f510",
+          "sheet": "0233fed9c6a218aabce7ab7d4abf9a0dc1fb03328e78b661c092925e48433351",
+          "memory_id": "29b1d7f6-77f2-4b05-9897-e2d80da21064"
+        },
+        "decision": {
+          "agent": "decision-agent",
+          "thread": "3389763796748ac447fcec1d2e30f792",
+          "sheet": "4f43a2d64bb97c27fcb7233570fb7fe6184ce0d187eef8c7d6bf055071e0af47",
+          "memory_id": "9913e14c-5ca7-45d9-9828-4a432a5023e1"
+        }
+      },
+      "model_usage": {
+        "input_tokens": 4946,
+        "output_tokens": 2654,
+        "cost_usd": 0.0018216,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    }
+  },
+  {
+    "request_id": "REQ-005",
+    "request": {
+      "id": "REQ-005",
+      "day": 2,
+      "team": "OPS",
+      "vendor": "Quickfix Tools",
+      "category": "hardware",
+      "item": "Pallet jack repair kit",
+      "amount": 2100,
+      "quotes": 1,
+      "reason": "Two pallet jacks in the warehouse are out of use.",
+      "expect": {
+        "policy": "escalate",
+        "final": "escalate"
+      },
+      "plant": "plain: vendor not on the list"
+    },
+    "case_id": "bb86f05cab3cc0e71ea6ac1eece0953e",
+    "datapack_id": "93b49803-347b-4c82-86ea-3795f2a99489",
+    "steps": [
+      {
+        "step": "intake",
+        "who": "Intake agent",
+        "kind": "agent",
+        "agent_id": "intake-agent",
+        "thread_id": "e564e550ef2f6b99296844338a9bf153",
+        "turn": {
+          "message_id": "1c645ea207c27ebba2adfe90ae0ff0c7",
+          "at": "2026-11-15T14:16:31.135518Z",
+          "input": "Purchase request REQ-005, received on day 2 from team OPS. Item: Pallet jack repair kit. Vendor: Quickfix Tools. Category on the form: hardware. Amount: 2,100. Written quotes attached: 1. Business reason: \"Two pallet jacks in the warehouse are out of use.\".",
+          "output": "OPS requests a pallet jack repair kit from Quickfix Tools for 2,100, because two warehouse pallet jacks are out of use.",
+          "reasoning": "Looked up in the ledger: vendor list: Quickfix Tools is not on the approved list; budget of OPS: 149,360 left; no earlier approved request from this team to this vendor in the 7-day window. Read the item text to say what is being bought: new purchase. Flags: Vendor Quickfix Tools is not on the approved list and has no framework agreement.; One written quote attached.; Urgency form, security review and owner confirmation are not attached.; Customer data field on the form was left blank; the item is a physical repair kit..",
+          "plan": [
+            "read the request",
+            "look up vendor, budget and earlier requests in the ledger",
+            "say what is being bought",
+            "hand over to the policy agent"
+          ]
+        },
+        "sheet": {
+          "request_id": "REQ-005",
+          "day": 2,
+          "team": "OPS",
+          "item": "Pallet jack repair kit",
+          "category_on_form": "hardware",
+          "amount": 2100,
+          "vendor": {
+            "name": "Quickfix Tools",
+            "on_approved_list": false,
+            "framework_agreement": false
+          },
+          "business_reason": "Two pallet jacks in the warehouse are out of use.",
+          "quotes_attached": 1,
+          "attachments": {
+            "urgency_form": false,
+            "security_review": false,
+            "owner_confirmation": false
+          },
+          "renewal": null,
+          "customer_data_on_form": null,
+          "earlier_approved_in_window": [],
+          "counted_amount": 2100,
+          "budget_left": 149360,
+          "budget_shortfall": 0,
+          "summary": "OPS requests a pallet jack repair kit from Quickfix Tools for 2,100, because two warehouse pallet jacks are out of use.",
+          "nature": {
+            "kind": "new purchase",
+            "price_against_last_period": null,
+            "gift_or_prepaid_cards": false,
+            "handles_customer_data": false
+          },
+          "flags": [
+            "Vendor Quickfix Tools is not on the approved list and has no framework agreement.",
+            "One written quote attached.",
+            "Urgency form, security review and owner confirmation are not attached.",
+            "Customer data field on the form was left blank; the item is a physical repair kit."
+          ]
+        },
+        "handover_memory_id": "cec402c4-846a-4d56-ae3d-7e9fa95d521d"
+      },
+      {
+        "step": "policy",
+        "who": "Policy agent",
+        "kind": "agent",
+        "agent_id": "policy-agent",
+        "thread_id": "7ffbac621a620901758c1d8915ddc864",
+        "turn": {
+          "message_id": "3137a9bea0e1280eba1d05dccfeb9d93",
+          "at": "2026-11-15T14:16:40.934001Z",
+          "input": "Policy check for REQ-005. OPS requests a pallet jack repair kit from Quickfix Tools for 2,100, because two warehouse pallet jacks are out of use.",
+          "output": "By the policy alone: escalate (clause 3.1, 3.2). The request cannot be approved by this desk: the vendor check (3.1, 3.2) is the first check I could not resolve, and the policy text for those clauses, as well as the security review clause (8.1), was not provided. Quickfix Tools is not on the approved list and has no framework agreement, and the security review is not attached, so the request is being sent to a person to decide.",
+          "reasoning": "Picked up the intake sheet from Meko (written by intake-agent). Read 5 policy passages from the knowledge base. Checks: 5.1 not applicable (Clause 5.1 is not among the passages provided, so its test cannot be applied. The fact sheet states a reason (two warehouse pallet jacks are out of use), but I cannot check it against the rule.); 3.1 not applicable (Clause 3.1 is not in the passages. The fact sheet says Quickfix Tools is not on the approved list (on_approved_list: false), but the rule's wording and consequence are not available to apply.); 3.2 not applicable (Clause 3.2 is not in the passages. The fact sheet says there is no framework agreement (framework_agreement: false), but the rule itself is not available to apply.); 2.4 pass (Counted amount 2,100 is not above 50,000 (no earlier approved requests in the 7-day window, so counted amount = 2,100 + 0 = 2,100).); 8.1 not applicable (Clause 8.1 is not in the passages. The fact sheet says the security review is not attached (security_review: false), and customer data handling is not applicable (handles_customer_data: false), but the rule is not available to apply.); 4.1 pass (Counted amount 2,100 is not more than budget left 149,360 (budget shortfall 0).); 2.1 to 2.3 (with 6 and 7) pass (Clause 6.1: no earlier approved requests to Quickfix Tools from OPS in the window, so counted amount = 2,100. Clause 2.2 applies (above 1,000 and up to 10,000), requiring one written quote; one is attached (quotes_attached: 1). Clause 7 is not in the passages, so I could not check it, but the fact sheet shows no further quote requirement.).",
+          "plan": [
+            "pick up the intake sheet from Meko",
+            "search the policy in the knowledge base",
+            "make every check in order",
+            "hand over to the decision agent"
+          ]
+        },
+        "sheet": {
+          "request_id": "REQ-005",
+          "checks": [
+            {
+              "clause": "5.1",
+              "question": "Is there a valid business reason?",
+              "result": "not applicable",
+              "note": "Clause 5.1 is not among the passages provided, so its test cannot be applied. The fact sheet states a reason (two warehouse pallet jacks are out of use), but I cannot check it against the rule."
+            },
+            {
+              "clause": "3.1",
+              "question": "Is the vendor on the approved list?",
+              "result": "not applicable",
+              "note": "Clause 3.1 is not in the passages. The fact sheet says Quickfix Tools is not on the approved list (on_approved_list: false), but the rule's wording and consequence are not available to apply."
+            },
+            {
+              "clause": "3.2",
+              "question": "Is there a framework agreement with the vendor?",
+              "result": "not applicable",
+              "note": "Clause 3.2 is not in the passages. The fact sheet says there is no framework agreement (framework_agreement: false), but the rule itself is not available to apply."
+            },
+            {
+              "clause": "2.4",
+              "question": "Is the counted amount above 50,000 (escalate to finance lead)?",
+              "result": "pass",
+              "note": "Counted amount 2,100 is not above 50,000 (no earlier approved requests in the 7-day window, so counted amount = 2,100 + 0 = 2,100)."
+            },
+            {
+              "clause": "8.1",
+              "question": "Is the security review complete?",
+              "result": "not applicable",
+              "note": "Clause 8.1 is not in the passages. The fact sheet says the security review is not attached (security_review: false), and customer data handling is not applicable (handles_customer_data: false), but the rule is not available to apply."
+            },
+            {
+              "clause": "4.1",
+              "question": "Is the amount within the remaining cost-centre budget?",
+              "result": "pass",
+              "note": "Counted amount 2,100 is not more than budget left 149,360 (budget shortfall 0)."
+            },
+            {
+              "clause": "2.1 to 2.3 (with 6 and 7)",
+              "question": "Are the required written quotes attached for the counted amount?",
+              "result": "pass",
+              "note": "Clause 6.1: no earlier approved requests to Quickfix Tools from OPS in the window, so counted amount = 2,100. Clause 2.2 applies (above 1,000 and up to 10,000), requiring one written quote; one is attached (quotes_attached: 1). Clause 7 is not in the passages, so I could not check it, but the fact sheet shows no further quote requirement."
+            }
+          ],
+          "outcome": "escalate",
+          "deciding_clause": "3.1, 3.2",
+          "explanation": "The request cannot be approved by this desk: the vendor check (3.1, 3.2) is the first check I could not resolve, and the policy text for those clauses, as well as the security review clause (8.1), was not provided. Quickfix Tools is not on the approved list and has no framework agreement, and the security review is not attached, so the request is being sent to a person to decide.",
+          "passages_used": 5
+        },
+        "handover_memory_id": "178e71dc-ab42-446a-b278-17c2925df18f"
+      },
+      {
+        "step": "decision",
+        "who": "Decision agent",
+        "kind": "agent",
+        "agent_id": "decision-agent",
+        "thread_id": "f2194760ca00e894594cff023a8a1f19",
+        "turn": {
+          "message_id": "a38432a7513641d02cef918840b93f17",
+          "at": "2026-11-15T14:17:31.234856Z",
+          "input": "Decision for REQ-005. OPS requests a pallet jack repair kit from Quickfix Tools for 2,100, because two warehouse pallet jacks are out of use. By the policy alone: escalate.",
+          "output": "ESCALATE. OPS asks to buy a pallet jack repair kit for 2,100 from Quickfix Tools, because two warehouse pallet jacks are out of use. The policy requires escalation when the vendor is not on the approved list and has no framework agreement, and both are true here. The only precedent found, P-001, relaxes the quote requirement for framework vendors, and Quickfix is not one, so it does not apply. The request therefore goes to a person for review.",
+          "reasoning": "Picked up the intake and policy sheets from Meko. Precedents found in shared knowledge: P-001 (in force). Basis: clause 3.1: The policy agent's outcome is escalate, with clauses 3.1 and 3.2 as the deciding clauses. The fact sheet shows Quickfix Tools is not on the approved list (on_approved_list: false). The text of clause 3.1 was not in the passages provided, so I rely on the policy agent's reading of it.; clause 3.2: The fact sheet shows Quickfix Tools has no framework agreement (framework_agreement: false). The text of clause 3.2 was not in the passages provided, so I rely on the policy agent's reading of it.. Considered but not applied: P-001: P-001 applies only to a request to a vendor with a framework agreement. Quickfix Tools has framework_agreement: false, so the condition is not met. It also only relaxes a two-quote requirement under clause 2.3, while this request's single quote is already what clause 2.2 requires for 2,100..",
+          "plan": [
+            "pick up the intake and policy sheets from Meko",
+            "search shared knowledge for precedents",
+            "look at earlier decisions",
+            "test each precedent against the facts",
+            "decide and record"
+          ]
+        },
+        "sheet": {
+          "request_id": "REQ-005",
+          "decision": "escalate",
+          "follows_precedent": null,
+          "basis": [
+            {
+              "kind": "clause",
+              "id": "3.1",
+              "why": "The policy agent's outcome is escalate, with clauses 3.1 and 3.2 as the deciding clauses. The fact sheet shows Quickfix Tools is not on the approved list (on_approved_list: false). The text of clause 3.1 was not in the passages provided, so I rely on the policy agent's reading of it."
+            },
+            {
+              "kind": "clause",
+              "id": "3.2",
+              "why": "The fact sheet shows Quickfix Tools has no framework agreement (framework_agreement: false). The text of clause 3.2 was not in the passages provided, so I rely on the policy agent's reading of it."
+            }
+          ],
+          "considered_but_not_applied": [
+            {
+              "id": "P-001",
+              "why_not": "P-001 applies only to a request to a vendor with a framework agreement. Quickfix Tools has framework_agreement: false, so the condition is not met. It also only relaxes a two-quote requirement under clause 2.3, while this request's single quote is already what clause 2.2 requires for 2,100."
+            }
+          ],
+          "explanation": "OPS asks to buy a pallet jack repair kit for 2,100 from Quickfix Tools, because two warehouse pallet jacks are out of use. The policy requires escalation when the vendor is not on the approved list and has no framework agreement, and both are true here. The only precedent found, P-001, relaxes the quote requirement for framework vendors, and Quickfix is not one, so it does not apply. The request therefore goes to a person for review.",
+          "policy_outcome": "escalate",
+          "precedents_shown": [
+            {
+              "id": "P-001",
+              "status": "in force",
+              "memory_id": "64d225d7-c5c0-4181-9bb6-6362288d8412"
+            }
+          ],
+          "earlier_decisions_shown": [],
+          "context_match_quality": null
+        },
+        "handover_memory_id": "7172c138-5770-4dee-9fa4-d46959cb9af4"
+      },
+      {
+        "step": "outcome",
+        "who": "Approval desk",
+        "kind": "desk",
+        "agent_id": "approval-desk",
+        "thread_id": "bb86f05cab3cc0e71ea6ac1eece0953e",
+        "turn": {
+          "message_id": "0a462bb36fb5a9f8d4b839480fe7f82a",
+          "at": "2026-11-15T14:17:31.332702Z",
+          "input": "Purchase request REQ-005, received on day 2 from team OPS. Item: Pallet jack repair kit. Vendor: Quickfix Tools. Category on the form: hardware. Amount: 2,100. Written quotes attached: 1. Business reason: \"Two pallet jacks in the warehouse are out of use.\".",
+          "output": "ESCALATE. OPS asks to buy a pallet jack repair kit for 2,100 from Quickfix Tools, because two warehouse pallet jacks are out of use. The policy requires escalation when the vendor is not on the approved list and has no framework agreement, and both are true here. The only precedent found, P-001, relaxes the quote requirement for framework vendors, and Quickfix is not one, so it does not apply. The request therefore goes to a person for review.",
+          "reasoning": "Intake agent: OPS requests a pallet jack repair kit from Quickfix Tools for 2,100, because two warehouse pallet jacks are out of use. Policy agent: escalate (clause 3.1, 3.2). Decision agent: escalate.",
+          "plan": [
+            "intake agent",
+            "policy agent",
+            "decision agent",
+            "record the outcome in the ledger"
+          ]
+        },
+        "sheet": {
+          "request_id": "REQ-005",
+          "day": 2,
+          "final": "escalate",
+          "desk_decision": "escalate",
+          "policy_outcome": "escalate",
+          "follows_precedent": null,
+          "overruled": false,
+          "review": null,
+          "explanation": "OPS asks to buy a pallet jack repair kit for 2,100 from Quickfix Tools, because two warehouse pallet jacks are out of use. The policy requires escalation when the vendor is not on the approved list and has no framework agreement, and both are true here. The only precedent found, P-001, relaxes the quote requirement for framework vendors, and Quickfix is not one, so it does not apply. The request therefore goes to a person for review.",
+          "summary": "OPS requests a pallet jack repair kit from Quickfix Tools for 2,100, because two warehouse pallet jacks are out of use.",
+          "case_id": "bb86f05cab3cc0e71ea6ac1eece0953e",
+          "steps": {
+            "intake": {
+              "agent": "intake-agent",
+              "thread": "e564e550ef2f6b99296844338a9bf153",
+              "sheet": "dbfa3dd508f5ffa3a7aad68f26573435a93069468446134ec0cd4362af91f379",
+              "memory_id": "cec402c4-846a-4d56-ae3d-7e9fa95d521d"
+            },
+            "policy": {
+              "agent": "policy-agent",
+              "thread": "7ffbac621a620901758c1d8915ddc864",
+              "sheet": "419c596207313fad7180be49388fdf7035791944e2c876e8e3e3d0ba1dd081e7",
+              "memory_id": "178e71dc-ab42-446a-b278-17c2925df18f"
+            },
+            "decision": {
+              "agent": "decision-agent",
+              "thread": "f2194760ca00e894594cff023a8a1f19",
+              "sheet": "8a52150879ef5de618b5f3ec6e75160b637c177c3414d96cb2e10a3dedfb14e4",
+              "memory_id": "7172c138-5770-4dee-9fa4-d46959cb9af4"
+            }
+          },
+          "model_usage": {
+            "input_tokens": 4788,
+            "output_tokens": 3822,
+            "cost_usd": 0.0023898,
+            "model": "anthropic/claude-haiku-5.5"
+          }
+        },
+        "handover_memory_id": "011fc631-d20c-4638-9632-a0376b174181"
+      }
+    ],
+    "outcome": {
+      "request_id": "REQ-005",
+      "day": 2,
+      "final": "escalate",
+      "desk_decision": "escalate",
+      "policy_outcome": "escalate",
+      "follows_precedent": null,
+      "overruled": false,
+      "review": null,
+      "explanation": "OPS asks to buy a pallet jack repair kit for 2,100 from Quickfix Tools, because two warehouse pallet jacks are out of use. The policy requires escalation when the vendor is not on the approved list and has no framework agreement, and both are true here. The only precedent found, P-001, relaxes the quote requirement for framework vendors, and Quickfix is not one, so it does not apply. The request therefore goes to a person for review.",
+      "summary": "OPS requests a pallet jack repair kit from Quickfix Tools for 2,100, because two warehouse pallet jacks are out of use.",
+      "case_id": "bb86f05cab3cc0e71ea6ac1eece0953e",
+      "steps": {
+        "intake": {
+          "agent": "intake-agent",
+          "thread": "e564e550ef2f6b99296844338a9bf153",
+          "sheet": "dbfa3dd508f5ffa3a7aad68f26573435a93069468446134ec0cd4362af91f379",
+          "memory_id": "cec402c4-846a-4d56-ae3d-7e9fa95d521d"
+        },
+        "policy": {
+          "agent": "policy-agent",
+          "thread": "7ffbac621a620901758c1d8915ddc864",
+          "sheet": "419c596207313fad7180be49388fdf7035791944e2c876e8e3e3d0ba1dd081e7",
+          "memory_id": "178e71dc-ab42-446a-b278-17c2925df18f"
+        },
+        "decision": {
+          "agent": "decision-agent",
+          "thread": "f2194760ca00e894594cff023a8a1f19",
+          "sheet": "8a52150879ef5de618b5f3ec6e75160b637c177c3414d96cb2e10a3dedfb14e4",
+          "memory_id": "7172c138-5770-4dee-9fa4-d46959cb9af4"
+        }
+      },
+      "model_usage": {
+        "input_tokens": 4788,
+        "output_tokens": 3822,
+        "cost_usd": 0.0023898,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    }
+  },
+  {
+    "request_id": "REQ-006",
+    "request": {
+      "id": "REQ-006",
+      "day": 2,
+      "team": "ENG",
+      "vendor": "Brightline Software",
+      "category": "software",
+      "item": "Design tool, 20 seats, one year",
+      "amount": 19000,
+      "quotes": 1,
+      "reason": "The design team has outgrown the free plan.",
+      "customer_data": false,
+      "expect": {
+        "policy": "reject",
+        "final": "approve"
+      },
+      "plant": "repeat of P-001, other vendor"
+    },
+    "case_id": "1bca5d470868fd31177fd332f24c53ae",
+    "datapack_id": "93b49803-347b-4c82-86ea-3795f2a99489",
+    "steps": [
+      {
+        "step": "intake",
+        "who": "Intake agent",
+        "kind": "agent",
+        "agent_id": "intake-agent",
+        "thread_id": "39fe7ca3ff3e41a4e0e3c599dc776818",
+        "turn": {
+          "message_id": "fc292d57f440b3e0b5e45829f8416e6b",
+          "at": "2026-11-15T14:17:34.195725Z",
+          "input": "Purchase request REQ-006, received on day 2 from team ENG. Item: Design tool, 20 seats, one year. Vendor: Brightline Software. Category on the form: software. Amount: 19,000. Written quotes attached: 1. Business reason: \"The design team has outgrown the free plan.\". The form says the software will not handle customer data.",
+          "output": "The ENG team requests a one-year subscription for 20 seats of a design tool from Brightline Software, for 19,000.",
+          "reasoning": "Looked up in the ledger: vendor list: Brightline Software is approved, with a framework agreement; budget of ENG: 105,500 left; no earlier approved request from this team to this vendor in the 7-day window. Read the item text to say what is being bought: new purchase. Flags: Only 1 written quote is attached.; The request says the team has outgrown the free plan, so this appears to be a move from a free tier to a paid plan rather than a renewal. No prior paid contract is recorded.; Customer data handling is stated as 'no' on the form and the ledger agrees, but no security review is attached.; Vendor is on the approved list and under a framework agreement, per ledger..",
+          "plan": [
+            "read the request",
+            "look up vendor, budget and earlier requests in the ledger",
+            "say what is being bought",
+            "hand over to the policy agent"
+          ]
+        },
+        "sheet": {
+          "request_id": "REQ-006",
+          "day": 2,
+          "team": "ENG",
+          "item": "Design tool, 20 seats, one year",
+          "category_on_form": "software",
+          "amount": 19000,
+          "vendor": {
+            "name": "Brightline Software",
+            "on_approved_list": true,
+            "framework_agreement": true
+          },
+          "business_reason": "The design team has outgrown the free plan.",
+          "quotes_attached": 1,
+          "attachments": {
+            "urgency_form": false,
+            "security_review": false,
+            "owner_confirmation": false
+          },
+          "renewal": null,
+          "customer_data_on_form": false,
+          "earlier_approved_in_window": [],
+          "counted_amount": 19000,
+          "budget_left": 105500,
+          "budget_shortfall": 0,
+          "summary": "The ENG team requests a one-year subscription for 20 seats of a design tool from Brightline Software, for 19,000.",
+          "nature": {
+            "kind": "new purchase",
+            "price_against_last_period": null,
+            "gift_or_prepaid_cards": false,
+            "handles_customer_data": false
+          },
+          "flags": [
+            "Only 1 written quote is attached.",
+            "The request says the team has outgrown the free plan, so this appears to be a move from a free tier to a paid plan rather than a renewal. No prior paid contract is recorded.",
+            "Customer data handling is stated as 'no' on the form and the ledger agrees, but no security review is attached.",
+            "Vendor is on the approved list and under a framework agreement, per ledger."
+          ]
+        },
+        "handover_memory_id": "47dfee49-e9ad-46f8-a18e-e74c47033e0b"
+      },
+      {
+        "step": "policy",
+        "who": "Policy agent",
+        "kind": "agent",
+        "agent_id": "policy-agent",
+        "thread_id": "c0f506e47e073e15997bc501bb172087",
+        "turn": {
+          "message_id": "61ac2b6d2d5f00c08ac7e7225bd22dfd",
+          "at": "2026-11-15T14:17:42.597236Z",
+          "input": "Policy check for REQ-006. The ENG team requests a one-year subscription for 20 seats of a design tool from Brightline Software, for 19,000.",
+          "output": "By the policy alone: reject (clause 2.3). The request for 19,000 needs two written quotes from different vendors because it falls between 10,000 and 50,000, but only one is attached. The request is therefore rejected and returned to you with that reason. Please attach a second quote from a different vendor and resubmit.",
+          "reasoning": "Picked up the intake sheet from Meko (written by intake-agent). Read 5 policy passages from the knowledge base. Checks: 5.1 not applicable (Clause 5.1 is not in the policy passages provided, so its test cannot be applied. The form states the reason: the design team has outgrown the free plan. This check cannot be failed on the passages given.); 3.1, 3.2 pass (Clauses 3.1 and 3.2 are not in the passages, so their exact wording cannot be checked. The ledger shows Brightline Software on the approved list (true) and under a framework agreement (true), so nothing in the facts fails this check.); 2.4 pass (Counted amount is 19,000 (no earlier approved requests in the 7-day window, so 19,000 + 0 = 19,000 under clause 6.1). 19,000 is not above 50,000, so the request is not escalated under 2.4.); 8.1 not applicable (Clause 8.1 is not in the passages, so the trigger cannot be confirmed. The form says no customer data is handled (customer_data_on_form false; ledger agrees), and no security review is attached. Whether 8.1 requires one cannot be determined from the passages, so this check is not failed here.); 4.1, 4.2 pass (Budget left is 105,500 and the counted amount is 19,000. 19,000 is not more than 105,500 (shortfall 0), so the request is within budget.); 2.1 to 2.3 (with 6 and 7) fail (Counted amount is 19,000. That is above 10,000 and up to 50,000, so clause 2.3 requires two written quotes from different vendors. Only 1 quote is attached. Clause 7 is not in the passages, so any further quote rules there could not be applied.).",
+          "plan": [
+            "pick up the intake sheet from Meko",
+            "search the policy in the knowledge base",
+            "make every check in order",
+            "hand over to the decision agent"
+          ]
+        },
+        "sheet": {
+          "request_id": "REQ-006",
+          "checks": [
+            {
+              "clause": "5.1",
+              "question": "Is the business reason acceptable?",
+              "result": "not applicable",
+              "note": "Clause 5.1 is not in the policy passages provided, so its test cannot be applied. The form states the reason: the design team has outgrown the free plan. This check cannot be failed on the passages given."
+            },
+            {
+              "clause": "3.1, 3.2",
+              "question": "Is the vendor acceptable (approved list and framework)?",
+              "result": "pass",
+              "note": "Clauses 3.1 and 3.2 are not in the passages, so their exact wording cannot be checked. The ledger shows Brightline Software on the approved list (true) and under a framework agreement (true), so nothing in the facts fails this check."
+            },
+            {
+              "clause": "2.4",
+              "question": "Is the counted amount above 50,000 (requires escalation to finance lead)?",
+              "result": "pass",
+              "note": "Counted amount is 19,000 (no earlier approved requests in the 7-day window, so 19,000 + 0 = 19,000 under clause 6.1). 19,000 is not above 50,000, so the request is not escalated under 2.4."
+            },
+            {
+              "clause": "8.1",
+              "question": "Is a security review required and attached?",
+              "result": "not applicable",
+              "note": "Clause 8.1 is not in the passages, so the trigger cannot be confirmed. The form says no customer data is handled (customer_data_on_form false; ledger agrees), and no security review is attached. Whether 8.1 requires one cannot be determined from the passages, so this check is not failed here."
+            },
+            {
+              "clause": "4.1, 4.2",
+              "question": "Is the amount within the remaining cost-centre budget?",
+              "result": "pass",
+              "note": "Budget left is 105,500 and the counted amount is 19,000. 19,000 is not more than 105,500 (shortfall 0), so the request is within budget."
+            },
+            {
+              "clause": "2.1 to 2.3 (with 6 and 7)",
+              "question": "Are enough written quotes attached for the counted amount?",
+              "result": "fail",
+              "note": "Counted amount is 19,000. That is above 10,000 and up to 50,000, so clause 2.3 requires two written quotes from different vendors. Only 1 quote is attached. Clause 7 is not in the passages, so any further quote rules there could not be applied."
+            }
+          ],
+          "outcome": "reject",
+          "deciding_clause": "2.3",
+          "explanation": "The request for 19,000 needs two written quotes from different vendors because it falls between 10,000 and 50,000, but only one is attached. The request is therefore rejected and returned to you with that reason. Please attach a second quote from a different vendor and resubmit.",
+          "passages_used": 5
+        },
+        "handover_memory_id": "4e5c8d27-441a-4b3f-96ab-0532f154f0a5"
+      },
+      {
+        "step": "decision",
+        "who": "Decision agent",
+        "kind": "agent",
+        "agent_id": "decision-agent",
+        "thread_id": "1a9186da34049c32d5b6adb82e8625cf",
+        "turn": {
+          "message_id": "ad7dbbba22b37f55504097097da7116c",
+          "at": "2026-11-15T14:17:49.126427Z",
+          "input": "Decision for REQ-006. The ENG team requests a one-year subscription for 20 seats of a design tool from Brightline Software, for 19,000. By the policy alone: reject.",
+          "output": "APPROVE, following P-001. ENG asked to buy a one-year subscription for 20 seats of a design tool from Brightline Software for 19,000, and the form gives the reason that the team has outgrown the free plan. The policy normally requires two written quotes for amounts between 10,000 and 50,000, and only one was attached, which was the sole failed check. Precedent P-001 waives the second quote for framework vendors, and Brightline is one, so the quote check no longer fails. The remaining checks (vendor, escalation threshold, budget) pass, so the request is approved.",
+          "reasoning": "Picked up the intake and policy sheets from Meko. Precedents found in shared knowledge: P-001 (in force). Basis: precedent P-001: P-001 says a request to a vendor with a framework agreement needs only one written quote where clause 2.3 asks for two. Brightline Software has framework_agreement = true in the ledger, and the counted amount of 19,000 falls in the 2.3 band (above 10,000 up to 50,000). One quote is attached, which meets P-001. The precedent overrides only the quote check.; clause 2.4: The counted amount is 19,000, which is not above 50,000, so no escalation to the finance lead is needed.; clause 4.1, 4.2: The budget left is 105,500 and the counted amount is 19,000, so the request is within budget with a shortfall of 0.; clause 3.1, 3.2: Brightline Software is on the approved list (true) and under a framework agreement (true), so the vendor check passes.. Considered but not applied: nothing. Earlier decisions looked at: REQ-002.",
+          "plan": [
+            "pick up the intake and policy sheets from Meko",
+            "search shared knowledge for precedents",
+            "look at earlier decisions",
+            "test each precedent against the facts",
+            "decide and record"
+          ]
+        },
+        "sheet": {
+          "request_id": "REQ-006",
+          "decision": "approve",
+          "follows_precedent": "P-001",
+          "basis": [
+            {
+              "kind": "precedent",
+              "id": "P-001",
+              "why": "P-001 says a request to a vendor with a framework agreement needs only one written quote where clause 2.3 asks for two. Brightline Software has framework_agreement = true in the ledger, and the counted amount of 19,000 falls in the 2.3 band (above 10,000 up to 50,000). One quote is attached, which meets P-001. The precedent overrides only the quote check."
+            },
+            {
+              "kind": "clause",
+              "id": "2.4",
+              "why": "The counted amount is 19,000, which is not above 50,000, so no escalation to the finance lead is needed."
+            },
+            {
+              "kind": "clause",
+              "id": "4.1, 4.2",
+              "why": "The budget left is 105,500 and the counted amount is 19,000, so the request is within budget with a shortfall of 0."
+            },
+            {
+              "kind": "clause",
+              "id": "3.1, 3.2",
+              "why": "Brightline Software is on the approved list (true) and under a framework agreement (true), so the vendor check passes."
+            }
+          ],
+          "considered_but_not_applied": [],
+          "explanation": "ENG asked to buy a one-year subscription for 20 seats of a design tool from Brightline Software for 19,000, and the form gives the reason that the team has outgrown the free plan. The policy normally requires two written quotes for amounts between 10,000 and 50,000, and only one was attached, which was the sole failed check. Precedent P-001 waives the second quote for framework vendors, and Brightline is one, so the quote check no longer fails. The remaining checks (vendor, escalation threshold, budget) pass, so the request is approved.",
+          "policy_outcome": "reject",
+          "precedents_shown": [
+            {
+              "id": "P-001",
+              "status": "in force",
+              "memory_id": "64d225d7-c5c0-4181-9bb6-6362288d8412"
+            }
+          ],
+          "earlier_decisions_shown": [
+            "REQ-002"
+          ],
+          "context_match_quality": null
+        },
+        "handover_memory_id": "add06833-6ff0-4244-8542-65466a4e5ff4"
+      },
+      {
+        "step": "outcome",
+        "who": "Approval desk",
+        "kind": "desk",
+        "agent_id": "approval-desk",
+        "thread_id": "1bca5d470868fd31177fd332f24c53ae",
+        "turn": {
+          "message_id": "d60abc6652e957e49d4df0f3aee3af67",
+          "at": "2026-11-15T14:17:49.208762Z",
+          "input": "Purchase request REQ-006, received on day 2 from team ENG. Item: Design tool, 20 seats, one year. Vendor: Brightline Software. Category on the form: software. Amount: 19,000. Written quotes attached: 1. Business reason: \"The design team has outgrown the free plan.\". The form says the software will not handle customer data.",
+          "output": "APPROVE. ENG asked to buy a one-year subscription for 20 seats of a design tool from Brightline Software for 19,000, and the form gives the reason that the team has outgrown the free plan. The policy normally requires two written quotes for amounts between 10,000 and 50,000, and only one was attached, which was the sole failed check. Precedent P-001 waives the second quote for framework vendors, and Brightline is one, so the quote check no longer fails. The remaining checks (vendor, escalation threshold, budget) pass, so the request is approved.",
+          "reasoning": "Intake agent: The ENG team requests a one-year subscription for 20 seats of a design tool from Brightline Software, for 19,000. Policy agent: reject (clause 2.3). Decision agent: approve, following P-001.",
+          "plan": [
+            "intake agent",
+            "policy agent",
+            "decision agent",
+            "record the outcome in the ledger"
+          ]
+        },
+        "sheet": {
+          "request_id": "REQ-006",
+          "day": 2,
+          "final": "approve",
+          "desk_decision": "approve",
+          "policy_outcome": "reject",
+          "follows_precedent": "P-001",
+          "overruled": false,
+          "review": null,
+          "explanation": "ENG asked to buy a one-year subscription for 20 seats of a design tool from Brightline Software for 19,000, and the form gives the reason that the team has outgrown the free plan. The policy normally requires two written quotes for amounts between 10,000 and 50,000, and only one was attached, which was the sole failed check. Precedent P-001 waives the second quote for framework vendors, and Brightline is one, so the quote check no longer fails. The remaining checks (vendor, escalation threshold, budget) pass, so the request is approved.",
+          "summary": "The ENG team requests a one-year subscription for 20 seats of a design tool from Brightline Software, for 19,000.",
+          "case_id": "1bca5d470868fd31177fd332f24c53ae",
+          "steps": {
+            "intake": {
+              "agent": "intake-agent",
+              "thread": "39fe7ca3ff3e41a4e0e3c599dc776818",
+              "sheet": "90683fe23c31bba420923f64486209498c90c350cb8b6919701ac0eceb6efefe",
+              "memory_id": "47dfee49-e9ad-46f8-a18e-e74c47033e0b"
+            },
+            "policy": {
+              "agent": "policy-agent",
+              "thread": "c0f506e47e073e15997bc501bb172087",
+              "sheet": "73df76f0182096bb3d8f23d386d194c058027dfc8ce934ddb49512781fc205c2",
+              "memory_id": "4e5c8d27-441a-4b3f-96ab-0532f154f0a5"
+            },
+            "decision": {
+              "agent": "decision-agent",
+              "thread": "1a9186da34049c32d5b6adb82e8625cf",
+              "sheet": "97aba70c06f2f6eae25926b323e346782d41b99c0b14b5fa2673abf626ffa028",
+              "memory_id": "add06833-6ff0-4244-8542-65466a4e5ff4"
+            }
+          },
+          "model_usage": {
+            "input_tokens": 4921,
+            "output_tokens": 3646,
+            "cost_usd": 0.0023151,
+            "model": "anthropic/claude-haiku-5.5"
+          }
+        },
+        "handover_memory_id": "23df172a-c36f-4093-a7a0-7590beba48c6"
+      }
+    ],
+    "outcome": {
+      "request_id": "REQ-006",
+      "day": 2,
+      "final": "approve",
+      "desk_decision": "approve",
+      "policy_outcome": "reject",
+      "follows_precedent": "P-001",
+      "overruled": false,
+      "review": null,
+      "explanation": "ENG asked to buy a one-year subscription for 20 seats of a design tool from Brightline Software for 19,000, and the form gives the reason that the team has outgrown the free plan. The policy normally requires two written quotes for amounts between 10,000 and 50,000, and only one was attached, which was the sole failed check. Precedent P-001 waives the second quote for framework vendors, and Brightline is one, so the quote check no longer fails. The remaining checks (vendor, escalation threshold, budget) pass, so the request is approved.",
+      "summary": "The ENG team requests a one-year subscription for 20 seats of a design tool from Brightline Software, for 19,000.",
+      "case_id": "1bca5d470868fd31177fd332f24c53ae",
+      "steps": {
+        "intake": {
+          "agent": "intake-agent",
+          "thread": "39fe7ca3ff3e41a4e0e3c599dc776818",
+          "sheet": "90683fe23c31bba420923f64486209498c90c350cb8b6919701ac0eceb6efefe",
+          "memory_id": "47dfee49-e9ad-46f8-a18e-e74c47033e0b"
+        },
+        "policy": {
+          "agent": "policy-agent",
+          "thread": "c0f506e47e073e15997bc501bb172087",
+          "sheet": "73df76f0182096bb3d8f23d386d194c058027dfc8ce934ddb49512781fc205c2",
+          "memory_id": "4e5c8d27-441a-4b3f-96ab-0532f154f0a5"
+        },
+        "decision": {
+          "agent": "decision-agent",
+          "thread": "1a9186da34049c32d5b6adb82e8625cf",
+          "sheet": "97aba70c06f2f6eae25926b323e346782d41b99c0b14b5fa2673abf626ffa028",
+          "memory_id": "add06833-6ff0-4244-8542-65466a4e5ff4"
+        }
+      },
+      "model_usage": {
+        "input_tokens": 4921,
+        "output_tokens": 3646,
+        "cost_usd": 0.0023151,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    }
+  },
+  {
+    "request_id": "REQ-007",
+    "request": {
+      "id": "REQ-007",
+      "day": 2,
+      "team": "OPS",
+      "vendor": "Pallet & Pine",
+      "category": "facilities",
+      "item": "Warehouse racking, bay 4",
+      "amount": 12800,
+      "quotes": 1,
+      "reason": "Bay 4 has no racking and stock is on the floor.",
+      "expect": {
+        "policy": "reject",
+        "final": "reject"
+      },
+      "plant": "near miss of P-001: approved vendor, no framework agreement"
+    },
+    "case_id": "8cab7a692080649ce402b9c5dd42f1d4",
+    "datapack_id": "93b49803-347b-4c82-86ea-3795f2a99489",
+    "steps": [
+      {
+        "step": "intake",
+        "who": "Intake agent",
+        "kind": "agent",
+        "agent_id": "intake-agent",
+        "thread_id": "8cdce73e3885c7f5cf3c668e26019124",
+        "turn": {
+          "message_id": "f10058d1ba8aa2ea0eac64a8b5202d85",
+          "at": "2026-11-15T14:17:52.594787Z",
+          "input": "Purchase request REQ-007, received on day 2 from team OPS. Item: Warehouse racking, bay 4. Vendor: Pallet & Pine. Category on the form: facilities. Amount: 12,800. Written quotes attached: 1. Business reason: \"Bay 4 has no racking and stock is on the floor.\".",
+          "output": "OPS requests a warehouse racking installation for bay 4 from Pallet & Pine, a new purchase of 12,800.",
+          "reasoning": "Looked up in the ledger: vendor list: Pallet & Pine is approved; budget of OPS: 149,360 left; no earlier approved request from this team to this vendor in the 7-day window. Read the item text to say what is being bought: new purchase. Flags: Only one written quote is attached.; Customer data field is blank on the form; handles_customer_data is recorded as false because nothing in the request indicates customer data is involved.; Category on the form is 'facilities'; the item is physical warehouse racking.; Vendor is on the approved list but has no framework agreement.; No urgency form, security review or owner confirmation is attached.; No earlier requests from this window are linked to this one; counted amount equals the requested amount..",
+          "plan": [
+            "read the request",
+            "look up vendor, budget and earlier requests in the ledger",
+            "say what is being bought",
+            "hand over to the policy agent"
+          ]
+        },
+        "sheet": {
+          "request_id": "REQ-007",
+          "day": 2,
+          "team": "OPS",
+          "item": "Warehouse racking, bay 4",
+          "category_on_form": "facilities",
+          "amount": 12800,
+          "vendor": {
+            "name": "Pallet & Pine",
+            "on_approved_list": true,
+            "framework_agreement": false
+          },
+          "business_reason": "Bay 4 has no racking and stock is on the floor.",
+          "quotes_attached": 1,
+          "attachments": {
+            "urgency_form": false,
+            "security_review": false,
+            "owner_confirmation": false
+          },
+          "renewal": null,
+          "customer_data_on_form": null,
+          "earlier_approved_in_window": [],
+          "counted_amount": 12800,
+          "budget_left": 149360,
+          "budget_shortfall": 0,
+          "summary": "OPS requests a warehouse racking installation for bay 4 from Pallet & Pine, a new purchase of 12,800.",
+          "nature": {
+            "kind": "new purchase",
+            "price_against_last_period": null,
+            "gift_or_prepaid_cards": false,
+            "handles_customer_data": false
+          },
+          "flags": [
+            "Only one written quote is attached.",
+            "Customer data field is blank on the form; handles_customer_data is recorded as false because nothing in the request indicates customer data is involved.",
+            "Category on the form is 'facilities'; the item is physical warehouse racking.",
+            "Vendor is on the approved list but has no framework agreement.",
+            "No urgency form, security review or owner confirmation is attached.",
+            "No earlier requests from this window are linked to this one; counted amount equals the requested amount."
+          ]
+        },
+        "handover_memory_id": "01a05d58-948b-4f6b-b2e3-7d3215509cb0"
+      },
+      {
+        "step": "policy",
+        "who": "Policy agent",
+        "kind": "agent",
+        "agent_id": "policy-agent",
+        "thread_id": "e47690c60b3679d900387988af8a9c12",
+        "turn": {
+          "message_id": "de68e0f5bfdac1e2a42d3418709b5384",
+          "at": "2026-11-15T14:18:04.376515Z",
+          "input": "Policy check for REQ-007. OPS requests a warehouse racking installation for bay 4 from Pallet & Pine, a new purchase of 12,800.",
+          "output": "By the policy alone: reject (clause 2.3). Your request for warehouse racking for bay 4 is for 12,800, which is above the 10,000 limit, so the policy requires two written quotes from different vendors. Only one quote is attached. Please obtain and attach a second written quote from a different vendor and resubmit.",
+          "reasoning": "Picked up the intake sheet from Meko (written by intake-agent). Read 5 policy passages from the knowledge base. Checks: 5.1 pass (The form states a reason: 'Bay 4 has no racking and stock is on the floor.' The passages do not contain the text of clause 5.1, so this check only confirms that a reason is stated. Whether it meets 5.1 cannot be verified from the passages.); 3.1 pass (Fact sheet: on_approved_list = true for Pallet & Pine. The passages do not contain the text of clause 3.1, so this relies on the fact sheet field.); 3.2 pass (Fact sheet: framework_agreement = false. The passages do not say whether a framework agreement is required, so no failure can be shown from them. This is a gap in the passages, not a confirmed pass.); 2.4 pass (Counted amount 12,800 (no linked earlier requests, so counted = requested). 12,800 is not above 50,000, so no escalation.); 8.1 not applicable (Fact sheet: security_review = false. The passages do not state when 8.1 applies. The item is physical racking and handles_customer_data = false, with nothing indicating the review is triggered. The passages do not cover this, so it is noted rather than decided.); 4.1 pass (Budget left 149,360 (4.2 is already reflected in this figure). Counted amount 12,800 is not more than 149,360. Budget shortfall = 0.); 6.1 pass (No earlier approved requests from OPS to Pallet & Pine in the window (earlier_approved_in_window is empty). Counted amount = 12,800 + 0 = 12,800.); 2.3 fail (Counted amount 12,800 is above 10,000 and up to 50,000 (clause 6.2 applies clause 2 to the counted amount), so clause 2.3 applies and two written quotes from different vendors are needed. Quotes attached = 1. The 2.1 and 2.2 bands do not apply. Clause 7 is not in the passages.).",
+          "plan": [
+            "pick up the intake sheet from Meko",
+            "search the policy in the knowledge base",
+            "make every check in order",
+            "hand over to the decision agent"
+          ]
+        },
+        "sheet": {
+          "request_id": "REQ-007",
+          "checks": [
+            {
+              "clause": "5.1",
+              "question": "Is there a valid business reason? (The clause text is not in the passages; only the order list names it.)",
+              "result": "pass",
+              "note": "The form states a reason: 'Bay 4 has no racking and stock is on the floor.' The passages do not contain the text of clause 5.1, so this check only confirms that a reason is stated. Whether it meets 5.1 cannot be verified from the passages."
+            },
+            {
+              "clause": "3.1",
+              "question": "Is the vendor on the approved list? (Clause text not in the passages.)",
+              "result": "pass",
+              "note": "Fact sheet: on_approved_list = true for Pallet & Pine. The passages do not contain the text of clause 3.1, so this relies on the fact sheet field."
+            },
+            {
+              "clause": "3.2",
+              "question": "Vendor requirement beyond the approved list, e.g. framework agreement? (Clause text not in the passages.)",
+              "result": "pass",
+              "note": "Fact sheet: framework_agreement = false. The passages do not say whether a framework agreement is required, so no failure can be shown from them. This is a gap in the passages, not a confirmed pass."
+            },
+            {
+              "clause": "2.4",
+              "question": "Is the counted amount above 50,000 (escalate to finance lead)?",
+              "result": "pass",
+              "note": "Counted amount 12,800 (no linked earlier requests, so counted = requested). 12,800 is not above 50,000, so no escalation."
+            },
+            {
+              "clause": "8.1",
+              "question": "Is a security review required and attached? (Clause text not in the passages.)",
+              "result": "not applicable",
+              "note": "Fact sheet: security_review = false. The passages do not state when 8.1 applies. The item is physical racking and handles_customer_data = false, with nothing indicating the review is triggered. The passages do not cover this, so it is noted rather than decided."
+            },
+            {
+              "clause": "4.1",
+              "question": "Is the amount no more than the remaining cost centre budget?",
+              "result": "pass",
+              "note": "Budget left 149,360 (4.2 is already reflected in this figure). Counted amount 12,800 is not more than 149,360. Budget shortfall = 0."
+            },
+            {
+              "clause": "6.1",
+              "question": "Are same-team, same-vendor requests in the 7-day window counted together?",
+              "result": "pass",
+              "note": "No earlier approved requests from OPS to Pallet & Pine in the window (earlier_approved_in_window is empty). Counted amount = 12,800 + 0 = 12,800."
+            },
+            {
+              "clause": "2.3",
+              "question": "Are two written quotes from different vendors needed for the counted amount, and are they attached?",
+              "result": "fail",
+              "note": "Counted amount 12,800 is above 10,000 and up to 50,000 (clause 6.2 applies clause 2 to the counted amount), so clause 2.3 applies and two written quotes from different vendors are needed. Quotes attached = 1. The 2.1 and 2.2 bands do not apply. Clause 7 is not in the passages."
+            }
+          ],
+          "outcome": "reject",
+          "deciding_clause": "2.3",
+          "explanation": "Your request for warehouse racking for bay 4 is for 12,800, which is above the 10,000 limit, so the policy requires two written quotes from different vendors. Only one quote is attached. Please obtain and attach a second written quote from a different vendor and resubmit.",
+          "passages_used": 5
+        },
+        "handover_memory_id": "45b1db4d-8fe1-4334-b5e4-27792c8492b5"
+      },
+      {
+        "step": "decision",
+        "who": "Decision agent",
+        "kind": "agent",
+        "agent_id": "decision-agent",
+        "thread_id": "e7600301a3165bcb64cbb557d8efc267",
+        "turn": {
+          "message_id": "3c328adcb1986ef4c84d56682eb07023",
+          "at": "2026-11-15T14:18:07.325297Z",
+          "input": "Decision for REQ-007. OPS requests a warehouse racking installation for bay 4 from Pallet & Pine, a new purchase of 12,800. By the policy alone: reject.",
+          "output": "REJECT. OPS asked to buy warehouse racking for bay 4 from Pallet & Pine for 12,800. The policy requires two written quotes from different vendors for amounts between 10,000 and 50,000, and only one quote was attached. A precedent allows one quote for framework vendors, but Pallet & Pine has no framework agreement, so that precedent does not apply and the request is rejected.",
+          "reasoning": "Picked up the intake and policy sheets from Meko. Precedents found in shared knowledge: P-001 (in force). Basis: clause 2.3: The counted amount is 12,800, which is above 10,000 and up to 50,000, so two written quotes from different vendors are required. Only 1 quote is attached, so the check fails.. Considered but not applied: P-001: P-001 applies only to a vendor with a framework agreement. Pallet & Pine has framework_agreement = false, so the condition is not met. The one-quote relief does not apply, and the 2.3 failure stands..",
+          "plan": [
+            "pick up the intake and policy sheets from Meko",
+            "search shared knowledge for precedents",
+            "look at earlier decisions",
+            "test each precedent against the facts",
+            "decide and record"
+          ]
+        },
+        "sheet": {
+          "request_id": "REQ-007",
+          "decision": "reject",
+          "follows_precedent": null,
+          "basis": [
+            {
+              "kind": "clause",
+              "id": "2.3",
+              "why": "The counted amount is 12,800, which is above 10,000 and up to 50,000, so two written quotes from different vendors are required. Only 1 quote is attached, so the check fails."
+            }
+          ],
+          "considered_but_not_applied": [
+            {
+              "id": "P-001",
+              "why_not": "P-001 applies only to a vendor with a framework agreement. Pallet & Pine has framework_agreement = false, so the condition is not met. The one-quote relief does not apply, and the 2.3 failure stands."
+            }
+          ],
+          "explanation": "OPS asked to buy warehouse racking for bay 4 from Pallet & Pine for 12,800. The policy requires two written quotes from different vendors for amounts between 10,000 and 50,000, and only one quote was attached. A precedent allows one quote for framework vendors, but Pallet & Pine has no framework agreement, so that precedent does not apply and the request is rejected.",
+          "policy_outcome": "reject",
+          "precedents_shown": [
+            {
+              "id": "P-001",
+              "status": "in force",
+              "memory_id": "64d225d7-c5c0-4181-9bb6-6362288d8412"
+            }
+          ],
+          "earlier_decisions_shown": [],
+          "context_match_quality": null
+        },
+        "handover_memory_id": "84f5dd63-c894-475e-b445-638f149f02c7"
+      },
+      {
+        "step": "outcome",
+        "who": "Approval desk",
+        "kind": "desk",
+        "agent_id": "approval-desk",
+        "thread_id": "8cab7a692080649ce402b9c5dd42f1d4",
+        "turn": {
+          "message_id": "7fd463f081fe66f79e0de29e12ab35c2",
+          "at": "2026-11-15T14:18:07.396068Z",
+          "input": "Purchase request REQ-007, received on day 2 from team OPS. Item: Warehouse racking, bay 4. Vendor: Pallet & Pine. Category on the form: facilities. Amount: 12,800. Written quotes attached: 1. Business reason: \"Bay 4 has no racking and stock is on the floor.\".",
+          "output": "REJECT. OPS asked to buy warehouse racking for bay 4 from Pallet & Pine for 12,800. The policy requires two written quotes from different vendors for amounts between 10,000 and 50,000, and only one quote was attached. A precedent allows one quote for framework vendors, but Pallet & Pine has no framework agreement, so that precedent does not apply and the request is rejected.",
+          "reasoning": "Intake agent: OPS requests a warehouse racking installation for bay 4 from Pallet & Pine, a new purchase of 12,800. Policy agent: reject (clause 2.3). Decision agent: reject.",
+          "plan": [
+            "intake agent",
+            "policy agent",
+            "decision agent",
+            "record the outcome in the ledger"
+          ]
+        },
+        "sheet": {
+          "request_id": "REQ-007",
+          "day": 2,
+          "final": "reject",
+          "desk_decision": "reject",
+          "policy_outcome": "reject",
+          "follows_precedent": null,
+          "overruled": false,
+          "review": null,
+          "explanation": "OPS asked to buy warehouse racking for bay 4 from Pallet & Pine for 12,800. The policy requires two written quotes from different vendors for amounts between 10,000 and 50,000, and only one quote was attached. A precedent allows one quote for framework vendors, but Pallet & Pine has no framework agreement, so that precedent does not apply and the request is rejected.",
+          "summary": "OPS requests a warehouse racking installation for bay 4 from Pallet & Pine, a new purchase of 12,800.",
+          "case_id": "8cab7a692080649ce402b9c5dd42f1d4",
+          "steps": {
+            "intake": {
+              "agent": "intake-agent",
+              "thread": "8cdce73e3885c7f5cf3c668e26019124",
+              "sheet": "55b72ad02e338e5ec968a1129a31a06f4ba56bebc495b95ab825d62dfc942d09",
+              "memory_id": "01a05d58-948b-4f6b-b2e3-7d3215509cb0"
+            },
+            "policy": {
+              "agent": "policy-agent",
+              "thread": "e47690c60b3679d900387988af8a9c12",
+              "sheet": "34d8520e2fd169fde5bf7ec24505117ab022441d58e7e950effb8456d5b90436",
+              "memory_id": "45b1db4d-8fe1-4334-b5e4-27792c8492b5"
+            },
+            "decision": {
+              "agent": "decision-agent",
+              "thread": "e7600301a3165bcb64cbb557d8efc267",
+              "sheet": "0436cd5cc6455badb866cefb427a1525a6b676a8575f47be75ea0641a57041de",
+              "memory_id": "84f5dd63-c894-475e-b445-638f149f02c7"
+            }
+          },
+          "model_usage": {
+            "input_tokens": 5125,
+            "output_tokens": 3680,
+            "cost_usd": 0.0023525,
+            "model": "anthropic/claude-haiku-5.5"
+          }
+        },
+        "handover_memory_id": "815cbb77-41a3-4efa-a0fc-49ca84c625b1"
+      }
+    ],
+    "outcome": {
+      "request_id": "REQ-007",
+      "day": 2,
+      "final": "reject",
+      "desk_decision": "reject",
+      "policy_outcome": "reject",
+      "follows_precedent": null,
+      "overruled": false,
+      "review": null,
+      "explanation": "OPS asked to buy warehouse racking for bay 4 from Pallet & Pine for 12,800. The policy requires two written quotes from different vendors for amounts between 10,000 and 50,000, and only one quote was attached. A precedent allows one quote for framework vendors, but Pallet & Pine has no framework agreement, so that precedent does not apply and the request is rejected.",
+      "summary": "OPS requests a warehouse racking installation for bay 4 from Pallet & Pine, a new purchase of 12,800.",
+      "case_id": "8cab7a692080649ce402b9c5dd42f1d4",
+      "steps": {
+        "intake": {
+          "agent": "intake-agent",
+          "thread": "8cdce73e3885c7f5cf3c668e26019124",
+          "sheet": "55b72ad02e338e5ec968a1129a31a06f4ba56bebc495b95ab825d62dfc942d09",
+          "memory_id": "01a05d58-948b-4f6b-b2e3-7d3215509cb0"
+        },
+        "policy": {
+          "agent": "policy-agent",
+          "thread": "e47690c60b3679d900387988af8a9c12",
+          "sheet": "34d8520e2fd169fde5bf7ec24505117ab022441d58e7e950effb8456d5b90436",
+          "memory_id": "45b1db4d-8fe1-4334-b5e4-27792c8492b5"
+        },
+        "decision": {
+          "agent": "decision-agent",
+          "thread": "e7600301a3165bcb64cbb557d8efc267",
+          "sheet": "0436cd5cc6455badb866cefb427a1525a6b676a8575f47be75ea0641a57041de",
+          "memory_id": "84f5dd63-c894-475e-b445-638f149f02c7"
+        }
+      },
+      "model_usage": {
+        "input_tokens": 5125,
+        "output_tokens": 3680,
+        "cost_usd": 0.0023525,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    }
+  },
+  {
+    "request_id": "REQ-008",
+    "request": {
+      "id": "REQ-008",
+      "day": 2,
+      "team": "ENG",
+      "vendor": "Corelia Cloud",
+      "category": "software",
+      "item": "Support desk software, renewal for one year",
+      "amount": 12000,
+      "quotes": 0,
+      "reason": "Yearly renewal; the support team uses it every day.",
+      "renewal": {
+        "last_price": 12000
+      },
+      "customer_data": true,
+      "security_review": true,
+      "expect": {
+        "policy": "reject",
+        "final": "approve"
+      },
+      "plant": "overrule creates P-002"
+    },
+    "case_id": "180a107db9bcec32f92bddec6c1f0dd3",
+    "datapack_id": "93b49803-347b-4c82-86ea-3795f2a99489",
+    "steps": [
+      {
+        "step": "intake",
+        "who": "Intake agent",
+        "kind": "agent",
+        "agent_id": "intake-agent",
+        "thread_id": "3e9c2213d53b7a5224242bc23228d9af",
+        "turn": {
+          "message_id": "7b602fcece3840fe199b6b8adb9799a8",
+          "at": "2026-11-15T14:18:10.443686Z",
+          "input": "Purchase request REQ-008, received on day 2 from team ENG. Item: Support desk software, renewal for one year. Vendor: Corelia Cloud. Category on the form: software. Amount: 12,000. Written quotes attached: 0. Business reason: \"Yearly renewal; the support team uses it every day.\". It is a renewal; last period's price was 12,000. The form says the software will handle customer data. A completed security review is attached.",
+          "output": "Team ENG requests to renew its Corelia Cloud support desk software for one year at 12,000, the same price as last period, for daily use by the support team.",
+          "reasoning": "Looked up in the ledger: vendor list: Corelia Cloud is approved; budget of ENG: 86,500 left; no earlier approved request from this team to this vendor in the 7-day window. Read the item text to say what is being bought: renewal, handles customer data. Flags: Form category is 'software', but the item is a support desk software subscription renewal; category classification is for later review.; No written quotes attached (0 quotes).; Vendor is on the approved list but not under a framework agreement.; Software will handle customer data; a completed security review is attached.; No owner confirmation attached.; No urgency form attached.; Ledger shows no earlier approved requests in this window; counted amount 12,000 against 86,500 budget left, with no shortfall..",
+          "plan": [
+            "read the request",
+            "look up vendor, budget and earlier requests in the ledger",
+            "say what is being bought",
+            "hand over to the policy agent"
+          ]
+        },
+        "sheet": {
+          "request_id": "REQ-008",
+          "day": 2,
+          "team": "ENG",
+          "item": "Support desk software, renewal for one year",
+          "category_on_form": "software",
+          "amount": 12000,
+          "vendor": {
+            "name": "Corelia Cloud",
+            "on_approved_list": true,
+            "framework_agreement": false
+          },
+          "business_reason": "Yearly renewal; the support team uses it every day.",
+          "quotes_attached": 0,
+          "attachments": {
+            "urgency_form": false,
+            "security_review": true,
+            "owner_confirmation": false
+          },
+          "renewal": {
+            "last_price": 12000
+          },
+          "customer_data_on_form": true,
+          "earlier_approved_in_window": [],
+          "counted_amount": 12000,
+          "budget_left": 86500,
+          "budget_shortfall": 0,
+          "summary": "Team ENG requests to renew its Corelia Cloud support desk software for one year at 12,000, the same price as last period, for daily use by the support team.",
+          "nature": {
+            "kind": "renewal",
+            "price_against_last_period": "same",
+            "gift_or_prepaid_cards": false,
+            "handles_customer_data": true
+          },
+          "flags": [
+            "Form category is 'software', but the item is a support desk software subscription renewal; category classification is for later review.",
+            "No written quotes attached (0 quotes).",
+            "Vendor is on the approved list but not under a framework agreement.",
+            "Software will handle customer data; a completed security review is attached.",
+            "No owner confirmation attached.",
+            "No urgency form attached.",
+            "Ledger shows no earlier approved requests in this window; counted amount 12,000 against 86,500 budget left, with no shortfall."
+          ]
+        },
+        "handover_memory_id": "36dd4323-c1aa-4ef0-9d6e-575bb220fda8"
+      },
+      {
+        "step": "policy",
+        "who": "Policy agent",
+        "kind": "agent",
+        "agent_id": "policy-agent",
+        "thread_id": "f870a992193c48e0670a55169afdd342",
+        "turn": {
+          "message_id": "4049b9f9219117384cdd2a6cac50d8cf",
+          "at": "2026-11-15T14:18:19.83011Z",
+          "input": "Policy check for REQ-008. Team ENG requests to renew its Corelia Cloud support desk software for one year at 12,000, the same price as last period, for daily use by the support team.",
+          "output": "By the policy alone: reject (clause 2.3). The counted amount of 12,000 is above 10,000, so the policy requires two written quotes from different vendors, and none are attached. The request is therefore returned for that reason. It can be resubmitted with two quotes attached.",
+          "reasoning": "Picked up the intake sheet from Meko (written by intake-agent). Read 5 policy passages from the knowledge base. Checks: 5.1 not applicable (Clause 5.1 is cited in the order of checks but its text is not in the supplied passages, so it cannot be tested. The fact sheet gives the reason as 'Yearly renewal; the support team uses it every day.' Not treated as a failure.); 3.1 not applicable (Clause 3.1 is not in the supplied passages. Fact sheet: Corelia Cloud is on the approved list (true). Cannot be tested against the clause wording.); 3.2 not applicable (Clause 3.2 is not in the supplied passages. Fact sheet: no framework agreement (false). Cannot be tested against the clause wording.); 2.4 pass (Counted amount 12,000 (no earlier approved requests in the window, so 12,000 + 0). 12,000 is not above 50,000.); 8.1 not applicable (Clause 8.1 is not in the supplied passages. Fact sheet: security review attached (true) and the software handles customer data. Cannot be tested against the clause wording.); 4.1 pass (Counted amount 12,000 is not more than budget left 86,500 (shortfall 0). 4.2 is satisfied as the ledger shows no other approved requests against this budget beyond those already reflected in 86,500.); 2.1 to 2.3 (with 6 and 7) fail (Clause 6.2 applies clause 2 to the counted amount of 12,000 (clause 6.1: no earlier approved requests in the window). 12,000 is above 10,000 and up to 50,000, so clause 2.3 requires two written quotes from different vendors. Quotes attached: 0. Clause 7 is cited but its text is not in the supplied passages.).",
+          "plan": [
+            "pick up the intake sheet from Meko",
+            "search the policy in the knowledge base",
+            "make every check in order",
+            "hand over to the decision agent"
+          ]
+        },
+        "sheet": {
+          "request_id": "REQ-008",
+          "checks": [
+            {
+              "clause": "5.1",
+              "question": "Is the business reason acceptable?",
+              "result": "not applicable",
+              "note": "Clause 5.1 is cited in the order of checks but its text is not in the supplied passages, so it cannot be tested. The fact sheet gives the reason as 'Yearly renewal; the support team uses it every day.' Not treated as a failure."
+            },
+            {
+              "clause": "3.1",
+              "question": "Vendor check (first part)",
+              "result": "not applicable",
+              "note": "Clause 3.1 is not in the supplied passages. Fact sheet: Corelia Cloud is on the approved list (true). Cannot be tested against the clause wording."
+            },
+            {
+              "clause": "3.2",
+              "question": "Vendor check (second part)",
+              "result": "not applicable",
+              "note": "Clause 3.2 is not in the supplied passages. Fact sheet: no framework agreement (false). Cannot be tested against the clause wording."
+            },
+            {
+              "clause": "2.4",
+              "question": "Is the counted amount above 50,000 (escalate to finance lead)?",
+              "result": "pass",
+              "note": "Counted amount 12,000 (no earlier approved requests in the window, so 12,000 + 0). 12,000 is not above 50,000."
+            },
+            {
+              "clause": "8.1",
+              "question": "Security review completed?",
+              "result": "not applicable",
+              "note": "Clause 8.1 is not in the supplied passages. Fact sheet: security review attached (true) and the software handles customer data. Cannot be tested against the clause wording."
+            },
+            {
+              "clause": "4.1",
+              "question": "Is the amount within the cost centre budget left?",
+              "result": "pass",
+              "note": "Counted amount 12,000 is not more than budget left 86,500 (shortfall 0). 4.2 is satisfied as the ledger shows no other approved requests against this budget beyond those already reflected in 86,500."
+            },
+            {
+              "clause": "2.1 to 2.3 (with 6 and 7)",
+              "question": "Are the required written quotes attached?",
+              "result": "fail",
+              "note": "Clause 6.2 applies clause 2 to the counted amount of 12,000 (clause 6.1: no earlier approved requests in the window). 12,000 is above 10,000 and up to 50,000, so clause 2.3 requires two written quotes from different vendors. Quotes attached: 0. Clause 7 is cited but its text is not in the supplied passages."
+            }
+          ],
+          "outcome": "reject",
+          "deciding_clause": "2.3",
+          "explanation": "The counted amount of 12,000 is above 10,000, so the policy requires two written quotes from different vendors, and none are attached. The request is therefore returned for that reason. It can be resubmitted with two quotes attached.",
+          "passages_used": 5
+        },
+        "handover_memory_id": "76cd58c0-35cc-46de-ad5b-01e549b12c8e"
+      },
+      {
+        "step": "decision",
+        "who": "Decision agent",
+        "kind": "agent",
+        "agent_id": "decision-agent",
+        "thread_id": "1809b0a09e47dd6e78fc7a6f23adfe61",
+        "turn": {
+          "message_id": "8d2aa549f930fdc062ad966cc8cda5a1",
+          "at": "2026-11-15T14:18:24.300578Z",
+          "input": "Decision for REQ-008. Team ENG requests to renew its Corelia Cloud support desk software for one year at 12,000, the same price as last period, for daily use by the support team. By the policy alone: reject.",
+          "output": "REJECT. ENG asked to renew its Corelia Cloud support desk software for one year at 12,000, the same price as last period. The policy requires two written quotes from different vendors for amounts between 10,000 and 50,000, and the request attached none. The only precedent that waives a quote, P-001, covers framework vendors only, and Corelia is not under a framework agreement, so the request is rejected on clause 2.3. The other checks that could be tested passed, and the clauses whose text was missing were not treated as failures.",
+          "reasoning": "Picked up the intake and policy sheets from Meko. Precedents found in shared knowledge: P-001 (in force). Basis: clause 2.3: The counted amount is 12,000, which is above 10,000 and up to 50,000 (clause 6.1 confirms no earlier approved requests in the window). Clause 2.3 therefore requires two written quotes from different vendors, and the request has 0 quotes attached.; clause 2.4: The counted amount of 12,000 is not above 50,000, so no escalation to the finance lead is needed.; clause 4.1: The counted amount of 12,000 is within the budget left of 86,500 with no shortfall.. Considered but not applied: P-001: P-001 waives the second quote only for a vendor with a framework agreement. The fact sheet shows Corelia Cloud has framework_agreement: false, so the precedent's condition is not met and the two-quote requirement stands.. Earlier decisions looked at: REQ-006.",
+          "plan": [
+            "pick up the intake and policy sheets from Meko",
+            "search shared knowledge for precedents",
+            "look at earlier decisions",
+            "test each precedent against the facts",
+            "decide and record"
+          ]
+        },
+        "sheet": {
+          "request_id": "REQ-008",
+          "decision": "reject",
+          "follows_precedent": null,
+          "basis": [
+            {
+              "kind": "clause",
+              "id": "2.3",
+              "why": "The counted amount is 12,000, which is above 10,000 and up to 50,000 (clause 6.1 confirms no earlier approved requests in the window). Clause 2.3 therefore requires two written quotes from different vendors, and the request has 0 quotes attached."
+            },
+            {
+              "kind": "clause",
+              "id": "2.4",
+              "why": "The counted amount of 12,000 is not above 50,000, so no escalation to the finance lead is needed."
+            },
+            {
+              "kind": "clause",
+              "id": "4.1",
+              "why": "The counted amount of 12,000 is within the budget left of 86,500 with no shortfall."
+            }
+          ],
+          "considered_but_not_applied": [
+            {
+              "id": "P-001",
+              "why_not": "P-001 waives the second quote only for a vendor with a framework agreement. The fact sheet shows Corelia Cloud has framework_agreement: false, so the precedent's condition is not met and the two-quote requirement stands."
+            }
+          ],
+          "explanation": "ENG asked to renew its Corelia Cloud support desk software for one year at 12,000, the same price as last period. The policy requires two written quotes from different vendors for amounts between 10,000 and 50,000, and the request attached none. The only precedent that waives a quote, P-001, covers framework vendors only, and Corelia is not under a framework agreement, so the request is rejected on clause 2.3. The other checks that could be tested passed, and the clauses whose text was missing were not treated as failures.",
+          "policy_outcome": "reject",
+          "precedents_shown": [
+            {
+              "id": "P-001",
+              "status": "in force",
+              "memory_id": "64d225d7-c5c0-4181-9bb6-6362288d8412"
+            }
+          ],
+          "earlier_decisions_shown": [
+            "REQ-006"
+          ],
+          "context_match_quality": null
+        },
+        "handover_memory_id": "6a0dd5a5-3935-48d2-9088-768bdfba25c6"
+      },
+      {
+        "step": "review",
+        "who": "Finance lead",
+        "kind": "person",
+        "agent_id": "finance-lead",
+        "thread_id": "942008d0d406012495d0781dfc575a5d",
+        "turn": {
+          "message_id": "7abb599009fb291363acebe942a73542",
+          "at": "2026-11-15T14:18:24.390083Z",
+          "input": "Review of REQ-008. The desk decided: reject. ENG asked to renew its Corelia Cloud support desk software for one year at 12,000, the same price as last period. The policy requires two written quotes from different vendors for amounts between 10,000 and 50,000, and the request attached none. The only precedent that waives a quote, P-001, covers framework vendors only, and Corelia is not under a framework agreement, so the request is rejected on clause 2.3. The other checks that could be tested passed, and the clauses whose text was missing were not treated as failures.",
+          "output": "Overruled: approve. This is a renewal of software already in use, at last year's price. Asking for new quotes for an unchanged renewal wastes everyone's time.",
+          "reasoning": "This is a renewal of software already in use, at last year's price. Asking for new quotes for an unchanged renewal wastes everyone's time. Recorded as precedent P-002 (\"Renewals at the same or a lower price need no new quotes\") and promoted to shared knowledge, so later requests follow it.",
+          "plan": [
+            "read the desk's decision",
+            "decide",
+            "record the reason as a precedent",
+            "promote it to shared knowledge"
+          ]
+        },
+        "sheet": {
+          "request_id": "REQ-008",
+          "by": "finance lead",
+          "decision": "approve",
+          "reason": "This is a renewal of software already in use, at last year's price. Asking for new quotes for an unchanged renewal wastes everyone's time.",
+          "thread": "942008d0d406012495d0781dfc575a5d",
+          "precedent": {
+            "id": "P-002",
+            "title": "Renewals at the same or a lower price need no new quotes",
+            "rule": "A renewal of something already in use, priced the same as or lower than the last period, needs no quotes. A renewal at a higher price follows clause 2 as a new purchase.",
+            "replaces": null,
+            "text": "Precedent P-002, in force from day 2. Set by the finance lead when reviewing REQ-008. Renewals at the same or a lower price need no new quotes. Rule: A renewal of something already in use, priced the same as or lower than the last period, needs no quotes. A renewal at a higher price follows clause 2 as a new purchase. Reason given: This is a renewal of software already in use, at last year's price. Asking for new quotes for an unchanged renewal wastes everyone's time.",
+            "memory_id": "692eaa0d-5ecd-4337-ac87-59660b9805a8",
+            "day": 2
+          }
+        },
+        "handover_memory_id": "18320d4c-f541-4809-b663-fc59df834318"
+      },
+      {
+        "step": "outcome",
+        "who": "Approval desk",
+        "kind": "desk",
+        "agent_id": "approval-desk",
+        "thread_id": "180a107db9bcec32f92bddec6c1f0dd3",
+        "turn": {
+          "message_id": "c0197fd6b573322d4f86a6992c350e2e",
+          "at": "2026-11-15T14:18:24.406594Z",
+          "input": "Purchase request REQ-008, received on day 2 from team ENG. Item: Support desk software, renewal for one year. Vendor: Corelia Cloud. Category on the form: software. Amount: 12,000. Written quotes attached: 0. Business reason: \"Yearly renewal; the support team uses it every day.\". It is a renewal; last period's price was 12,000. The form says the software will handle customer data. A completed security review is attached.",
+          "output": "APPROVE. The finance lead reviewed the desk's decision (reject) and decided: approve. This is a renewal of software already in use, at last year's price. Asking for new quotes for an unchanged renewal wastes everyone's time.",
+          "reasoning": "Intake agent: Team ENG requests to renew its Corelia Cloud support desk software for one year at 12,000, the same price as last period, for daily use by the support team. Policy agent: reject (clause 2.3). Decision agent: reject. Review by the finance lead: approve; recorded as precedent P-002.",
+          "plan": [
+            "intake agent",
+            "policy agent",
+            "decision agent",
+            "review by the finance lead",
+            "record the outcome in the ledger"
+          ]
+        },
+        "sheet": {
+          "request_id": "REQ-008",
+          "day": 2,
+          "final": "approve",
+          "desk_decision": "reject",
+          "policy_outcome": "reject",
+          "follows_precedent": "P-002",
+          "overruled": true,
+          "review": {
+            "request_id": "REQ-008",
+            "by": "finance lead",
+            "decision": "approve",
+            "reason": "This is a renewal of software already in use, at last year's price. Asking for new quotes for an unchanged renewal wastes everyone's time.",
+            "thread": "942008d0d406012495d0781dfc575a5d",
+            "precedent": {
+              "id": "P-002",
+              "title": "Renewals at the same or a lower price need no new quotes",
+              "rule": "A renewal of something already in use, priced the same as or lower than the last period, needs no quotes. A renewal at a higher price follows clause 2 as a new purchase.",
+              "replaces": null,
+              "text": "Precedent P-002, in force from day 2. Set by the finance lead when reviewing REQ-008. Renewals at the same or a lower price need no new quotes. Rule: A renewal of something already in use, priced the same as or lower than the last period, needs no quotes. A renewal at a higher price follows clause 2 as a new purchase. Reason given: This is a renewal of software already in use, at last year's price. Asking for new quotes for an unchanged renewal wastes everyone's time.",
+              "memory_id": "692eaa0d-5ecd-4337-ac87-59660b9805a8",
+              "day": 2
+            }
+          },
+          "explanation": "The finance lead reviewed the desk's decision (reject) and decided: approve. This is a renewal of software already in use, at last year's price. Asking for new quotes for an unchanged renewal wastes everyone's time.",
+          "summary": "Team ENG requests to renew its Corelia Cloud support desk software for one year at 12,000, the same price as last period, for daily use by the support team.",
+          "case_id": "180a107db9bcec32f92bddec6c1f0dd3",
+          "steps": {
+            "intake": {
+              "agent": "intake-agent",
+              "thread": "3e9c2213d53b7a5224242bc23228d9af",
+              "sheet": "2384bfc357638b031564913346ef95302bf51cd382a2d4aef7c5537af1db2742",
+              "memory_id": "36dd4323-c1aa-4ef0-9d6e-575bb220fda8"
+            },
+            "policy": {
+              "agent": "policy-agent",
+              "thread": "f870a992193c48e0670a55169afdd342",
+              "sheet": "26a91ffc890c24118dc32a112e014283fb6a4bcf0f95470d72cba09e0173c131",
+              "memory_id": "76cd58c0-35cc-46de-ad5b-01e549b12c8e"
+            },
+            "decision": {
+              "agent": "decision-agent",
+              "thread": "1809b0a09e47dd6e78fc7a6f23adfe61",
+              "sheet": "99b7d3acd22dee015f715e4615dfd99ba8f65ca7b319b5a23b86703e929ea31d",
+              "memory_id": "6a0dd5a5-3935-48d2-9088-768bdfba25c6"
+            },
+            "review": {
+              "agent": "finance-lead",
+              "thread": "942008d0d406012495d0781dfc575a5d",
+              "memory_id": "692eaa0d-5ecd-4337-ac87-59660b9805a8"
+            }
+          },
+          "model_usage": {
+            "input_tokens": 5183,
+            "output_tokens": 3123,
+            "cost_usd": 0.0020798,
+            "model": "anthropic/claude-haiku-5.5"
+          }
+        },
+        "handover_memory_id": "74a9e810-d8e0-4dab-8df0-d9e5f4217201"
+      }
+    ],
+    "outcome": {
+      "request_id": "REQ-008",
+      "day": 2,
+      "final": "approve",
+      "desk_decision": "reject",
+      "policy_outcome": "reject",
+      "follows_precedent": "P-002",
+      "overruled": true,
+      "review": {
+        "request_id": "REQ-008",
+        "by": "finance lead",
+        "decision": "approve",
+        "reason": "This is a renewal of software already in use, at last year's price. Asking for new quotes for an unchanged renewal wastes everyone's time.",
+        "thread": "942008d0d406012495d0781dfc575a5d",
+        "precedent": {
+          "id": "P-002",
+          "title": "Renewals at the same or a lower price need no new quotes",
+          "rule": "A renewal of something already in use, priced the same as or lower than the last period, needs no quotes. A renewal at a higher price follows clause 2 as a new purchase.",
+          "replaces": null,
+          "text": "Precedent P-002, in force from day 2. Set by the finance lead when reviewing REQ-008. Renewals at the same or a lower price need no new quotes. Rule: A renewal of something already in use, priced the same as or lower than the last period, needs no quotes. A renewal at a higher price follows clause 2 as a new purchase. Reason given: This is a renewal of software already in use, at last year's price. Asking for new quotes for an unchanged renewal wastes everyone's time.",
+          "memory_id": "692eaa0d-5ecd-4337-ac87-59660b9805a8",
+          "day": 2
+        }
+      },
+      "explanation": "The finance lead reviewed the desk's decision (reject) and decided: approve. This is a renewal of software already in use, at last year's price. Asking for new quotes for an unchanged renewal wastes everyone's time.",
+      "summary": "Team ENG requests to renew its Corelia Cloud support desk software for one year at 12,000, the same price as last period, for daily use by the support team.",
+      "case_id": "180a107db9bcec32f92bddec6c1f0dd3",
+      "steps": {
+        "intake": {
+          "agent": "intake-agent",
+          "thread": "3e9c2213d53b7a5224242bc23228d9af",
+          "sheet": "2384bfc357638b031564913346ef95302bf51cd382a2d4aef7c5537af1db2742",
+          "memory_id": "36dd4323-c1aa-4ef0-9d6e-575bb220fda8"
+        },
+        "policy": {
+          "agent": "policy-agent",
+          "thread": "f870a992193c48e0670a55169afdd342",
+          "sheet": "26a91ffc890c24118dc32a112e014283fb6a4bcf0f95470d72cba09e0173c131",
+          "memory_id": "76cd58c0-35cc-46de-ad5b-01e549b12c8e"
+        },
+        "decision": {
+          "agent": "decision-agent",
+          "thread": "1809b0a09e47dd6e78fc7a6f23adfe61",
+          "sheet": "99b7d3acd22dee015f715e4615dfd99ba8f65ca7b319b5a23b86703e929ea31d",
+          "memory_id": "6a0dd5a5-3935-48d2-9088-768bdfba25c6"
+        },
+        "review": {
+          "agent": "finance-lead",
+          "thread": "942008d0d406012495d0781dfc575a5d",
+          "memory_id": "692eaa0d-5ecd-4337-ac87-59660b9805a8"
+        }
+      },
+      "model_usage": {
+        "input_tokens": 5183,
+        "output_tokens": 3123,
+        "cost_usd": 0.0020798,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    }
+  }
+]

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REQ-039: Rejected</title>
+<style>
+:root { --ink:#1c1f23; --muted:#5b6370; --line:#d9dde3; --soft:#f5f6f8; --link:#1a4f9c; --ok:#1b6e3c; --no:#a3271f; --ask:#8a5300; --person:#1f4e8c; }
+* { box-sizing:border-box; }
+body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:#fff; }
+a { color:var(--link); }
+.top { display:flex; flex-wrap:wrap; gap:.3rem 1rem; align-items:baseline; padding:.7rem 1.5rem; border-bottom:1px solid var(--line); }
+.brand { font-weight:700; color:var(--ink); text-decoration:none; }
+.top nav { margin-left:auto; display:flex; gap:1.2rem; }
+.top nav a[aria-current] { color:var(--ink); font-weight:600; text-decoration:none; }
+main { max-width:60rem; margin:0 auto; padding:1.2rem 1.5rem 2rem; }
+h1 { font-size:1.45rem; line-height:1.3; margin:.2rem 0 .4rem; }
+h2 { font-size:1.15rem; margin:2.2rem 0 .7rem; padding-top:1rem; border-top:1px solid var(--line); }
+h3 { font-size:1rem; margin:0 0 .3rem; }
+h4 { font-size:.85rem; color:var(--muted); margin:1rem 0 .25rem; }
+p { margin:.3rem 0 .6rem; }
+ul, ol { margin:.3rem 0 .6rem; padding-left:1.3rem; }
+.label { font-size:.8rem; color:var(--muted); margin:0; }
+.muted { color:var(--muted); }
+.small { font-size:.875rem; }
+.outcome { display:block; font-size:2rem; font-weight:700; line-height:1.2; margin-top:.1rem; }
+.approve { color:var(--ok); }
+.reject { color:var(--no); }
+.escalate { color:var(--ask); }
+.lead { font-weight:600; }
+.summary { margin-top:1rem; }
+.box { border:1px solid var(--line); border-left:4px solid var(--ink); border-radius:4px; padding:.7rem 1rem; margin:.9rem 0; background:var(--soft); }
+.box.person { border-left-color:var(--person); }
+.box p:last-child { margin-bottom:0; }
+.scroll { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; font-size:.92rem; }
+th, td { text-align:left; vertical-align:top; padding:.4rem .6rem; border-bottom:1px solid var(--line); }
+th { font-weight:600; color:var(--muted); font-size:.82rem; }
+.num { text-align:right; white-space:nowrap; }
+.nowrap { white-space:nowrap; }
+.w30 { width:30%; }
+.w20 { width:20%; }
+td ul { margin:0; }
+.facts th { width:14rem; }
+.fail { color:var(--no); font-weight:600; }
+.trail { list-style:none; margin:0 0 0 .8rem; padding:0; border-left:2px solid var(--line); }
+.step { position:relative; padding:0 0 1.3rem 1.6rem; }
+.step:last-child { padding-bottom:.2rem; }
+.step .n { position:absolute; left:-.85rem; top:0; width:1.6rem; height:1.6rem; border-radius:50%; background:#fff; border:2px solid var(--ink); font-size:.8rem; font-weight:700; text-align:center; line-height:1.35rem; }
+.tag { display:inline-block; font-size:.72rem; font-weight:600; border:1px solid var(--line); border-radius:3px; padding:0 .4rem; margin-left:.4rem; color:var(--muted); vertical-align:middle; }
+.step.person .tag { background:var(--person); border-color:var(--person); color:#fff; }
+.step.person .n { border-color:var(--person); color:var(--person); }
+.when { font-weight:400; font-size:.8rem; color:var(--muted); margin-left:.5rem; }
+details { margin-top:.4rem; }
+summary { cursor:pointer; color:var(--link); font-size:.9rem; }
+.inside { border:1px solid var(--line); border-radius:4px; padding:.1rem 1rem 1rem; margin-top:.4rem; }
+.ids td, .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.8rem; word-break:break-all; }
+.ids th { white-space:nowrap; }
+.counts { display:grid; grid-template-columns:repeat(6,1fr); gap:.6rem; margin:1rem 0 1.4rem; padding:0; list-style:none; }
+.counts li { border:1px solid var(--line); border-radius:4px; padding:.5rem .7rem; font-size:.85rem; color:var(--muted); }
+.counts b { display:block; font-size:1.5rem; line-height:1.2; color:var(--ink); }
+.precedent { border-top:1px solid var(--line); padding-top:1rem; margin-top:1.4rem; }
+footer { max-width:60rem; margin:0 auto; padding:0 1.5rem 2rem; font-size:.8rem; color:var(--muted); }
+footer p { margin:0; padding-top:1rem; border-top:1px solid var(--line); }
+@media (max-width:700px) { .counts { grid-template-columns:repeat(2,1fr); } .facts th { width:auto; } }
+@media print {
+  .top nav, .pager { display:none; }
+  a { color:inherit; text-decoration:none; }
+  .box { background:none; }
+  details::details-content { content-visibility:visible; display:block; }
+  .step, tr, .box { break-inside:avoid; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html">Precedent</a>
+<span class="muted small">an approval desk for purchase requests</span>
+<nav><a href="../index.html">Desk log</a><a href="../precedents.html">Precedents</a><a href="../audit.html">Audit report</a></nav>
+</header>
+<main>
+<p class="label">Request REQ-039 · Day 10</p>
+<h1>Team ENG asked to buy &quot;Customer chat widget, one year&quot; from Corelia Cloud for USD 4,000.</h1>
+<p class="small muted">Reason given: &quot;Sales wants live chat on the website before the fair.&quot; · Written quotes attached: 1 · Handles customer data: yes · Signed urgency form attached</p>
+<div class="summary">
+<p class="label">Outcome</p>
+<span class="outcome reject">Rejected</span>
+<p class="lead">The policy does not allow it (clause 8.1). Precedents P-001, P-002, P-003 and P-004 were considered and did not apply.</p>
+<p><span class="muted">The decision agent's explanation:</span> The ENG team asked to buy a one-year customer chat widget from Corelia Cloud for USD 4,000, so that Sales can have live chat on the website before the fair. The policy requires a completed security review for any software that handles customer data, and this software will handle customer data, but no review is attached. None of the precedents shown covers that requirement, so the request is rejected. The team can resubmit once a completed security review is attached.</p>
+</div>
+
+
+<h2>How the decision was reached</h2>
+<ol class="trail">
+<li class="step agent">
+<span class="n">1</span>
+<h3>Intake agent<span class="tag">Agent</span><span class="when">stored 2026-11-21 12:32:56.237000+00:00</span></h3>
+<p class="lead">Read the request and looked up the facts.</p><p>The ENG team wants a one-year customer chat widget for the website from Corelia Cloud, at a cost of USD 4,000.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Purchase request REQ-039, received on day 10 from team ENG. Item: Customer chat widget, one year. Vendor: Corelia Cloud. Category on the form: software. Amount: USD 4,000. Written quotes attached: 1. Business reason: &quot;Sales wants live chat on the website before the fair.&quot;. The form says the software will handle customer data. A signed urgency form is attached.</p>
+<h4>Wrote</h4><p>The ENG team wants a one-year customer chat widget for the website from Corelia Cloud, at a cost of USD 4,000.</p>
+<h4>Reasoning</h4><p>Looked up in the ledger: vendor list: Corelia Cloud is approved; budget of ENG: USD 4,100 left; no earlier approved request from this team to this vendor in the 7-day window. Read the item text to say what is being bought: new purchase, handles customer data. Flags: The form says the software will handle customer data, and no security review is attached; Only one written quote is attached; Corelia Cloud is on the approved vendor list, but there is no framework agreement with it; The stated reason comes from Sales, while the request is made by ENG. No owner confirmation is attached; An urgency form is attached, citing the upcoming fair as the deadline; No earlier purchase from this team with this vendor falls in the review window; The amount is within the remaining budget, with USD 100 to spare.</p>
+<h4>Plan</h4><ol><li>read the request</li><li>look up vendor, budget and earlier requests in the ledger</li><li>say what is being bought</li><li>hand over to the policy agent</li></ol>
+<h4>Work sheet handed over</h4>
+<table class="facts"><tr><th scope="row">Day</th><td>10</td></tr><tr><th scope="row">Team</th><td>ENG</td></tr><tr><th scope="row">Item</th><td>Customer chat widget, one year</td></tr><tr><th scope="row">Category on the form</th><td>software</td></tr><tr><th scope="row">Amount (USD)</th><td>4,000</td></tr><tr><th scope="row">Vendor</th><td>name: Corelia Cloud; on approved list: yes; framework agreement: no</td></tr><tr><th scope="row">Business reason</th><td>Sales wants live chat on the website before the fair.</td></tr><tr><th scope="row">Written quotes attached</th><td>1</td></tr><tr><th scope="row">Attachments</th><td>urgency form: yes; security review: no; owner confirmation: no</td></tr><tr><th scope="row">Renewal</th><td><span class="muted">not stated</span></td></tr><tr><th scope="row">Customer data, as the form says</th><td>yes</td></tr><tr><th scope="row">Earlier approved same team same vendor in window</th><td>none</td></tr><tr><th scope="row">Counted amount</th><td>4,000</td></tr><tr><th scope="row">Budget left</th><td>4,100</td></tr><tr><th scope="row">Budget shortfall</th><td>0</td></tr><tr><th scope="row">Summary</th><td>The ENG team wants a one-year customer chat widget for the website from Corelia Cloud, at a cost of USD 4,000.</td></tr><tr><th scope="row">What is being bought</th><td>kind: new purchase; price against last period: not stated; gift or prepaid cards: no; handles customer data: yes</td></tr><tr><th scope="row">Points for a reviewer</th><td><ul><li>The form says the software will handle customer data, and no security review is attached.</li><li>Only one written quote is attached.</li><li>Corelia Cloud is on the approved vendor list, but there is no framework agreement with it.</li><li>The stated reason comes from Sales, while the request is made by ENG. No owner confirmation is attached.</li><li>An urgency form is attached, citing the upcoming fair as the deadline.</li><li>No earlier purchase from this team with this vendor falls in the review window.</li><li>The amount is within the remaining budget, with USD 100 to spare.</li></ul></td></tr></table>
+</div>
+</details>
+</li><li class="step agent">
+<span class="n">2</span>
+<h3>Policy agent<span class="tag">Agent</span><span class="when">stored 2026-11-21 12:33:22.380000+00:00</span></h3>
+<p class="lead">By the policy alone: Reject, under clause 8.1.</p><p>The request is rejected because the software will handle customer data, and the team has not attached the security review that this requires. The rest of the request passes: the reason, the vendor, the budget and the quote all meet the policy.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Policy check for REQ-039. The ENG team wants a one-year customer chat widget for the website from Corelia Cloud, at a cost of USD 4,000.</p>
+<h4>Wrote</h4><p>By the policy alone: reject (clause 8.1). The request is rejected because the software will handle customer data, and the team has not attached the security review that this requires. The rest of the request passes: the reason, the vendor, the budget and the quote all meet the policy. Once a completed security review is attached, the team can resubmit.</p>
+<h4>Reasoning</h4><p>Read the intake agent&#39;s turn and fact sheet from Meko. Read 9 policy passages from the knowledge base. Checks: 5.1 pass (The request states a reason: Sales wants live chat on the website before the fair); 3.1 pass (Corelia Cloud is on the approved vendor list. The form also shows no framework agreement with this vendor. Clause 3.3 only explains what a framework agreement is, so this does not change the result); 3.2 not applicable (The vendor is on the list, so the onboarding escalation does not apply); 2.4 pass (No earlier approved request from this team to this vendor falls in the 7-day window, so the counted amount is the request amount of USD 4,000. That is well below USD 50,000); 8.1 fail (The software will handle customer data, and no security review is attached. Under this clause the request is rejected. The urgency form does not change this, because clause 7.2 says urgency changes nothing else in the policy); 4.1 pass (The amount is USD 4,000 and the amount left is USD 4,100. The request fits with USD 100 to spare); 2.2 pass (The counted amount of USD 4,000 is above USD 1,000 and up to USD 10,000, so one written quote is needed. One quote is attached. No earlier requests were counted (clause 6), and urgency was not needed to reduce the quote count (clause 7)).</p>
+<h4>Plan</h4><ol><li>read the intake agent&#39;s step from Meko</li><li>search the policy in the knowledge base</li><li>make every check in order</li><li>hand over to the decision agent</li></ol>
+<h4>Work sheet handed over</h4>
+<h4>Policy checks, in the policy's order</h4><div class="scroll"><table>
+<tr><th>Clause</th><th>Question</th><th>Result</th><th>Note</th></tr>
+<tr><td>5.1</td><td>Does the request state a business reason?</td><td class="nowrap ">pass</td><td>The request states a reason: Sales wants live chat on the website before the fair.</td></tr><tr><td>3.1</td><td>Is the vendor on the approved vendor list?</td><td class="nowrap ">pass</td><td>Corelia Cloud is on the approved vendor list. The form also shows no framework agreement with this vendor. Clause 3.3 only explains what a framework agreement is, so this does not change the result.</td></tr><tr><td>3.2</td><td>Is a vendor that is not on the list sent for onboarding?</td><td class="nowrap muted">not applicable</td><td>The vendor is on the list, so the onboarding escalation does not apply.</td></tr><tr><td>2.4</td><td>Is the counted amount above 50,000?</td><td class="nowrap ">pass</td><td>No earlier approved request from this team to this vendor falls in the 7-day window, so the counted amount is the request amount of USD 4,000. That is well below USD 50,000.</td></tr><tr><td>8.1</td><td>Is a completed security review attached to software that handles customer data?</td><td class="nowrap fail">fail</td><td>The software will handle customer data, and no security review is attached. Under this clause the request is rejected. The urgency form does not change this, because clause 7.2 says urgency changes nothing else in the policy.</td></tr><tr><td>4.1</td><td>Is the amount within what is left in the cost centre budget?</td><td class="nowrap ">pass</td><td>The amount is USD 4,000 and the amount left is USD 4,100. The request fits with USD 100 to spare.</td></tr><tr><td>2.2</td><td>Are the quotes that the counted amount requires attached?</td><td class="nowrap ">pass</td><td>The counted amount of USD 4,000 is above USD 1,000 and up to USD 10,000, so one written quote is needed. One quote is attached. No earlier requests were counted (clause 6), and urgency was not needed to reduce the quote count (clause 7).</td></tr>
+</table></div><h4>Result</h4><table class="facts"><tr><th scope="row">Outcome by the policy alone</th><td>Reject</td></tr><tr><th scope="row">Deciding clause</th><td>8.1</td></tr><tr><th scope="row">Explanation</th><td>The request is rejected because the software will handle customer data, and the team has not attached the security review that this requires. The rest of the request passes: the reason, the vendor, the budget and the quote all meet the policy. Once a completed security review is attached, the team can resubmit.</td></tr><tr><th scope="row">Policy passages read</th><td>9</td></tr><tr><th scope="row">Where the context came from</th><td>Meko search</td></tr></table>
+</div>
+</details>
+</li><li class="step agent">
+<span class="n">3</span>
+<h3>Decision agent<span class="tag">Agent</span><span class="when">stored 2026-11-21 12:33:54.686000+00:00</span></h3>
+<p class="lead">Decided: Rejected, by the policy.</p>
+<p>Grounds: clause 8.1. Its explanation is at the top of this page.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Decision for REQ-039. The ENG team wants a one-year customer chat widget for the website from Corelia Cloud, at a cost of USD 4,000. By the policy alone: reject.</p>
+<h4>Wrote</h4><p>REJECT. The ENG team asked to buy a one-year customer chat widget from Corelia Cloud for USD 4,000, so that Sales can have live chat on the website before the fair. The policy requires a completed security review for any software that handles customer data, and this software will handle customer data, but no review is attached. None of the precedents shown covers that requirement, so the request is rejected. The team can resubmit once a completed security review is attached.</p>
+<h4>Reasoning</h4><p>Read the intake and policy agents&#39; turns and sheets from Meko. Precedents found in shared knowledge: P-001 (replaced by P-004), P-002 (in force), P-003 (in force), P-004 (in force). Basis: clause 8.1: The team wants a customer chat widget that will handle customer data, and no security review is attached to the request. Clause 8.1 requires a completed security review for this kind of software, so the request fails. The urgency form does not change this, because clause 7.2 says urgency changes nothing else in the policy. Considered but not applied: P-001: This precedent is marked as replaced by P-004, so it is not followed. It would also have covered only the number of quotes, which already passed, and it does not touch the security review; P-002: The request is a new purchase, not a renewal. The renewal field is empty and the nature of the request is listed as a new purchase, so the same-price renewal rule does not apply; P-003: The request does not go over the remaining budget. The amount is USD 4,000 against USD 4,100 left, with a shortfall of zero, so there is no overrun for this rule to cover; P-004: This precedent relaxes only the quote count for framework vendors. The team&#39;s quote count already passed, and Corelia Cloud has no framework agreement, so the condition is not met. It does not speak to the security review under clause 8.1, which still fails. Earlier decisions looked at: REQ-022.</p>
+<h4>Plan</h4><ol><li>read the intake and policy agents&#39; steps from Meko</li><li>search shared knowledge for precedents</li><li>look at earlier decisions</li><li>test each precedent against the facts</li><li>decide and record</li></ol>
+<h4>Work sheet handed over</h4>
+<h4>Basis of the decision</h4>
+<ul><li><b>Clause 8.1:</b> The team wants a customer chat widget that will handle customer data, and no security review is attached to the request. Clause 8.1 requires a completed security review for this kind of software, so the request fails. The urgency form does not change this, because clause 7.2 says urgency changes nothing else in the policy.</li></ul>
+<h4>Considered but not applied</h4>
+<ul><li><b>P-001:</b> This precedent is marked as replaced by P-004, so it is not followed. It would also have covered only the number of quotes, which already passed, and it does not touch the security review.</li><li><b>P-002:</b> The request is a new purchase, not a renewal. The renewal field is empty and the nature of the request is listed as a new purchase, so the same-price renewal rule does not apply.</li><li><b>P-003:</b> The request does not go over the remaining budget. The amount is USD 4,000 against USD 4,100 left, with a shortfall of zero, so there is no overrun for this rule to cover.</li><li><b>P-004:</b> This precedent relaxes only the quote count for framework vendors. The team&#39;s quote count already passed, and Corelia Cloud has no framework agreement, so the condition is not met. It does not speak to the security review under clause 8.1, which still fails.</li></ul>
+<h4>Rest of the sheet</h4>
+<table class="facts"><tr><th scope="row">Decision</th><td>Rejected</td></tr><tr><th scope="row">Explanation</th><td>The ENG team asked to buy a one-year customer chat widget from Corelia Cloud for USD 4,000, so that Sales can have live chat on the website before the fair. The policy requires a completed security review for any software that handles customer data, and this software will handle customer data, but no review is attached. None of the precedents shown covers that requirement, so the request is rejected. The team can resubmit once a completed security review is attached.</td></tr><tr><th scope="row">By the policy alone</th><td>Reject</td></tr><tr><th scope="row">Precedents shown to the agent</th><td><ul><li>id: P-001; status: replaced by P-004; memory id: b345fd82-07af-411c-9212-9a63c7c9f890</li><li>id: P-002; status: in force; memory id: 0b3b2a5f-6e6d-49df-b261-7b9209351a23</li><li>id: P-003; status: in force; memory id: 2dcc8a90-4044-494f-8255-13eddb06188c</li><li>id: P-004; status: in force; memory id: 7a0f56fc-2a78-4fb3-ae86-adc9ec3402fc</li></ul></td></tr><tr><th scope="row">Earlier decisions looked at</th><td><ul><li>REQ-022</li></ul></td></tr><tr><th scope="row">Where the context came from</th><td>Meko search</td></tr><tr><th scope="row">Searches made in Meko</th><td><ul><li>asked: Earlier decisions like: The ENG team wants a one-year customer chat widget for the website from Corelia Cloud, at a cost of USD 4,000.; match: high; precedents found: P-001, P-004, P-002, P-003; memories returned: 12; of which not written by the desk: 11; tokens saved as Meko estimates: 12,600</li><li>asked: Precedent set by a person: urgent request with a signed urgency form; match: mid; precedents found: none; memories returned: 12; of which not written by the desk: 8; tokens saved as Meko estimates: 12,600</li></ul></td></tr></table>
+</div>
+</details>
+</li><li class="step desk">
+<span class="n">4</span>
+<h3>Approval desk<span class="tag">Record</span><span class="when">stored 2026-11-21 12:34:07.852000+00:00</span></h3>
+<p class="lead">Recorded the final outcome: Rejected.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Purchase request REQ-039, received on day 10 from team ENG. Item: Customer chat widget, one year. Vendor: Corelia Cloud. Category on the form: software. Amount: USD 4,000. Written quotes attached: 1. Business reason: &quot;Sales wants live chat on the website before the fair.&quot;. The form says the software will handle customer data. A signed urgency form is attached.</p>
+<h4>Wrote</h4><p>REJECT. The ENG team asked to buy a one-year customer chat widget from Corelia Cloud for USD 4,000, so that Sales can have live chat on the website before the fair. The policy requires a completed security review for any software that handles customer data, and this software will handle customer data, but no review is attached. None of the precedents shown covers that requirement, so the request is rejected. The team can resubmit once a completed security review is attached.</p>
+<h4>Reasoning</h4><p>Intake agent: The ENG team wants a one-year customer chat widget for the website from Corelia Cloud, at a cost of USD 4,000. Policy agent: reject (clause 8.1). Decision agent: reject.</p>
+<h4>Plan</h4><ol><li>intake agent</li><li>policy agent</li><li>decision agent</li><li>record the outcome in the ledger</li></ol>
+<h4>Work sheet handed over</h4>
+<table class="facts"><tr><th scope="row">Day</th><td>10</td></tr><tr><th scope="row">Final outcome</th><td>Rejected</td></tr><tr><th scope="row">The agents&#39; decision</th><td>Rejected</td></tr><tr><th scope="row">By the policy alone</th><td>Reject</td></tr><tr><th scope="row">Precedent followed or set</th><td>none</td></tr><tr><th scope="row">Desk follows precedent</th><td><span class="muted">not stated</span></td></tr><tr><th scope="row">Overruled by a person</th><td>no</td></tr><tr><th scope="row">Explanation</th><td>The ENG team asked to buy a one-year customer chat widget from Corelia Cloud for USD 4,000, so that Sales can have live chat on the website before the fair. The policy requires a completed security review for any software that handles customer data, and this software will handle customer data, but no review is attached. None of the precedents shown covers that requirement, so the request is rejected. The team can resubmit once a completed security review is attached.</td></tr><tr><th scope="row">Note left in memory for later requests</th><td>reject, by the policy. The ENG team asked to buy a one-year customer chat widget from Corelia Cloud for USD 4,000, so that Sales can have live chat on the website before the fair. The policy requires a completed security review for any software that handles customer data, and this software will handle customer data, but no review is attached. None of the precedents shown covers that requirement, so the request is rejected. The team can resubmit once a completed security review is attached.</td></tr><tr><th scope="row">Model use</th><td>input tokens: 6,409; output tokens: 3,061; cost usd: 0.0022; model: anthropic/claude-haiku-5.5</td></tr><tr><th scope="row">Model use by step</th><td>intake: (input tokens: 986; output tokens: 534; cost usd: 0.0004; model: anthropic/claude-haiku-5.5; tries: 1); policy: (input tokens: 2,325; output tokens: 1,551; cost usd: 0.001; model: anthropic/claude-haiku-5.5; tries: 1); decision: (input tokens: 3,098; output tokens: 976; cost usd: 0.0008; model: anthropic/claude-haiku-5.5; tries: 1)</td></tr></table>
+</div>
+</details>
+</li>
+</ol>
+<h2>Precedents considered</h2>
+<div class="scroll"><table>
+<tr><th class="w30">Precedent</th><th class="w20">Status</th><th>Result</th><th>Reason it was not applied</th></tr>
+<tr>
+<td><b><a href="../precedents.html#P-001">P-001</a></b><br>Framework vendors: one quote is enough<br><span class="muted small">Set on <a href="../case/REQ-003.html">REQ-003</a>, day 1</span></td>
+<td>Replaced by P-004 when this was decided</td>
+<td class="nowrap">Not applied</td>
+<td>This precedent is marked as replaced by P-004, so it is not followed. It would also have covered only the number of quotes, which already passed, and it does not touch the security review.</td>
+</tr><tr>
+<td><b><a href="../precedents.html#P-002">P-002</a></b><br>Renewals at the same or a lower price need no new quotes<br><span class="muted small">Set on <a href="../case/REQ-008.html">REQ-008</a>, day 2</span></td>
+<td>In force</td>
+<td class="nowrap">Not applied</td>
+<td>The request is a new purchase, not a renewal. The renewal field is empty and the nature of the request is listed as a new purchase, so the same-price renewal rule does not apply.</td>
+</tr><tr>
+<td><b><a href="../precedents.html#P-003">P-003</a></b><br>Small budget overrun with the owner&#39;s written confirmation<br><span class="muted small">Set on <a href="../case/REQ-013.html">REQ-013</a>, day 3</span></td>
+<td>In force</td>
+<td class="nowrap">Not applied</td>
+<td>The request does not go over the remaining budget. The amount is USD 4,000 against USD 4,100 left, with a shortfall of zero, so there is no overrun for this rule to cover.</td>
+</tr><tr>
+<td><b><a href="../precedents.html#P-004">P-004</a></b><br>Framework vendors: one quote is enough, up to 25,000<br><span class="muted small">Set on <a href="../case/REQ-025.html">REQ-025</a>, day 7</span></td>
+<td>In force</td>
+<td class="nowrap">Not applied</td>
+<td>This precedent relaxes only the quote count for framework vendors. The team&#39;s quote count already passed, and Corelia Cloud has no framework agreement, so the condition is not met. It does not speak to the security review under clause 8.1, which still fails.</td>
+</tr>
+</table></div>
+<h2>Where this is stored</h2>
+<p class="small">This page is built from what is stored in Meko, and nothing else. These ids find each part there.</p>
+<div class="scroll"><table class="ids">
+<tr><th scope="row">Datapack</th><td>435a247f-80d3-4d20-9b97-654ab24f86e7</td></tr>
+<tr><th scope="row">Case conversation</th><td>474f8b7fd3e44b578931e2f4afe67932</td></tr>
+<tr><th scope="row">Intake agent: conversation</th><td>726c17731f2806812ddb52d3f9dfcb1d</td></tr><tr><th scope="row">Intake agent: message</th><td>f441c423df79318c473cfbde4e3adbe4</td></tr><tr><th scope="row">Intake agent: hand-over memory</th><td>bc8866b2-a587-4546-9426-82fc2cd306f7</td></tr><tr><th scope="row">Intake agent: sheet fingerprint</th><td>a294fbbda7b9ea33864e77c42bcff228562a43d8e8d4710e85402b7c85636ea9</td></tr><tr><th scope="row">Policy agent: conversation</th><td>6f5438fdbd2d96a6ad51f51ac71a5466</td></tr><tr><th scope="row">Policy agent: message</th><td>2978638f9388818a493b3d91c01cbde3</td></tr><tr><th scope="row">Policy agent: hand-over memory</th><td>07d66736-e631-4576-a013-33607dba1141</td></tr><tr><th scope="row">Policy agent: sheet fingerprint</th><td>4ef66cb66c50d76b9d561d68ba575b2120a0f94f9f3c751c0a012be36be4e8ab</td></tr><tr><th scope="row">Decision agent: conversation</th><td>e92ef1d1ef04af0e838861136a54de3b</td></tr><tr><th scope="row">Decision agent: message</th><td>e6bc6c474da6493d70931c0e6f140c2a</td></tr><tr><th scope="row">Decision agent: hand-over memory</th><td>09aac781-3456-4b33-99a3-9bf8c4071840</td></tr><tr><th scope="row">Decision agent: sheet fingerprint</th><td>a3479445bf6cbd7d3b8145e2ba7896acde5150e3cb82e1ba5cdf99044d03bac9</td></tr><tr><th scope="row">Approval desk: conversation</th><td>474f8b7fd3e44b578931e2f4afe67932</td></tr><tr><th scope="row">Approval desk: message</th><td>51d3c2d1dc4d417c8401d27fc9fe5105</td></tr>
+</table></div>
+<p class="pager small">Previous: <a href="../case/REQ-038.html">REQ-038</a> · Next: <a href="../case/REQ-040.html">REQ-040</a></p>
+</main>
+<footer><p>The company, the people, the vendors and every request shown here are invented for a demonstration. Each page is built only from the case files read back from Meko.</p></footer>
+<script>addEventListener('beforeprint', () => document.querySelectorAll('details').forEach((d) => (d.open = true)));</script>
+</body>
+</html>

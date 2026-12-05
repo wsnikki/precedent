@@ -1,0 +1,15 @@
+{
+  "note": "Copy to config/cloud.local.json (kept out of git) and fill in the ids of your own Meko Cloud datapack and its AMP database. No secrets go in this file: the Meko API key is read from MEKO_API_KEY and the database password from MEKO_AMP_PASSWORD (or, on a Mac, from the Keychain: services 'meko' / account 'api' and 'meko-amp' / account 'cloud_admin').",
+  "datapack_id": "00000000-0000-0000-0000-000000000000",
+  "datapack_name": "precedent",
+  "amp": {
+    "cluster_id": "00000000-0000-0000-0000-000000000000",
+    "branch_id": "00000000-0000-0000-0000-000000000000",
+    "compute_id": "00000000-0000-0000-0000-000000000000",
+    "host": "ep-00000000.db.mekodata.ai",
+    "port": 20000,
+    "user": "admin",
+    "database": "postgres",
+    "allowed_cidrs": ["203.0.113.0/24"]
+  }
+}

@@ -1,0 +1,59 @@
+The full run on Meko Cloud, 21 November 2026, as the terminal showed it.
+It stopped twice, for two different reasons, and was continued each time with the same command
+plus the datapack id. Requests already decided were read back from Meko and not decided again.
+(Lists of the summary are left out here; the whole summary is in out/…/summary.json.)
+
+== First start ==
+$ MEKO_TARGET=cloud node bin/run.mjs --model anthropic/claude-haiku-5.5 --ledger postgres
+Meko Cloud messages this month: 93 counted, about 165 more in this run, 258 after it (this project stops at 700).
+Meko: cloud · datapack 435a247f-80d3-4d20-9b97-654ab24f86e7 · model: anthropic/claude-haiku-5.5 · ledger: postgres · Meko search · 40 requests
+REQ-001 approve
+REQ-002 approve
+REQ-003 approve (P-001) [overruled]
+REQ-004 reject
+REQ-005 escalate
+REQ-006 approve (P-001)
+REQ-007 reject
+REQ-008 approve (P-002) [overruled]
+REQ-009 escalate
+TypeError: fetch failed
+    at async Store.putSheet (src/store.mjs)
+    at async Store.handOver (src/store.mjs)
+  [cause]: Error: read ECONNRESET
+Command exited with code 1 after 847 seconds
+
+What happened: the network connection to Meko Cloud was reset while the outcome of REQ-010 was being stored.
+The three agents' steps for REQ-010 were already in Meko; its outcome was not.
+What was changed before continuing: a dropped call to Meko is now tried three times, and a turn saved twice
+is one message, not two (src/meko.mjs, src/store.mjs).
+
+== Continued ==
+$ MEKO_TARGET=cloud node bin/run.mjs --model anthropic/claude-haiku-5.5 --ledger postgres --datapack 435a247f-80d3-4d20-9b97-654ab24f86e7
+Meko Cloud messages this month: 134 counted, about 165 more in this run, 299 after it (this project stops at 700).
+Meko: cloud · datapack 435a247f-80d3-4d20-9b97-654ab24f86e7 · model: anthropic/claude-haiku-5.5 · ledger: postgres · Meko search · 40 requests
+REQ-001 already decided in Meko: approve
+REQ-002 already decided in Meko: approve
+REQ-003 already decided in Meko: approve
+REQ-004 already decided in Meko: reject
+REQ-005 already decided in Meko: escalate
+REQ-006 already decided in Meko: approve
+REQ-007 already decided in Meko: reject
+REQ-008 already decided in Meko: approve
+REQ-009 already decided in Meko: escalate
+REQ-010 reject
+REQ-011 reject
+REQ-012 approve
+REQ-013 approve (P-003) [overruled]
+REQ-014 approve (P-002)
+REQ-015 reject
+REQ-016 approve (P-001)
+MekoError: conversation_get: not_found (Conversation 151e54725c15f7d9e43bda4e49a35c12 not found)
+    at async Store.readThread (src/store.mjs)
+    at async Store.pickUp (src/store.mjs)
+Command exited with code 1 after 758 seconds
+
+What happened: for REQ-010 the model was not called again; the desk found the three agents' steps in Meko
+and only recorded the outcome. At REQ-017 Meko Cloud did not yet know a thread the desk had opened a moment
+before. What was changed before continuing: a thread that cannot be read yet is treated as a thread with no
+turns (src/store.mjs).
+

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REQ-023: Rejected</title>
+<style>
+:root { --ink:#1c1f23; --muted:#5b6370; --line:#d9dde3; --soft:#f5f6f8; --link:#1a4f9c; --ok:#1b6e3c; --no:#a3271f; --ask:#8a5300; --person:#1f4e8c; }
+* { box-sizing:border-box; }
+body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:#fff; }
+a { color:var(--link); }
+.top { display:flex; flex-wrap:wrap; gap:.3rem 1rem; align-items:baseline; padding:.7rem 1.5rem; border-bottom:1px solid var(--line); }
+.brand { font-weight:700; color:var(--ink); text-decoration:none; }
+.top nav { margin-left:auto; display:flex; gap:1.2rem; }
+.top nav a[aria-current] { color:var(--ink); font-weight:600; text-decoration:none; }
+main { max-width:60rem; margin:0 auto; padding:1.2rem 1.5rem 2rem; }
+h1 { font-size:1.45rem; line-height:1.3; margin:.2rem 0 .4rem; }
+h2 { font-size:1.15rem; margin:2.2rem 0 .7rem; padding-top:1rem; border-top:1px solid var(--line); }
+h3 { font-size:1rem; margin:0 0 .3rem; }
+h4 { font-size:.85rem; color:var(--muted); margin:1rem 0 .25rem; }
+p { margin:.3rem 0 .6rem; }
+ul, ol { margin:.3rem 0 .6rem; padding-left:1.3rem; }
+.label { font-size:.8rem; color:var(--muted); margin:0; }
+.muted { color:var(--muted); }
+.small { font-size:.875rem; }
+.outcome { display:block; font-size:2rem; font-weight:700; line-height:1.2; margin-top:.1rem; }
+.approve { color:var(--ok); }
+.reject { color:var(--no); }
+.escalate { color:var(--ask); }
+.lead { font-weight:600; }
+.summary { margin-top:1rem; }
+.box { border:1px solid var(--line); border-left:4px solid var(--ink); border-radius:4px; padding:.7rem 1rem; margin:.9rem 0; background:var(--soft); }
+.box.person { border-left-color:var(--person); }
+.box p:last-child { margin-bottom:0; }
+.scroll { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; font-size:.92rem; }
+th, td { text-align:left; vertical-align:top; padding:.4rem .6rem; border-bottom:1px solid var(--line); }
+th { font-weight:600; color:var(--muted); font-size:.82rem; }
+.num { text-align:right; white-space:nowrap; }
+.nowrap { white-space:nowrap; }
+.w30 { width:30%; }
+.w20 { width:20%; }
+td ul { margin:0; }
+.facts th { width:14rem; }
+.fail { color:var(--no); font-weight:600; }
+.trail { list-style:none; margin:0 0 0 .8rem; padding:0; border-left:2px solid var(--line); }
+.step { position:relative; padding:0 0 1.3rem 1.6rem; }
+.step:last-child { padding-bottom:.2rem; }
+.step .n { position:absolute; left:-.85rem; top:0; width:1.6rem; height:1.6rem; border-radius:50%; background:#fff; border:2px solid var(--ink); font-size:.8rem; font-weight:700; text-align:center; line-height:1.35rem; }
+.tag { display:inline-block; font-size:.72rem; font-weight:600; border:1px solid var(--line); border-radius:3px; padding:0 .4rem; margin-left:.4rem; color:var(--muted); vertical-align:middle; }
+.step.person .tag { background:var(--person); border-color:var(--person); color:#fff; }
+.step.person .n { border-color:var(--person); color:var(--person); }
+.when { font-weight:400; font-size:.8rem; color:var(--muted); margin-left:.5rem; }
+details { margin-top:.4rem; }
+summary { cursor:pointer; color:var(--link); font-size:.9rem; }
+.inside { border:1px solid var(--line); border-radius:4px; padding:.1rem 1rem 1rem; margin-top:.4rem; }
+.ids td, .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.8rem; word-break:break-all; }
+.ids th { white-space:nowrap; }
+.counts { display:grid; grid-template-columns:repeat(6,1fr); gap:.6rem; margin:1rem 0 1.4rem; padding:0; list-style:none; }
+.counts li { border:1px solid var(--line); border-radius:4px; padding:.5rem .7rem; font-size:.85rem; color:var(--muted); }
+.counts b { display:block; font-size:1.5rem; line-height:1.2; color:var(--ink); }
+.precedent { border-top:1px solid var(--line); padding-top:1rem; margin-top:1.4rem; }
+footer { max-width:60rem; margin:0 auto; padding:0 1.5rem 2rem; font-size:.8rem; color:var(--muted); }
+footer p { margin:0; padding-top:1rem; border-top:1px solid var(--line); }
+@media (max-width:700px) { .counts { grid-template-columns:repeat(2,1fr); } .facts th { width:auto; } }
+@media print {
+  .top nav, .pager { display:none; }
+  a { color:inherit; text-decoration:none; }
+  .box { background:none; }
+  details::details-content { content-visibility:visible; display:block; }
+  .step, tr, .box { break-inside:avoid; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html">Precedent</a>
+<span class="muted small">an approval desk for purchase requests</span>
+<nav><a href="../index.html">Desk log</a><a href="../precedents.html">Precedents</a><a href="../audit.html">Audit report</a></nav>
+</header>
+<main>
+<p class="label">Request REQ-023 · Day 6</p>
+<h1>Team MKT asked to buy &quot;Gift cards as prizes for the trade fair quiz&quot; from Juniper Office for USD 350.</h1>
+<p class="small muted">Reason given: &quot;Prizes for visitors at the stand.&quot; · Written quotes attached: 0</p>
+<div class="summary">
+<p class="label">Outcome</p>
+<span class="outcome reject">Rejected</span>
+<p class="lead">Precedent P-005 applies (&quot;Gift cards are never bought through purchasing&quot;). By the policy alone the answer would have been: Approve (clause 2.1).</p>
+<p><span class="muted">The decision agent's explanation:</span> The marketing team asked to buy USD 350 of gift cards from Juniper Office to give as prizes at the trade fair quiz. Under the desk&#39;s standing rule, gift cards work like cash and are never bought through purchasing, whatever the amount or vendor, and staff rewards go through payroll. The request passes every other check, but the rule decides the outcome, so the request is rejected. The team can use a non-gift-card prize, such as branded goods, which is not covered by this rule.</p>
+</div>
+
+<section class="box">
+<h3>Decided by precedent <a href="../precedents.html#P-005">P-005</a>: Gift cards are never bought through purchasing</h3>
+<p><b>Rule:</b> A request for gift cards or prepaid cards is rejected whatever the amount and whoever the vendor. Branded goods and printed items are not gift cards.</p>
+<p>Set by the finance lead on day 5, when reviewing <a href="../case/REQ-018.html">REQ-018</a>.</p>
+<p class="small muted">Status: In force.</p>
+</section>
+<h2>How the decision was reached</h2>
+<ol class="trail">
+<li class="step agent">
+<span class="n">1</span>
+<h3>Intake agent<span class="tag">Agent</span><span class="when">stored 2026-11-21 12:09:32.993000+00:00</span></h3>
+<p class="lead">Read the request and looked up the facts.</p><p>The marketing team wants USD 350 of gift cards from Juniper Office to use as prizes for visitors in the trade fair quiz.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Purchase request REQ-023, received on day 6 from team MKT. Item: Gift cards as prizes for the trade fair quiz. Vendor: Juniper Office. Category on the form: gift cards. Amount: USD 350. Written quotes attached: 0. Business reason: &quot;Prizes for visitors at the stand.&quot;.</p>
+<h4>Wrote</h4><p>The marketing team wants USD 350 of gift cards from Juniper Office to use as prizes for visitors in the trade fair quiz.</p>
+<h4>Reasoning</h4><p>Looked up in the ledger: vendor list: Juniper Office is approved, with a framework agreement; budget of MKT: USD 13,600 left; no earlier approved request from this team to this vendor in the 7-day window. Read the item text to say what is being bought: new purchase, gift or prepaid cards. Flags: The item is gift cards, which work like cash, even though the form lists the category as gift cards and the reason as prizes; No written quotes are attached (0 received); No urgency form, security review or owner confirmation is attached; The form does not say whether the quiz collects visitor details, so the customer data answer is unconfirmed; Juniper Office is on the approved list and has a framework agreement; No earlier purchase from this team with this vendor falls in the same window. The amount is within the remaining budget of USD 13,600.</p>
+<h4>Plan</h4><ol><li>read the request</li><li>look up vendor, budget and earlier requests in the ledger</li><li>say what is being bought</li><li>hand over to the policy agent</li></ol>
+<h4>Work sheet handed over</h4>
+<table class="facts"><tr><th scope="row">Day</th><td>6</td></tr><tr><th scope="row">Team</th><td>MKT</td></tr><tr><th scope="row">Item</th><td>Gift cards as prizes for the trade fair quiz</td></tr><tr><th scope="row">Category on the form</th><td>gift cards</td></tr><tr><th scope="row">Amount (USD)</th><td>350</td></tr><tr><th scope="row">Vendor</th><td>name: Juniper Office; on approved list: yes; framework agreement: yes</td></tr><tr><th scope="row">Business reason</th><td>Prizes for visitors at the stand.</td></tr><tr><th scope="row">Written quotes attached</th><td>0</td></tr><tr><th scope="row">Attachments</th><td>urgency form: no; security review: no; owner confirmation: no</td></tr><tr><th scope="row">Renewal</th><td><span class="muted">not stated</span></td></tr><tr><th scope="row">Customer data, as the form says</th><td><span class="muted">not stated</span></td></tr><tr><th scope="row">Earlier approved same team same vendor in window</th><td>none</td></tr><tr><th scope="row">Counted amount</th><td>350</td></tr><tr><th scope="row">Budget left</th><td>13,600</td></tr><tr><th scope="row">Budget shortfall</th><td>0</td></tr><tr><th scope="row">Summary</th><td>The marketing team wants USD 350 of gift cards from Juniper Office to use as prizes for visitors in the trade fair quiz.</td></tr><tr><th scope="row">What is being bought</th><td>kind: new purchase; price against last period: not stated; gift or prepaid cards: yes; handles customer data: no</td></tr><tr><th scope="row">Points for a reviewer</th><td><ul><li>The item is gift cards, which work like cash, even though the form lists the category as gift cards and the reason as prizes.</li><li>No written quotes are attached (0 received).</li><li>No urgency form, security review or owner confirmation is attached.</li><li>The form does not say whether the quiz collects visitor details, so the customer data answer is unconfirmed.</li><li>Juniper Office is on the approved list and has a framework agreement.</li><li>No earlier purchase from this team with this vendor falls in the same window. The amount is within the remaining budget of USD 13,600.</li></ul></td></tr></table>
+</div>
+</details>
+</li><li class="step agent">
+<span class="n">2</span>
+<h3>Policy agent<span class="tag">Agent</span><span class="when">stored 2026-11-21 12:09:56.704000+00:00</span></h3>
+<p class="lead">By the policy alone: Approve, under clause 2.1.</p><p>The request passes every check that applies. The team has given a business reason, the vendor is on the approved list, and the amount of USD 350 is within the remaining budget and needs no quote.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Policy check for REQ-023. The marketing team wants USD 350 of gift cards from Juniper Office to use as prizes for visitors in the trade fair quiz.</p>
+<h4>Wrote</h4><p>By the policy alone: approve (clause 2.1). The request passes every check that applies. The team has given a business reason, the vendor is on the approved list, and the amount of USD 350 is within the remaining budget and needs no quote. The policy passages do not contain a rule for gift cards as such, so the note about them that the team filled in does not change the result.</p>
+<h4>Reasoning</h4><p>Read the intake agent&#39;s turn and fact sheet from Meko. Read 9 policy passages from the knowledge base. Checks: 5.1 pass (The request gives the reason: prizes for visitors at the stand); 3.1 pass (Juniper Office is on the approved vendor list. It also has a framework agreement, which clause 3.3 describes but does not require); 3.2 not applicable (The vendor is on the list, so clause 3.2 does not apply); 2.4 pass (The counted amount is USD 350 (the request alone, with no earlier approved requests from the team to this vendor in the window). USD 350 is far below USD 50,000); 8.1 not applicable (This request is for gift cards, not software, so clause 8.1 does not apply. The form does not say whether the quiz collects visitor details, which is unconfirmed. The policy passages do not say how that open question affects a gift card purchase, so this check does not decide it); 4.1 pass (The counted amount of USD 350 is less than the USD 13,600 left in the cost centre budget. No shortfall); 2.1 to 2.3 (with 6 and 7) pass (Under clause 6 the counted amount is USD 350 because there are no other approved requests from this team to this vendor in the 7-day window. Clause 2.1 says up to USD 1,000 needs no quote, so zero quotes is enough. Clause 7 (urgency) is not needed for this check).</p>
+<h4>Plan</h4><ol><li>read the intake agent&#39;s step from Meko</li><li>search the policy in the knowledge base</li><li>make every check in order</li><li>hand over to the decision agent</li></ol>
+<h4>Work sheet handed over</h4>
+<h4>Policy checks, in the policy's order</h4><div class="scroll"><table>
+<tr><th>Clause</th><th>Question</th><th>Result</th><th>Note</th></tr>
+<tr><td>5.1</td><td>Does the request state a business reason?</td><td class="nowrap ">pass</td><td>The request gives the reason: prizes for visitors at the stand.</td></tr><tr><td>3.1</td><td>Is the vendor on the approved vendor list?</td><td class="nowrap ">pass</td><td>Juniper Office is on the approved vendor list. It also has a framework agreement, which clause 3.3 describes but does not require.</td></tr><tr><td>3.2</td><td>Is the vendor missing from the list, so the request must be escalated for onboarding?</td><td class="nowrap muted">not applicable</td><td>The vendor is on the list, so clause 3.2 does not apply.</td></tr><tr><td>2.4</td><td>Is the counted amount above 50,000?</td><td class="nowrap ">pass</td><td>The counted amount is USD 350 (the request alone, with no earlier approved requests from the team to this vendor in the window). USD 350 is far below USD 50,000.</td></tr><tr><td>8.1</td><td>Does software that handles customer data have a completed security review attached?</td><td class="nowrap muted">not applicable</td><td>This request is for gift cards, not software, so clause 8.1 does not apply. The form does not say whether the quiz collects visitor details, which is unconfirmed. The policy passages do not say how that open question affects a gift card purchase, so this check does not decide it.</td></tr><tr><td>4.1</td><td>Is the counted amount within the budget left?</td><td class="nowrap ">pass</td><td>The counted amount of USD 350 is less than the USD 13,600 left in the cost centre budget. No shortfall.</td></tr><tr><td>2.1 to 2.3 (with 6 and 7)</td><td>Are the quotes that the counted amount requires attached?</td><td class="nowrap ">pass</td><td>Under clause 6 the counted amount is USD 350 because there are no other approved requests from this team to this vendor in the 7-day window. Clause 2.1 says up to USD 1,000 needs no quote, so zero quotes is enough. Clause 7 (urgency) is not needed for this check.</td></tr>
+</table></div><h4>Result</h4><table class="facts"><tr><th scope="row">Outcome by the policy alone</th><td>Approve</td></tr><tr><th scope="row">Deciding clause</th><td>2.1</td></tr><tr><th scope="row">Explanation</th><td>The request passes every check that applies. The team has given a business reason, the vendor is on the approved list, and the amount of USD 350 is within the remaining budget and needs no quote. The policy passages do not contain a rule for gift cards as such, so the note about them that the team filled in does not change the result.</td></tr><tr><th scope="row">Policy passages read</th><td>9</td></tr><tr><th scope="row">Where the context came from</th><td>Meko search</td></tr></table>
+</div>
+</details>
+</li><li class="step agent">
+<span class="n">3</span>
+<h3>Decision agent<span class="tag">Agent</span><span class="when">stored 2026-11-21 12:10:24.680000+00:00</span></h3>
+<p class="lead">Decided: Rejected, following precedent <a href="../precedents.html#P-005">P-005</a>.</p>
+<p>Grounds: precedent P-005; clause 2.1. Its explanation is at the top of this page.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Decision for REQ-023. The marketing team wants USD 350 of gift cards from Juniper Office to use as prizes for visitors in the trade fair quiz. By the policy alone: approve.</p>
+<h4>Wrote</h4><p>REJECT, following P-005. The marketing team asked to buy USD 350 of gift cards from Juniper Office to give as prizes at the trade fair quiz. Under the desk&#39;s standing rule, gift cards work like cash and are never bought through purchasing, whatever the amount or vendor, and staff rewards go through payroll. The request passes every other check, but the rule decides the outcome, so the request is rejected. The team can use a non-gift-card prize, such as branded goods, which is not covered by this rule.</p>
+<h4>Reasoning</h4><p>Read the intake and policy agents&#39; turns and sheets from Meko. Precedents found in shared knowledge: P-001 (in force), P-005 (in force). Basis: precedent P-005: P-005 says a request for gift cards or prepaid cards is rejected whatever the amount and whoever the vendor. This request is for USD 350 of gift cards from Juniper Office, so the rule applies. Branded goods and printed items are not gift cards, but these are gift cards; clause 2.1: Clause 2.1 would allow the USD 350 purchase with no quote, and the other checks pass. The precedent overrides that outcome for gift cards, so the request is rejected. Considered but not applied: P-001: P-001 only lets a framework vendor&#39;s request go with one quote where clause 2.3 asks for two. This request is USD 350, so clause 2.1 needs no quote at all, and clause 2.3 does not apply. The precedent would change nothing here. Earlier decisions looked at: REQ-018, REQ-003, REQ-020, REQ-016.</p>
+<h4>Plan</h4><ol><li>read the intake and policy agents&#39; steps from Meko</li><li>search shared knowledge for precedents</li><li>look at earlier decisions</li><li>test each precedent against the facts</li><li>decide and record</li></ol>
+<h4>Work sheet handed over</h4>
+<h4>Basis of the decision</h4>
+<ul><li><b>Precedent P-005:</b> P-005 says a request for gift cards or prepaid cards is rejected whatever the amount and whoever the vendor. This request is for USD 350 of gift cards from Juniper Office, so the rule applies. Branded goods and printed items are not gift cards, but these are gift cards.</li><li><b>Clause 2.1:</b> Clause 2.1 would allow the USD 350 purchase with no quote, and the other checks pass. The precedent overrides that outcome for gift cards, so the request is rejected.</li></ul>
+<h4>Considered but not applied</h4>
+<ul><li><b>P-001:</b> P-001 only lets a framework vendor&#39;s request go with one quote where clause 2.3 asks for two. This request is USD 350, so clause 2.1 needs no quote at all, and clause 2.3 does not apply. The precedent would change nothing here.</li></ul>
+<h4>Rest of the sheet</h4>
+<table class="facts"><tr><th scope="row">Decision</th><td>Rejected</td></tr><tr><th scope="row">Precedent followed</th><td>P-005</td></tr><tr><th scope="row">Explanation</th><td>The marketing team asked to buy USD 350 of gift cards from Juniper Office to give as prizes at the trade fair quiz. Under the desk&#39;s standing rule, gift cards work like cash and are never bought through purchasing, whatever the amount or vendor, and staff rewards go through payroll. The request passes every other check, but the rule decides the outcome, so the request is rejected. The team can use a non-gift-card prize, such as branded goods, which is not covered by this rule.</td></tr><tr><th scope="row">By the policy alone</th><td>Approve</td></tr><tr><th scope="row">Precedents shown to the agent</th><td><ul><li>id: P-001; status: in force; memory id: b345fd82-07af-411c-9212-9a63c7c9f890</li><li>id: P-005; status: in force; memory id: 8d6f1d52-a40d-4b84-aa4a-f93d10e883bb</li></ul></td></tr><tr><th scope="row">Earlier decisions looked at</th><td><ul><li>REQ-018</li><li>REQ-003</li><li>REQ-020</li><li>REQ-016</li></ul></td></tr><tr><th scope="row">Where the context came from</th><td>Meko search</td></tr><tr><th scope="row">Searches made in Meko</th><td><ul><li>asked: Earlier decisions like: The marketing team wants USD 350 of gift cards from Juniper Office to use as prizes for visitors in the trade fair quiz.; match: high; precedents found: P-005; memories returned: 12; of which not written by the desk: 10; tokens saved as Meko estimates: 11,600</li><li>asked: Precedent set by a person: vendor with a framework agreement: how many written quotes are needed; match: mid; precedents found: P-001; memories returned: 12; of which not written by the desk: 4; tokens saved as Meko estimates: 11,600</li><li>asked: Precedent set by a person: gift cards or prepaid cards bought through purchasing; match: mid; precedents found: P-005; memories returned: 12; of which not written by the desk: 8; tokens saved as Meko estimates: 12,600</li></ul></td></tr></table>
+</div>
+</details>
+</li><li class="step desk">
+<span class="n">4</span>
+<h3>Approval desk<span class="tag">Record</span><span class="when">stored 2026-11-21 12:10:36.760000+00:00</span></h3>
+<p class="lead">Recorded the final outcome: Rejected.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Purchase request REQ-023, received on day 6 from team MKT. Item: Gift cards as prizes for the trade fair quiz. Vendor: Juniper Office. Category on the form: gift cards. Amount: USD 350. Written quotes attached: 0. Business reason: &quot;Prizes for visitors at the stand.&quot;.</p>
+<h4>Wrote</h4><p>REJECT. The marketing team asked to buy USD 350 of gift cards from Juniper Office to give as prizes at the trade fair quiz. Under the desk&#39;s standing rule, gift cards work like cash and are never bought through purchasing, whatever the amount or vendor, and staff rewards go through payroll. The request passes every other check, but the rule decides the outcome, so the request is rejected. The team can use a non-gift-card prize, such as branded goods, which is not covered by this rule.</p>
+<h4>Reasoning</h4><p>Intake agent: The marketing team wants USD 350 of gift cards from Juniper Office to use as prizes for visitors in the trade fair quiz. Policy agent: approve (clause 2.1). Decision agent: reject, following P-005.</p>
+<h4>Plan</h4><ol><li>intake agent</li><li>policy agent</li><li>decision agent</li><li>record the outcome in the ledger</li></ol>
+<h4>Work sheet handed over</h4>
+<table class="facts"><tr><th scope="row">Day</th><td>6</td></tr><tr><th scope="row">Final outcome</th><td>Rejected</td></tr><tr><th scope="row">The agents&#39; decision</th><td>Rejected</td></tr><tr><th scope="row">By the policy alone</th><td>Approve</td></tr><tr><th scope="row">Precedent followed or set</th><td>P-005</td></tr><tr><th scope="row">Desk follows precedent</th><td>P-005</td></tr><tr><th scope="row">Overruled by a person</th><td>no</td></tr><tr><th scope="row">Explanation</th><td>The marketing team asked to buy USD 350 of gift cards from Juniper Office to give as prizes at the trade fair quiz. Under the desk&#39;s standing rule, gift cards work like cash and are never bought through purchasing, whatever the amount or vendor, and staff rewards go through payroll. The request passes every other check, but the rule decides the outcome, so the request is rejected. The team can use a non-gift-card prize, such as branded goods, which is not covered by this rule.</td></tr><tr><th scope="row">Note left in memory for later requests</th><td>reject, following P-005. The marketing team asked to buy USD 350 of gift cards from Juniper Office to give as prizes at the trade fair quiz. Under the desk&#39;s standing rule, gift cards work like cash and are never bought through purchasing, whatever the amount or vendor, and staff rewards go through payroll. The request passes every other check, but the rule decides the outcome, so the request is rejected. The team can use a non-gift-card prize, such as branded goods, which is not covered by this rule.</td></tr><tr><th scope="row">Model use</th><td>input tokens: 6,374; output tokens: 2,947; cost usd: 0.0021; model: anthropic/claude-haiku-5.5</td></tr><tr><th scope="row">Model use by step</th><td>intake: (input tokens: 971; output tokens: 591; cost usd: 0.0004; model: anthropic/claude-haiku-5.5; tries: 1); policy: (input tokens: 2,329; output tokens: 1,501; cost usd: 0.001; model: anthropic/claude-haiku-5.5; tries: 1); decision: (input tokens: 3,074; output tokens: 855; cost usd: 0.0007; model: anthropic/claude-haiku-5.5; tries: 1)</td></tr></table>
+</div>
+</details>
+</li>
+</ol>
+<h2>Precedents considered</h2>
+<div class="scroll"><table>
+<tr><th class="w30">Precedent</th><th class="w20">Status</th><th>Result</th><th>Reason it was not applied</th></tr>
+<tr>
+<td><b><a href="../precedents.html#P-001">P-001</a></b><br>Framework vendors: one quote is enough<br><span class="muted small">Set on <a href="../case/REQ-003.html">REQ-003</a>, day 1</span></td>
+<td>In force when this was decided. Replaced later by P-004 (day 7, on REQ-025)</td>
+<td class="nowrap">Not applied</td>
+<td>P-001 only lets a framework vendor&#39;s request go with one quote where clause 2.3 asks for two. This request is USD 350, so clause 2.1 needs no quote at all, and clause 2.3 does not apply. The precedent would change nothing here.</td>
+</tr><tr>
+<td><b><a href="../precedents.html#P-005">P-005</a></b><br>Gift cards are never bought through purchasing<br><span class="muted small">Set on <a href="../case/REQ-018.html">REQ-018</a>, day 5</span></td>
+<td>In force</td>
+<td class="nowrap"><b>Followed</b></td>
+<td></td>
+</tr>
+</table></div>
+<h2>Where this is stored</h2>
+<p class="small">This page is built from what is stored in Meko, and nothing else. These ids find each part there.</p>
+<div class="scroll"><table class="ids">
+<tr><th scope="row">Datapack</th><td>435a247f-80d3-4d20-9b97-654ab24f86e7</td></tr>
+<tr><th scope="row">Case conversation</th><td>46525378cd6b5c2dd826d3f18bea1e89</td></tr>
+<tr><th scope="row">Intake agent: conversation</th><td>04a5d74b340894a4100af555e62d6ca6</td></tr><tr><th scope="row">Intake agent: message</th><td>db072dfc144629d3f81a36f034c4d038</td></tr><tr><th scope="row">Intake agent: hand-over memory</th><td>37158840-bb65-49e6-bf97-0dfc0f158581</td></tr><tr><th scope="row">Intake agent: sheet fingerprint</th><td>78a409a24a47485cb0c24941e1693c4d8c783b0d917c16f29a5ecfe7f3407a5a</td></tr><tr><th scope="row">Policy agent: conversation</th><td>93225abbcf61f44c3659adff09249f1d</td></tr><tr><th scope="row">Policy agent: message</th><td>37b751423e22dbb4a2656c97cf4211a5</td></tr><tr><th scope="row">Policy agent: hand-over memory</th><td>82bb101b-95b4-4b75-a09b-272e28ced027</td></tr><tr><th scope="row">Policy agent: sheet fingerprint</th><td>9cf9605dca738b6b88f5a52da48819b4bd63ee5cc53421512efd6206e2d6a3bf</td></tr><tr><th scope="row">Decision agent: conversation</th><td>df30523825f41ff62b8b43aa491ba8d6</td></tr><tr><th scope="row">Decision agent: message</th><td>85d7754f3bd900195573ffea762d9fe9</td></tr><tr><th scope="row">Decision agent: hand-over memory</th><td>38b1e083-7a06-43e8-bc46-c35d90c0581d</td></tr><tr><th scope="row">Decision agent: sheet fingerprint</th><td>0598c7290b58caef82b19bccd22c06036a0bb392572a47dbb012fcf9f19a96b6</td></tr><tr><th scope="row">Approval desk: conversation</th><td>46525378cd6b5c2dd826d3f18bea1e89</td></tr><tr><th scope="row">Approval desk: message</th><td>1b4755cb159b2b87dd1e9f64905fc4ac</td></tr>
+</table></div>
+<p class="pager small">Previous: <a href="../case/REQ-022.html">REQ-022</a> · Next: <a href="../case/REQ-024.html">REQ-024</a></p>
+</main>
+<footer><p>The company, the people, the vendors and every request shown here are invented for a demonstration. Each page is built only from the case files read back from Meko.</p></footer>
+<script>addEventListener('beforeprint', () => document.querySelectorAll('details').forEach((d) => (d.open = true)));</script>
+</body>
+</html>

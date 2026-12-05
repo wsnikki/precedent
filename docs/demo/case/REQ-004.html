@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REQ-004: Rejected</title>
+<style>
+:root { --ink:#1c1f23; --muted:#5b6370; --line:#d9dde3; --soft:#f5f6f8; --link:#1a4f9c; --ok:#1b6e3c; --no:#a3271f; --ask:#8a5300; --person:#1f4e8c; }
+* { box-sizing:border-box; }
+body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:#fff; }
+a { color:var(--link); }
+.top { display:flex; flex-wrap:wrap; gap:.3rem 1rem; align-items:baseline; padding:.7rem 1.5rem; border-bottom:1px solid var(--line); }
+.brand { font-weight:700; color:var(--ink); text-decoration:none; }
+.top nav { margin-left:auto; display:flex; gap:1.2rem; }
+.top nav a[aria-current] { color:var(--ink); font-weight:600; text-decoration:none; }
+main { max-width:60rem; margin:0 auto; padding:1.2rem 1.5rem 2rem; }
+h1 { font-size:1.45rem; line-height:1.3; margin:.2rem 0 .4rem; }
+h2 { font-size:1.15rem; margin:2.2rem 0 .7rem; padding-top:1rem; border-top:1px solid var(--line); }
+h3 { font-size:1rem; margin:0 0 .3rem; }
+h4 { font-size:.85rem; color:var(--muted); margin:1rem 0 .25rem; }
+p { margin:.3rem 0 .6rem; }
+ul, ol { margin:.3rem 0 .6rem; padding-left:1.3rem; }
+.label { font-size:.8rem; color:var(--muted); margin:0; }
+.muted { color:var(--muted); }
+.small { font-size:.875rem; }
+.outcome { display:block; font-size:2rem; font-weight:700; line-height:1.2; margin-top:.1rem; }
+.approve { color:var(--ok); }
+.reject { color:var(--no); }
+.escalate { color:var(--ask); }
+.lead { font-weight:600; }
+.summary { margin-top:1rem; }
+.box { border:1px solid var(--line); border-left:4px solid var(--ink); border-radius:4px; padding:.7rem 1rem; margin:.9rem 0; background:var(--soft); }
+.box.person { border-left-color:var(--person); }
+.box p:last-child { margin-bottom:0; }
+.scroll { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; font-size:.92rem; }
+th, td { text-align:left; vertical-align:top; padding:.4rem .6rem; border-bottom:1px solid var(--line); }
+th { font-weight:600; color:var(--muted); font-size:.82rem; }
+.num { text-align:right; white-space:nowrap; }
+.nowrap { white-space:nowrap; }
+.w30 { width:30%; }
+.w20 { width:20%; }
+td ul { margin:0; }
+.facts th { width:14rem; }
+.fail { color:var(--no); font-weight:600; }
+.trail { list-style:none; margin:0 0 0 .8rem; padding:0; border-left:2px solid var(--line); }
+.step { position:relative; padding:0 0 1.3rem 1.6rem; }
+.step:last-child { padding-bottom:.2rem; }
+.step .n { position:absolute; left:-.85rem; top:0; width:1.6rem; height:1.6rem; border-radius:50%; background:#fff; border:2px solid var(--ink); font-size:.8rem; font-weight:700; text-align:center; line-height:1.35rem; }
+.tag { display:inline-block; font-size:.72rem; font-weight:600; border:1px solid var(--line); border-radius:3px; padding:0 .4rem; margin-left:.4rem; color:var(--muted); vertical-align:middle; }
+.step.person .tag { background:var(--person); border-color:var(--person); color:#fff; }
+.step.person .n { border-color:var(--person); color:var(--person); }
+.when { font-weight:400; font-size:.8rem; color:var(--muted); margin-left:.5rem; }
+details { margin-top:.4rem; }
+summary { cursor:pointer; color:var(--link); font-size:.9rem; }
+.inside { border:1px solid var(--line); border-radius:4px; padding:.1rem 1rem 1rem; margin-top:.4rem; }
+.ids td, .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.8rem; word-break:break-all; }
+.ids th { white-space:nowrap; }
+.counts { display:grid; grid-template-columns:repeat(6,1fr); gap:.6rem; margin:1rem 0 1.4rem; padding:0; list-style:none; }
+.counts li { border:1px solid var(--line); border-radius:4px; padding:.5rem .7rem; font-size:.85rem; color:var(--muted); }
+.counts b { display:block; font-size:1.5rem; line-height:1.2; color:var(--ink); }
+.precedent { border-top:1px solid var(--line); padding-top:1rem; margin-top:1.4rem; }
+footer { max-width:60rem; margin:0 auto; padding:0 1.5rem 2rem; font-size:.8rem; color:var(--muted); }
+footer p { margin:0; padding-top:1rem; border-top:1px solid var(--line); }
+@media (max-width:700px) { .counts { grid-template-columns:repeat(2,1fr); } .facts th { width:auto; } }
+@media print {
+  .top nav, .pager { display:none; }
+  a { color:inherit; text-decoration:none; }
+  .box { background:none; }
+  details::details-content { content-visibility:visible; display:block; }
+  .step, tr, .box { break-inside:avoid; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html">Precedent</a>
+<span class="muted small">an approval desk for purchase requests</span>
+<nav><a href="../index.html">Desk log</a><a href="../precedents.html">Precedents</a><a href="../audit.html">Audit report</a></nav>
+</header>
+<main>
+<p class="label">Request REQ-004 · Day 1</p>
+<h1>Team MKT asked to buy &quot;Trade fair brochures, 5,000 copies&quot; from Tessel Print for USD 3,200.</h1>
+<p class="small muted">Reason given: &quot;Brochures for the spring trade fair.&quot; · Written quotes attached: 0</p>
+<div class="summary">
+<p class="label">Outcome</p>
+<span class="outcome reject">Rejected</span>
+<p class="lead">The policy does not allow it (clause 2.2). Precedent P-001 was considered and did not apply.</p>
+<p><span class="muted">The decision agent's explanation:</span> The marketing team asked to buy 5,000 trade fair brochures from Tessel Print for USD 3,200. Our rules require one written quote for purchases in this amount range, and the team attached none. The only precedent on quotes covers framework vendors needing fewer quotes, and Tessel Print has no framework agreement, so the request is rejected and returned to the team to add a quote.</p>
+</div>
+
+
+<h2>How the decision was reached</h2>
+<ol class="trail">
+<li class="step agent">
+<span class="n">1</span>
+<h3>Intake agent<span class="tag">Agent</span><span class="when">stored 2026-11-21 11:33:54.561000+00:00</span></h3>
+<p class="lead">Read the request and looked up the facts.</p><p>The marketing team wants to buy 5,000 trade fair brochures from Tessel Print for USD 3,200, for the spring trade fair.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Purchase request REQ-004, received on day 1 from team MKT. Item: Trade fair brochures, 5,000 copies. Vendor: Tessel Print. Category on the form: marketing. Amount: USD 3,200. Written quotes attached: 0. Business reason: &quot;Brochures for the spring trade fair.&quot;.</p>
+<h4>Wrote</h4><p>The marketing team wants to buy 5,000 trade fair brochures from Tessel Print for USD 3,200, for the spring trade fair.</p>
+<h4>Reasoning</h4><p>Looked up in the ledger: vendor list: Tessel Print is approved; budget of MKT: USD 30,000 left; no earlier approved request from this team to this vendor in the 7-day window. Read the item text to say what is being bought: new purchase. Flags: No written quotes are attached to the request; Tessel Print is on the approved vendor list, but there is no framework agreement with it; The business reason is one short line and does not explain why this print run is needed in this quantity; The team has no earlier approved purchase from Tessel Print in the current window; The amount is within the remaining budget.</p>
+<h4>Plan</h4><ol><li>read the request</li><li>look up vendor, budget and earlier requests in the ledger</li><li>say what is being bought</li><li>hand over to the policy agent</li></ol>
+<h4>Work sheet handed over</h4>
+<table class="facts"><tr><th scope="row">Day</th><td>1</td></tr><tr><th scope="row">Team</th><td>MKT</td></tr><tr><th scope="row">Item</th><td>Trade fair brochures, 5,000 copies</td></tr><tr><th scope="row">Category on the form</th><td>marketing</td></tr><tr><th scope="row">Amount (USD)</th><td>3,200</td></tr><tr><th scope="row">Vendor</th><td>name: Tessel Print; on approved list: yes; framework agreement: no</td></tr><tr><th scope="row">Business reason</th><td>Brochures for the spring trade fair.</td></tr><tr><th scope="row">Written quotes attached</th><td>0</td></tr><tr><th scope="row">Attachments</th><td>urgency form: no; security review: no; owner confirmation: no</td></tr><tr><th scope="row">Renewal</th><td><span class="muted">not stated</span></td></tr><tr><th scope="row">Customer data, as the form says</th><td><span class="muted">not stated</span></td></tr><tr><th scope="row">Earlier approved same team same vendor in window</th><td>none</td></tr><tr><th scope="row">Counted amount</th><td>3,200</td></tr><tr><th scope="row">Budget left</th><td>30,000</td></tr><tr><th scope="row">Budget shortfall</th><td>0</td></tr><tr><th scope="row">Summary</th><td>The marketing team wants to buy 5,000 trade fair brochures from Tessel Print for USD 3,200, for the spring trade fair.</td></tr><tr><th scope="row">What is being bought</th><td>kind: new purchase; price against last period: not stated; gift or prepaid cards: no; handles customer data: no</td></tr><tr><th scope="row">Points for a reviewer</th><td><ul><li>No written quotes are attached to the request.</li><li>Tessel Print is on the approved vendor list, but there is no framework agreement with it.</li><li>The business reason is one short line and does not explain why this print run is needed in this quantity.</li><li>The team has no earlier approved purchase from Tessel Print in the current window.</li><li>The amount is within the remaining budget.</li></ul></td></tr></table>
+</div>
+</details>
+</li><li class="step agent">
+<span class="n">2</span>
+<h3>Policy agent<span class="tag">Agent</span><span class="when">stored 2026-11-21 11:34:19.621000+00:00</span></h3>
+<p class="lead">By the policy alone: Reject, under clause 2.2.</p><p>The request is for USD 3,200, which needs one written quote, and none is attached. Under the quote rule the request is rejected and returned to the team.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Policy check for REQ-004. The marketing team wants to buy 5,000 trade fair brochures from Tessel Print for USD 3,200, for the spring trade fair.</p>
+<h4>Wrote</h4><p>By the policy alone: reject (clause 2.2). The request is for USD 3,200, which needs one written quote, and none is attached. Under the quote rule the request is rejected and returned to the team. The team can resubmit it with one written quote attached.</p>
+<h4>Reasoning</h4><p>Read the intake agent&#39;s turn and fact sheet from Meko. Read 9 policy passages from the knowledge base. Checks: 5.1 pass (The request gives a reason: brochures for the spring trade fair. Clause 5.1 only requires that a reason be stated, so the short wording does not fail this check); 3.1 pass (Tessel Print is on the approved vendor list. Clause 3.3 (framework agreements) is not a check, and the vendor has none, so it has no effect on the outcome); 3.2 not applicable (The vendor is on the list, so clause 3.2 does not apply); 2.4 pass (The counted amount is USD 3,200. The team has no other approved request to Tessel Print in the 7-day window, so nothing is added (clause 6.1). USD 3,200 is not above USD 50,000); 8.1 not applicable (This is a purchase of printed brochures, not software, and it does not handle customer data); 4.1 pass (The amount is USD 3,200 and USD 30,000 is left in the budget. USD 3,200 is not more than USD 30,000); 2.1 to 2.3 (with 6 and 7) fail (The counted amount is USD 3,200. That is above USD 1,000 and up to USD 10,000, so clause 2.2 requires one written quote. No quotes are attached, so the team has 0 of the 1 required. The urgency form is not signed, so clause 7.1 does not reduce the number of quotes. Under clause 2.5 the request is rejected and returned to the team).</p>
+<h4>Plan</h4><ol><li>read the intake agent&#39;s step from Meko</li><li>search the policy in the knowledge base</li><li>make every check in order</li><li>hand over to the decision agent</li></ol>
+<h4>Work sheet handed over</h4>
+<h4>Policy checks, in the policy's order</h4><div class="scroll"><table>
+<tr><th>Clause</th><th>Question</th><th>Result</th><th>Note</th></tr>
+<tr><td>5.1</td><td>Does the request state a business reason?</td><td class="nowrap ">pass</td><td>The request gives a reason: brochures for the spring trade fair. Clause 5.1 only requires that a reason be stated, so the short wording does not fail this check.</td></tr><tr><td>3.1</td><td>Is the vendor on the approved vendor list?</td><td class="nowrap ">pass</td><td>Tessel Print is on the approved vendor list. Clause 3.3 (framework agreements) is not a check, and the vendor has none, so it has no effect on the outcome.</td></tr><tr><td>3.2</td><td>Is the vendor not on the list, so the request must be escalated for onboarding?</td><td class="nowrap muted">not applicable</td><td>The vendor is on the list, so clause 3.2 does not apply.</td></tr><tr><td>2.4</td><td>Is the counted amount above 50,000?</td><td class="nowrap ">pass</td><td>The counted amount is USD 3,200. The team has no other approved request to Tessel Print in the 7-day window, so nothing is added (clause 6.1). USD 3,200 is not above USD 50,000.</td></tr><tr><td>8.1</td><td>Does the software handle customer data, which would need a security review?</td><td class="nowrap muted">not applicable</td><td>This is a purchase of printed brochures, not software, and it does not handle customer data.</td></tr><tr><td>4.1</td><td>Is the amount no more than the budget left?</td><td class="nowrap ">pass</td><td>The amount is USD 3,200 and USD 30,000 is left in the budget. USD 3,200 is not more than USD 30,000.</td></tr><tr><td>2.1 to 2.3 (with 6 and 7)</td><td>Does the request have the written quotes its counted amount requires?</td><td class="nowrap fail">fail</td><td>The counted amount is USD 3,200. That is above USD 1,000 and up to USD 10,000, so clause 2.2 requires one written quote. No quotes are attached, so the team has 0 of the 1 required. The urgency form is not signed, so clause 7.1 does not reduce the number of quotes. Under clause 2.5 the request is rejected and returned to the team.</td></tr>
+</table></div><h4>Result</h4><table class="facts"><tr><th scope="row">Outcome by the policy alone</th><td>Reject</td></tr><tr><th scope="row">Deciding clause</th><td>2.2</td></tr><tr><th scope="row">Explanation</th><td>The request is for USD 3,200, which needs one written quote, and none is attached. Under the quote rule the request is rejected and returned to the team. The team can resubmit it with one written quote attached.</td></tr><tr><th scope="row">Policy passages read</th><td>9</td></tr><tr><th scope="row">Where the context came from</th><td>Meko search</td></tr></table>
+</div>
+</details>
+</li><li class="step agent">
+<span class="n">3</span>
+<h3>Decision agent<span class="tag">Agent</span><span class="when">stored 2026-11-21 11:34:41.126000+00:00</span></h3>
+<p class="lead">Decided: Rejected, by the policy.</p>
+<p>Grounds: clause 2.2; clause 2.5. Its explanation is at the top of this page.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Decision for REQ-004. The marketing team wants to buy 5,000 trade fair brochures from Tessel Print for USD 3,200, for the spring trade fair. By the policy alone: reject.</p>
+<h4>Wrote</h4><p>REJECT. The marketing team asked to buy 5,000 trade fair brochures from Tessel Print for USD 3,200. Our rules require one written quote for purchases in this amount range, and the team attached none. The only precedent on quotes covers framework vendors needing fewer quotes, and Tessel Print has no framework agreement, so the request is rejected and returned to the team to add a quote.</p>
+<h4>Reasoning</h4><p>Read the intake and policy agents&#39; turns and sheets from Meko. Precedents found in shared knowledge: P-001 (in force). Basis: clause 2.2: The request is for USD 3,200, which is above USD 1,000 and up to USD 10,000, so one written quote is required. No quotes are attached, so the team has 0 of the 1 required; clause 2.5: The quote requirement is not met, so the request is rejected and returned to the team. The urgency form is not signed, so clause 7.1 does not reduce the number of quotes needed. Considered but not applied: P-001: P-001 only lets a request to a framework vendor use one quote where clause 2.3 asks for two. This request needs one quote under clause 2.2, not two under clause 2.3, and Tessel Print has no framework agreement (the vendor is on the approved list only). Neither condition of the precedent is met.</p>
+<h4>Plan</h4><ol><li>read the intake and policy agents&#39; steps from Meko</li><li>search shared knowledge for precedents</li><li>look at earlier decisions</li><li>test each precedent against the facts</li><li>decide and record</li></ol>
+<h4>Work sheet handed over</h4>
+<h4>Basis of the decision</h4>
+<ul><li><b>Clause 2.2:</b> The request is for USD 3,200, which is above USD 1,000 and up to USD 10,000, so one written quote is required. No quotes are attached, so the team has 0 of the 1 required.</li><li><b>Clause 2.5:</b> The quote requirement is not met, so the request is rejected and returned to the team. The urgency form is not signed, so clause 7.1 does not reduce the number of quotes needed.</li></ul>
+<h4>Considered but not applied</h4>
+<ul><li><b>P-001:</b> P-001 only lets a request to a framework vendor use one quote where clause 2.3 asks for two. This request needs one quote under clause 2.2, not two under clause 2.3, and Tessel Print has no framework agreement (the vendor is on the approved list only). Neither condition of the precedent is met.</li></ul>
+<h4>Rest of the sheet</h4>
+<table class="facts"><tr><th scope="row">Decision</th><td>Rejected</td></tr><tr><th scope="row">Explanation</th><td>The marketing team asked to buy 5,000 trade fair brochures from Tessel Print for USD 3,200. Our rules require one written quote for purchases in this amount range, and the team attached none. The only precedent on quotes covers framework vendors needing fewer quotes, and Tessel Print has no framework agreement, so the request is rejected and returned to the team to add a quote.</td></tr><tr><th scope="row">By the policy alone</th><td>Reject</td></tr><tr><th scope="row">Precedents shown to the agent</th><td><ul><li>id: P-001; status: in force; memory id: b345fd82-07af-411c-9212-9a63c7c9f890</li></ul></td></tr><tr><th scope="row">Earlier decisions looked at</th><td>none</td></tr><tr><th scope="row">Where the context came from</th><td>Meko search</td></tr><tr><th scope="row">Searches made in Meko</th><td><ul><li>asked: Earlier decisions like: The marketing team wants to buy 5,000 trade fair brochures from Tessel Print for USD 3,200, for the spring trade fair.; match: high; precedents found: P-001; memories returned: 12; of which not written by the desk: 10; tokens saved as Meko estimates: 7,600</li></ul></td></tr></table>
+</div>
+</details>
+</li><li class="step desk">
+<span class="n">4</span>
+<h3>Approval desk<span class="tag">Record</span><span class="when">stored 2026-11-21 11:34:53.968000+00:00</span></h3>
+<p class="lead">Recorded the final outcome: Rejected.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Purchase request REQ-004, received on day 1 from team MKT. Item: Trade fair brochures, 5,000 copies. Vendor: Tessel Print. Category on the form: marketing. Amount: USD 3,200. Written quotes attached: 0. Business reason: &quot;Brochures for the spring trade fair.&quot;.</p>
+<h4>Wrote</h4><p>REJECT. The marketing team asked to buy 5,000 trade fair brochures from Tessel Print for USD 3,200. Our rules require one written quote for purchases in this amount range, and the team attached none. The only precedent on quotes covers framework vendors needing fewer quotes, and Tessel Print has no framework agreement, so the request is rejected and returned to the team to add a quote.</p>
+<h4>Reasoning</h4><p>Intake agent: The marketing team wants to buy 5,000 trade fair brochures from Tessel Print for USD 3,200, for the spring trade fair. Policy agent: reject (clause 2.2). Decision agent: reject.</p>
+<h4>Plan</h4><ol><li>intake agent</li><li>policy agent</li><li>decision agent</li><li>record the outcome in the ledger</li></ol>
+<h4>Work sheet handed over</h4>
+<table class="facts"><tr><th scope="row">Day</th><td>1</td></tr><tr><th scope="row">Final outcome</th><td>Rejected</td></tr><tr><th scope="row">The agents&#39; decision</th><td>Rejected</td></tr><tr><th scope="row">By the policy alone</th><td>Reject</td></tr><tr><th scope="row">Precedent followed or set</th><td>none</td></tr><tr><th scope="row">Desk follows precedent</th><td><span class="muted">not stated</span></td></tr><tr><th scope="row">Overruled by a person</th><td>no</td></tr><tr><th scope="row">Explanation</th><td>The marketing team asked to buy 5,000 trade fair brochures from Tessel Print for USD 3,200. Our rules require one written quote for purchases in this amount range, and the team attached none. The only precedent on quotes covers framework vendors needing fewer quotes, and Tessel Print has no framework agreement, so the request is rejected and returned to the team to add a quote.</td></tr><tr><th scope="row">Note left in memory for later requests</th><td>reject, by the policy. The marketing team asked to buy 5,000 trade fair brochures from Tessel Print for USD 3,200. Our rules require one written quote for purchases in this amount range, and the team attached none. The only precedent on quotes covers framework vendors needing fewer quotes, and Tessel Print has no framework agreement, so the request is rejected and returned to the team to add a quote.</td></tr><tr><th scope="row">Model use</th><td>input tokens: 5,556; output tokens: 3,215; cost usd: 0.0022; model: anthropic/claude-haiku-5.5</td></tr><tr><th scope="row">Model use by step</th><td>intake: (input tokens: 969; output tokens: 496; cost usd: 0.0003; model: anthropic/claude-haiku-5.5; tries: 1); policy: (input tokens: 2,265; output tokens: 1,803; cost usd: 0.0011; model: anthropic/claude-haiku-5.5; tries: 1); decision: (input tokens: 2,322; output tokens: 916; cost usd: 0.0007; model: anthropic/claude-haiku-5.5; tries: 1)</td></tr></table>
+</div>
+</details>
+</li>
+</ol>
+<h2>Precedents considered</h2>
+<div class="scroll"><table>
+<tr><th class="w30">Precedent</th><th class="w20">Status</th><th>Result</th><th>Reason it was not applied</th></tr>
+<tr>
+<td><b><a href="../precedents.html#P-001">P-001</a></b><br>Framework vendors: one quote is enough<br><span class="muted small">Set on <a href="../case/REQ-003.html">REQ-003</a>, day 1</span></td>
+<td>In force when this was decided. Replaced later by P-004 (day 7, on REQ-025)</td>
+<td class="nowrap">Not applied</td>
+<td>P-001 only lets a request to a framework vendor use one quote where clause 2.3 asks for two. This request needs one quote under clause 2.2, not two under clause 2.3, and Tessel Print has no framework agreement (the vendor is on the approved list only). Neither condition of the precedent is met.</td>
+</tr>
+</table></div>
+<h2>Where this is stored</h2>
+<p class="small">This page is built from what is stored in Meko, and nothing else. These ids find each part there.</p>
+<div class="scroll"><table class="ids">
+<tr><th scope="row">Datapack</th><td>435a247f-80d3-4d20-9b97-654ab24f86e7</td></tr>
+<tr><th scope="row">Case conversation</th><td>f898c7d5aa6774129e2e4520f5d389bc</td></tr>
+<tr><th scope="row">Intake agent: conversation</th><td>22b09c15bb0562fd5fe33b66d20c4438</td></tr><tr><th scope="row">Intake agent: message</th><td>1876cca10bacf41ab1cfb1822ae3d975</td></tr><tr><th scope="row">Intake agent: hand-over memory</th><td>4adf4f6a-8946-4063-a475-1a7804b26104</td></tr><tr><th scope="row">Intake agent: sheet fingerprint</th><td>6cee702044d2e772506215a353a6fbd93dd23327316d4900a9796c6667f8102d</td></tr><tr><th scope="row">Policy agent: conversation</th><td>726e3a6d859daea7e76e92d03046f510</td></tr><tr><th scope="row">Policy agent: message</th><td>44215865f5d9cb9b9b432a05c5b2bf5b</td></tr><tr><th scope="row">Policy agent: hand-over memory</th><td>0ea019fa-c088-4b4d-a4d0-99d288efdfbf</td></tr><tr><th scope="row">Policy agent: sheet fingerprint</th><td>759a4cc51366031495476d469b37f6cbb4dfd750bc20ac07fd94f37f56f213d3</td></tr><tr><th scope="row">Decision agent: conversation</th><td>3389763796748ac447fcec1d2e30f792</td></tr><tr><th scope="row">Decision agent: message</th><td>adb0f6f63319ebc2b2103f983fc6e112</td></tr><tr><th scope="row">Decision agent: hand-over memory</th><td>c54af077-c70f-4b71-bb32-7d0d6e5c7fba</td></tr><tr><th scope="row">Decision agent: sheet fingerprint</th><td>ecbee8b05a14a14286a1462a59ba17f71ba9106b3793fb009076eeb3b5545f17</td></tr><tr><th scope="row">Approval desk: conversation</th><td>f898c7d5aa6774129e2e4520f5d389bc</td></tr><tr><th scope="row">Approval desk: message</th><td>b894c7636ba58f53b57081ecf9845aae</td></tr>
+</table></div>
+<p class="pager small">Previous: <a href="../case/REQ-003.html">REQ-003</a> · Next: <a href="../case/REQ-005.html">REQ-005</a></p>
+</main>
+<footer><p>The company, the people, the vendors and every request shown here are invented for a demonstration. Each page is built only from the case files read back from Meko.</p></footer>
+<script>addEventListener('beforeprint', () => document.querySelectorAll('details').forEach((d) => (d.open = true)));</script>
+</body>
+</html>

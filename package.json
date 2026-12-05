@@ -1,0 +1,16 @@
+{
+  "name": "precedent",
+  "version": "0.1.0",
+  "description": "An approval desk where agents decide from shared precedent and every decision can be explained. Built on Meko for ContextCon.",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "Sangnan Wu",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node bin/demo.mjs"
+  }
+}

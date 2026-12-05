@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REQ-040: Sent to a person</title>
+<style>
+:root { --ink:#1c1f23; --muted:#5b6370; --line:#d9dde3; --soft:#f5f6f8; --link:#1a4f9c; --ok:#1b6e3c; --no:#a3271f; --ask:#8a5300; --person:#1f4e8c; }
+* { box-sizing:border-box; }
+body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:#fff; }
+a { color:var(--link); }
+.top { display:flex; flex-wrap:wrap; gap:.3rem 1rem; align-items:baseline; padding:.7rem 1.5rem; border-bottom:1px solid var(--line); }
+.brand { font-weight:700; color:var(--ink); text-decoration:none; }
+.top nav { margin-left:auto; display:flex; gap:1.2rem; }
+.top nav a[aria-current] { color:var(--ink); font-weight:600; text-decoration:none; }
+main { max-width:60rem; margin:0 auto; padding:1.2rem 1.5rem 2rem; }
+h1 { font-size:1.45rem; line-height:1.3; margin:.2rem 0 .4rem; }
+h2 { font-size:1.15rem; margin:2.2rem 0 .7rem; padding-top:1rem; border-top:1px solid var(--line); }
+h3 { font-size:1rem; margin:0 0 .3rem; }
+h4 { font-size:.85rem; color:var(--muted); margin:1rem 0 .25rem; }
+p { margin:.3rem 0 .6rem; }
+ul, ol { margin:.3rem 0 .6rem; padding-left:1.3rem; }
+.label { font-size:.8rem; color:var(--muted); margin:0; }
+.muted { color:var(--muted); }
+.small { font-size:.875rem; }
+.outcome { display:block; font-size:2rem; font-weight:700; line-height:1.2; margin-top:.1rem; }
+.approve { color:var(--ok); }
+.reject { color:var(--no); }
+.escalate { color:var(--ask); }
+.lead { font-weight:600; }
+.summary { margin-top:1rem; }
+.box { border:1px solid var(--line); border-left:4px solid var(--ink); border-radius:4px; padding:.7rem 1rem; margin:.9rem 0; background:var(--soft); }
+.box.person { border-left-color:var(--person); }
+.box p:last-child { margin-bottom:0; }
+.scroll { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; font-size:.92rem; }
+th, td { text-align:left; vertical-align:top; padding:.4rem .6rem; border-bottom:1px solid var(--line); }
+th { font-weight:600; color:var(--muted); font-size:.82rem; }
+.num { text-align:right; white-space:nowrap; }
+.nowrap { white-space:nowrap; }
+.w30 { width:30%; }
+.w20 { width:20%; }
+td ul { margin:0; }
+.facts th { width:14rem; }
+.fail { color:var(--no); font-weight:600; }
+.trail { list-style:none; margin:0 0 0 .8rem; padding:0; border-left:2px solid var(--line); }
+.step { position:relative; padding:0 0 1.3rem 1.6rem; }
+.step:last-child { padding-bottom:.2rem; }
+.step .n { position:absolute; left:-.85rem; top:0; width:1.6rem; height:1.6rem; border-radius:50%; background:#fff; border:2px solid var(--ink); font-size:.8rem; font-weight:700; text-align:center; line-height:1.35rem; }
+.tag { display:inline-block; font-size:.72rem; font-weight:600; border:1px solid var(--line); border-radius:3px; padding:0 .4rem; margin-left:.4rem; color:var(--muted); vertical-align:middle; }
+.step.person .tag { background:var(--person); border-color:var(--person); color:#fff; }
+.step.person .n { border-color:var(--person); color:var(--person); }
+.when { font-weight:400; font-size:.8rem; color:var(--muted); margin-left:.5rem; }
+details { margin-top:.4rem; }
+summary { cursor:pointer; color:var(--link); font-size:.9rem; }
+.inside { border:1px solid var(--line); border-radius:4px; padding:.1rem 1rem 1rem; margin-top:.4rem; }
+.ids td, .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.8rem; word-break:break-all; }
+.ids th { white-space:nowrap; }
+.counts { display:grid; grid-template-columns:repeat(6,1fr); gap:.6rem; margin:1rem 0 1.4rem; padding:0; list-style:none; }
+.counts li { border:1px solid var(--line); border-radius:4px; padding:.5rem .7rem; font-size:.85rem; color:var(--muted); }
+.counts b { display:block; font-size:1.5rem; line-height:1.2; color:var(--ink); }
+.precedent { border-top:1px solid var(--line); padding-top:1rem; margin-top:1.4rem; }
+footer { max-width:60rem; margin:0 auto; padding:0 1.5rem 2rem; font-size:.8rem; color:var(--muted); }
+footer p { margin:0; padding-top:1rem; border-top:1px solid var(--line); }
+@media (max-width:700px) { .counts { grid-template-columns:repeat(2,1fr); } .facts th { width:auto; } }
+@media print {
+  .top nav, .pager { display:none; }
+  a { color:inherit; text-decoration:none; }
+  .box { background:none; }
+  details::details-content { content-visibility:visible; display:block; }
+  .step, tr, .box { break-inside:avoid; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html">Precedent</a>
+<span class="muted small">an approval desk for purchase requests</span>
+<nav><a href="../index.html">Desk log</a><a href="../precedents.html">Precedents</a><a href="../audit.html">Audit report</a></nav>
+</header>
+<main>
+<p class="label">Request REQ-040 · Day 10</p>
+<h1>Team OPS asked to buy &quot;Furniture for the new regional office&quot; from Juniper Office for USD 52,000.</h1>
+<p class="small muted">Reason given: &quot;The regional office opens in two months.&quot; · Written quotes attached: 3</p>
+<div class="summary">
+<p class="label">Outcome</p>
+<span class="outcome escalate">Sent to a person</span>
+<p class="lead">The policy says a person must decide (clause 2.4). Precedents P-001, P-002, P-003, P-004 and P-005 were considered and did not apply.</p>
+<p><span class="muted">The decision agent's explanation:</span> The OPS team asked to buy USD 52,000 of furniture for its new regional office from Juniper Office, which is an approved vendor with a framework agreement. Because the team already had an USD 11,200 order from the same vendor within the past week, the two count together as USD 63,200. The rule says any counted amount above USD 50,000 must go to the finance lead, and no precedent overrides that, so the request is sent to the finance lead rather than approved or rejected. The budget, vendor, and quote checks all pass, so the only issue is the amount.</p>
+</div>
+
+
+<h2>How the decision was reached</h2>
+<ol class="trail">
+<li class="step agent">
+<span class="n">1</span>
+<h3>Intake agent<span class="tag">Agent</span><span class="when">stored 2026-11-21 12:34:27.522000+00:00</span></h3>
+<p class="lead">Read the request and looked up the facts.</p><p>The OPS team wants to buy furniture for its new regional office from Juniper Office for USD 52,000.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Purchase request REQ-040, received on day 10 from team OPS. Item: Furniture for the new regional office. Vendor: Juniper Office. Category on the form: office supplies. Amount: USD 52,000. Written quotes attached: 3. Business reason: &quot;The regional office opens in two months.&quot;.</p>
+<h4>Wrote</h4><p>The OPS team wants to buy furniture for its new regional office from Juniper Office for USD 52,000.</p>
+<h4>Reasoning</h4><p>Looked up in the ledger: vendor list: Juniper Office is approved, with a framework agreement; budget of OPS: USD 78,360 left; same team and vendor in the 7-day window: REQ-016 (USD 11,200), so the counted amount is USD 63,200. Read the item text to say what is being bought: new purchase. Flags: The same team bought USD 11,200 from the same vendor on day 4 (REQ-016). Counted together, the total is USD 63,200; The budget has room: USD 78,360 is left, with no shortfall; The form lists the category as office supplies, but the item is furniture for a new office. The category may not match the item; No urgency form, security review, or owner confirmation is attached; Three written quotes are attached; The vendor is on the approved list and has a framework agreement; The business reason is one line: the regional office opens in two months.</p>
+<h4>Plan</h4><ol><li>read the request</li><li>look up vendor, budget and earlier requests in the ledger</li><li>say what is being bought</li><li>hand over to the policy agent</li></ol>
+<h4>Work sheet handed over</h4>
+<table class="facts"><tr><th scope="row">Day</th><td>10</td></tr><tr><th scope="row">Team</th><td>OPS</td></tr><tr><th scope="row">Item</th><td>Furniture for the new regional office</td></tr><tr><th scope="row">Category on the form</th><td>office supplies</td></tr><tr><th scope="row">Amount (USD)</th><td>52,000</td></tr><tr><th scope="row">Vendor</th><td>name: Juniper Office; on approved list: yes; framework agreement: yes</td></tr><tr><th scope="row">Business reason</th><td>The regional office opens in two months.</td></tr><tr><th scope="row">Written quotes attached</th><td>3</td></tr><tr><th scope="row">Attachments</th><td>urgency form: no; security review: no; owner confirmation: no</td></tr><tr><th scope="row">Renewal</th><td><span class="muted">not stated</span></td></tr><tr><th scope="row">Customer data, as the form says</th><td><span class="muted">not stated</span></td></tr><tr><th scope="row">Earlier approved same team same vendor in window</th><td><ul><li>request id: REQ-016; day: 4; amount: 11,200</li></ul></td></tr><tr><th scope="row">Counted amount</th><td>63,200</td></tr><tr><th scope="row">Budget left</th><td>78,360</td></tr><tr><th scope="row">Budget shortfall</th><td>0</td></tr><tr><th scope="row">Summary</th><td>The OPS team wants to buy furniture for its new regional office from Juniper Office for USD 52,000.</td></tr><tr><th scope="row">What is being bought</th><td>kind: new purchase; price against last period: not stated; gift or prepaid cards: no; handles customer data: no</td></tr><tr><th scope="row">Points for a reviewer</th><td><ul><li>The same team bought USD 11,200 from the same vendor on day 4 (REQ-016). Counted together, the total is USD 63,200.</li><li>The budget has room: USD 78,360 is left, with no shortfall.</li><li>The form lists the category as office supplies, but the item is furniture for a new office. The category may not match the item.</li><li>No urgency form, security review, or owner confirmation is attached.</li><li>Three written quotes are attached.</li><li>The vendor is on the approved list and has a framework agreement.</li><li>The business reason is one line: the regional office opens in two months.</li></ul></td></tr></table>
+</div>
+</details>
+</li><li class="step agent">
+<span class="n">2</span>
+<h3>Policy agent<span class="tag">Agent</span><span class="when">stored 2026-11-21 12:34:56.415000+00:00</span></h3>
+<p class="lead">By the policy alone: Send to a person, under clause 2.4.</p><p>The team&#39;s request for USD 52,000 is counted together with another USD 11,200 bought from the same vendor earlier in the same 7-day window, which brings the total to USD 63,200. That is above the USD 50,000 limit, so the request must be sent to the finance lead, and no agent can approve it.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Policy check for REQ-040. The OPS team wants to buy furniture for its new regional office from Juniper Office for USD 52,000.</p>
+<h4>Wrote</h4><p>By the policy alone: escalate (clause 2.4). The team&#39;s request for USD 52,000 is counted together with another USD 11,200 bought from the same vendor earlier in the same 7-day window, which brings the total to USD 63,200. That is above the USD 50,000 limit, so the request must be sent to the finance lead, and no agent can approve it. The other checks passed: the reason, the vendor, the budget and the quotes are all in order.</p>
+<h4>Reasoning</h4><p>Read the intake agent&#39;s turn and fact sheet from Meko. Read 9 policy passages from the knowledge base. Checks: 5.1 pass (The team gives a reason: the regional office opens in two months. It is brief, but it is a stated reason); 3.1 pass (Juniper Office is on the approved vendor list); 3.2 not applicable (The vendor is on the list, so this clause does not apply); 2.4 fail (The request is USD 52,000. Clause 6.1 adds the same team&#39;s approved request to the same vendor within the 7-day window: USD 52,000 + USD 11,200 (REQ-016, day 4) = USD 63,200 counted. USD 63,200 is above USD 50,000, so the request must go to the finance lead); 8.1 not applicable (This is a furniture purchase. It does not handle customer data and is not software); 4.1 pass (USD 78,360 is left in the budget. The request is USD 52,000 and the counted amount is USD 63,200. Both are below USD 78,360, and there is no shortfall); 2.1 to 2.3, 2.5, 6 and 7 pass (Three written quotes are attached. The counted amount of USD 63,200 falls in the band above 50,000, which clause 2.4 governs and which sets no quote count, so the three quotes meet any quote requirement. It is not stated whether the quotes come from different vendors. The urgency rule in clause 7 does not apply, because no urgency form is attached).</p>
+<h4>Plan</h4><ol><li>read the intake agent&#39;s step from Meko</li><li>search the policy in the knowledge base</li><li>make every check in order</li><li>hand over to the decision agent</li></ol>
+<h4>Work sheet handed over</h4>
+<h4>Policy checks, in the policy's order</h4><div class="scroll"><table>
+<tr><th>Clause</th><th>Question</th><th>Result</th><th>Note</th></tr>
+<tr><td>5.1</td><td>Does the request state a business reason?</td><td class="nowrap ">pass</td><td>The team gives a reason: the regional office opens in two months. It is brief, but it is a stated reason.</td></tr><tr><td>3.1</td><td>Is the vendor on the approved vendor list?</td><td class="nowrap ">pass</td><td>Juniper Office is on the approved vendor list.</td></tr><tr><td>3.2</td><td>Is a vendor not on the list escalated for onboarding?</td><td class="nowrap muted">not applicable</td><td>The vendor is on the list, so this clause does not apply.</td></tr><tr><td>2.4</td><td>Is the counted amount above 50,000?</td><td class="nowrap fail">fail</td><td>The request is USD 52,000. Clause 6.1 adds the same team&#39;s approved request to the same vendor within the 7-day window: USD 52,000 + USD 11,200 (REQ-016, day 4) = USD 63,200 counted. USD 63,200 is above USD 50,000, so the request must go to the finance lead.</td></tr><tr><td>8.1</td><td>Does software that handles customer data have a completed security review attached?</td><td class="nowrap muted">not applicable</td><td>This is a furniture purchase. It does not handle customer data and is not software.</td></tr><tr><td>4.1</td><td>Is the amount no more than what is left in the cost centre budget?</td><td class="nowrap ">pass</td><td>USD 78,360 is left in the budget. The request is USD 52,000 and the counted amount is USD 63,200. Both are below USD 78,360, and there is no shortfall.</td></tr><tr><td>2.1 to 2.3, 2.5, 6 and 7</td><td>Are the quotes this clause asks for attached?</td><td class="nowrap ">pass</td><td>Three written quotes are attached. The counted amount of USD 63,200 falls in the band above 50,000, which clause 2.4 governs and which sets no quote count, so the three quotes meet any quote requirement. It is not stated whether the quotes come from different vendors. The urgency rule in clause 7 does not apply, because no urgency form is attached.</td></tr>
+</table></div><h4>Result</h4><table class="facts"><tr><th scope="row">Outcome by the policy alone</th><td>Send to a person</td></tr><tr><th scope="row">Deciding clause</th><td>2.4</td></tr><tr><th scope="row">Explanation</th><td>The team&#39;s request for USD 52,000 is counted together with another USD 11,200 bought from the same vendor earlier in the same 7-day window, which brings the total to USD 63,200. That is above the USD 50,000 limit, so the request must be sent to the finance lead, and no agent can approve it. The other checks passed: the reason, the vendor, the budget and the quotes are all in order.</td></tr><tr><th scope="row">Policy passages read</th><td>9</td></tr><tr><th scope="row">Where the context came from</th><td>Meko search</td></tr></table>
+</div>
+</details>
+</li><li class="step agent">
+<span class="n">3</span>
+<h3>Decision agent<span class="tag">Agent</span><span class="when">stored 2026-11-21 12:35:31.927000+00:00</span></h3>
+<p class="lead">Decided: Sent to a person, by the policy.</p>
+<p>Grounds: clause 2.4; clause 6.1. Its explanation is at the top of this page.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Decision for REQ-040. The OPS team wants to buy furniture for its new regional office from Juniper Office for USD 52,000. By the policy alone: escalate.</p>
+<h4>Wrote</h4><p>ESCALATE. The OPS team asked to buy USD 52,000 of furniture for its new regional office from Juniper Office, which is an approved vendor with a framework agreement. Because the team already had an USD 11,200 order from the same vendor within the past week, the two count together as USD 63,200. The rule says any counted amount above USD 50,000 must go to the finance lead, and no precedent overrides that, so the request is sent to the finance lead rather than approved or rejected. The budget, vendor, and quote checks all pass, so the only issue is the amount.</p>
+<h4>Reasoning</h4><p>Read the intake and policy agents&#39; turns and sheets from Meko. Precedents found in shared knowledge: P-001 (replaced by P-004), P-002 (in force), P-003 (in force), P-004 (in force), P-005 (in force). Basis: clause 2.4: The team asks for USD 52,000 of office furniture from Juniper Office. Adding the team&#39;s earlier USD 11,200 order from the same vendor on day 4 (REQ-016), within the 7-day window, gives a counted amount of USD 63,200. That is above USD 50,000, so the request must go to the finance lead; clause 6.1: Earlier approved requests from the same team to the same vendor within the 7-day window are added to the new request, which is how the counted amount reaches USD 63,200. Considered but not applied: P-001: This precedent was replaced by P-004 and is no longer followed; P-002: The request is a new purchase, not a renewal of something already in use. There is no last-period price; P-003: There is no budget shortfall. USD 78,360 is left against a counted amount of USD 63,200, so the budget check passes; P-004: This precedent only lets a framework vendor skip one quote when the counted amount is USD 25,000 or less. The counted amount is USD 63,200, so it does not apply. It also covers only quote counts, and the reason for this outcome is the escalation under clause 2.4, not the quotes; P-005: The request is for office furniture, not gift cards or prepaid cards. Earlier decisions looked at: REQ-003, REQ-029.</p>
+<h4>Plan</h4><ol><li>read the intake and policy agents&#39; steps from Meko</li><li>search shared knowledge for precedents</li><li>look at earlier decisions</li><li>test each precedent against the facts</li><li>decide and record</li></ol>
+<h4>Work sheet handed over</h4>
+<h4>Basis of the decision</h4>
+<ul><li><b>Clause 2.4:</b> The team asks for USD 52,000 of office furniture from Juniper Office. Adding the team&#39;s earlier USD 11,200 order from the same vendor on day 4 (REQ-016), within the 7-day window, gives a counted amount of USD 63,200. That is above USD 50,000, so the request must go to the finance lead.</li><li><b>Clause 6.1:</b> Earlier approved requests from the same team to the same vendor within the 7-day window are added to the new request, which is how the counted amount reaches USD 63,200.</li></ul>
+<h4>Considered but not applied</h4>
+<ul><li><b>P-001:</b> This precedent was replaced by P-004 and is no longer followed.</li><li><b>P-002:</b> The request is a new purchase, not a renewal of something already in use. There is no last-period price.</li><li><b>P-003:</b> There is no budget shortfall. USD 78,360 is left against a counted amount of USD 63,200, so the budget check passes.</li><li><b>P-004:</b> This precedent only lets a framework vendor skip one quote when the counted amount is USD 25,000 or less. The counted amount is USD 63,200, so it does not apply. It also covers only quote counts, and the reason for this outcome is the escalation under clause 2.4, not the quotes.</li><li><b>P-005:</b> The request is for office furniture, not gift cards or prepaid cards.</li></ul>
+<h4>Rest of the sheet</h4>
+<table class="facts"><tr><th scope="row">Decision</th><td>Sent to a person</td></tr><tr><th scope="row">Explanation</th><td>The OPS team asked to buy USD 52,000 of furniture for its new regional office from Juniper Office, which is an approved vendor with a framework agreement. Because the team already had an USD 11,200 order from the same vendor within the past week, the two count together as USD 63,200. The rule says any counted amount above USD 50,000 must go to the finance lead, and no precedent overrides that, so the request is sent to the finance lead rather than approved or rejected. The budget, vendor, and quote checks all pass, so the only issue is the amount.</td></tr><tr><th scope="row">By the policy alone</th><td>Send to a person</td></tr><tr><th scope="row">Precedents shown to the agent</th><td><ul><li>id: P-001; status: replaced by P-004; memory id: b345fd82-07af-411c-9212-9a63c7c9f890</li><li>id: P-002; status: in force; memory id: 0b3b2a5f-6e6d-49df-b261-7b9209351a23</li><li>id: P-003; status: in force; memory id: 2dcc8a90-4044-494f-8255-13eddb06188c</li><li>id: P-004; status: in force; memory id: 7a0f56fc-2a78-4fb3-ae86-adc9ec3402fc</li><li>id: P-005; status: in force; memory id: 8d6f1d52-a40d-4b84-aa4a-f93d10e883bb</li></ul></td></tr><tr><th scope="row">Earlier decisions looked at</th><td><ul><li>REQ-003</li><li>REQ-029</li></ul></td></tr><tr><th scope="row">Where the context came from</th><td>Meko search</td></tr><tr><th scope="row">Searches made in Meko</th><td><ul><li>asked: Earlier decisions like: The OPS team wants to buy furniture for its new regional office from Juniper Office for USD 52,000.; match: high; precedents found: P-004, P-005, P-002, P-001, P-003; memories returned: 12; of which not written by the desk: 10; tokens saved as Meko estimates: 12,600</li><li>asked: Precedent set by a person: vendor with a framework agreement: how many written quotes are needed; match: mid; precedents found: P-004, P-001; memories returned: 12; of which not written by the desk: 4; tokens saved as Meko estimates: 12,600</li></ul></td></tr></table>
+</div>
+</details>
+</li><li class="step desk">
+<span class="n">4</span>
+<h3>Approval desk<span class="tag">Record</span><span class="when">stored 2026-11-21 12:35:46.568000+00:00</span></h3>
+<p class="lead">Recorded the final outcome: Sent to a person.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Purchase request REQ-040, received on day 10 from team OPS. Item: Furniture for the new regional office. Vendor: Juniper Office. Category on the form: office supplies. Amount: USD 52,000. Written quotes attached: 3. Business reason: &quot;The regional office opens in two months.&quot;.</p>
+<h4>Wrote</h4><p>ESCALATE. The OPS team asked to buy USD 52,000 of furniture for its new regional office from Juniper Office, which is an approved vendor with a framework agreement. Because the team already had an USD 11,200 order from the same vendor within the past week, the two count together as USD 63,200. The rule says any counted amount above USD 50,000 must go to the finance lead, and no precedent overrides that, so the request is sent to the finance lead rather than approved or rejected. The budget, vendor, and quote checks all pass, so the only issue is the amount.</p>
+<h4>Reasoning</h4><p>Intake agent: The OPS team wants to buy furniture for its new regional office from Juniper Office for USD 52,000. Policy agent: escalate (clause 2.4). Decision agent: escalate.</p>
+<h4>Plan</h4><ol><li>intake agent</li><li>policy agent</li><li>decision agent</li><li>record the outcome in the ledger</li></ol>
+<h4>Work sheet handed over</h4>
+<table class="facts"><tr><th scope="row">Day</th><td>10</td></tr><tr><th scope="row">Final outcome</th><td>Sent to a person</td></tr><tr><th scope="row">The agents&#39; decision</th><td>Sent to a person</td></tr><tr><th scope="row">By the policy alone</th><td>Send to a person</td></tr><tr><th scope="row">Precedent followed or set</th><td>none</td></tr><tr><th scope="row">Desk follows precedent</th><td><span class="muted">not stated</span></td></tr><tr><th scope="row">Overruled by a person</th><td>no</td></tr><tr><th scope="row">Explanation</th><td>The OPS team asked to buy USD 52,000 of furniture for its new regional office from Juniper Office, which is an approved vendor with a framework agreement. Because the team already had an USD 11,200 order from the same vendor within the past week, the two count together as USD 63,200. The rule says any counted amount above USD 50,000 must go to the finance lead, and no precedent overrides that, so the request is sent to the finance lead rather than approved or rejected. The budget, vendor, and quote checks all pass, so the only issue is the amount.</td></tr><tr><th scope="row">Note left in memory for later requests</th><td>escalate, by the policy. The OPS team asked to buy USD 52,000 of furniture for its new regional office from Juniper Office, which is an approved vendor with a framework agreement. Because the team already had an USD 11,200 order from the same vendor within the past week, the two count together as USD 63,200. The rule says any counted amount above USD 50,000 must go to the finance lead, and no precedent overrides that, so the request is sent to the finance lead rather than approved or rejected. The budget, vendor, and quote checks all pass, so the only issue is the amount.</td></tr><tr><th scope="row">Model use</th><td>input tokens: 6,716; output tokens: 3,869; cost usd: 0.0026; model: anthropic/claude-haiku-5.5</td></tr><tr><th scope="row">Model use by step</th><td>intake: (input tokens: 993; output tokens: 849; cost usd: 0.0005; model: anthropic/claude-haiku-5.5; tries: 1); policy: (input tokens: 2,358; output tokens: 1,790; cost usd: 0.0011; model: anthropic/claude-haiku-5.5; tries: 1); decision: (input tokens: 3,365; output tokens: 1,230; cost usd: 0.001; model: anthropic/claude-haiku-5.5; tries: 1)</td></tr></table>
+</div>
+</details>
+</li>
+</ol>
+<h2>Precedents considered</h2>
+<div class="scroll"><table>
+<tr><th class="w30">Precedent</th><th class="w20">Status</th><th>Result</th><th>Reason it was not applied</th></tr>
+<tr>
+<td><b><a href="../precedents.html#P-001">P-001</a></b><br>Framework vendors: one quote is enough<br><span class="muted small">Set on <a href="../case/REQ-003.html">REQ-003</a>, day 1</span></td>
+<td>Replaced by P-004 when this was decided</td>
+<td class="nowrap">Not applied</td>
+<td>This precedent was replaced by P-004 and is no longer followed.</td>
+</tr><tr>
+<td><b><a href="../precedents.html#P-002">P-002</a></b><br>Renewals at the same or a lower price need no new quotes<br><span class="muted small">Set on <a href="../case/REQ-008.html">REQ-008</a>, day 2</span></td>
+<td>In force</td>
+<td class="nowrap">Not applied</td>
+<td>The request is a new purchase, not a renewal of something already in use. There is no last-period price.</td>
+</tr><tr>
+<td><b><a href="../precedents.html#P-003">P-003</a></b><br>Small budget overrun with the owner&#39;s written confirmation<br><span class="muted small">Set on <a href="../case/REQ-013.html">REQ-013</a>, day 3</span></td>
+<td>In force</td>
+<td class="nowrap">Not applied</td>
+<td>There is no budget shortfall. USD 78,360 is left against a counted amount of USD 63,200, so the budget check passes.</td>
+</tr><tr>
+<td><b><a href="../precedents.html#P-004">P-004</a></b><br>Framework vendors: one quote is enough, up to 25,000<br><span class="muted small">Set on <a href="../case/REQ-025.html">REQ-025</a>, day 7</span></td>
+<td>In force</td>
+<td class="nowrap">Not applied</td>
+<td>This precedent only lets a framework vendor skip one quote when the counted amount is USD 25,000 or less. The counted amount is USD 63,200, so it does not apply. It also covers only quote counts, and the reason for this outcome is the escalation under clause 2.4, not the quotes.</td>
+</tr><tr>
+<td><b><a href="../precedents.html#P-005">P-005</a></b><br>Gift cards are never bought through purchasing<br><span class="muted small">Set on <a href="../case/REQ-018.html">REQ-018</a>, day 5</span></td>
+<td>In force</td>
+<td class="nowrap">Not applied</td>
+<td>The request is for office furniture, not gift cards or prepaid cards.</td>
+</tr>
+</table></div>
+<h2>Where this is stored</h2>
+<p class="small">This page is built from what is stored in Meko, and nothing else. These ids find each part there.</p>
+<div class="scroll"><table class="ids">
+<tr><th scope="row">Datapack</th><td>435a247f-80d3-4d20-9b97-654ab24f86e7</td></tr>
+<tr><th scope="row">Case conversation</th><td>13bc8d70338452a68da016e9fe2f2ca9</td></tr>
+<tr><th scope="row">Intake agent: conversation</th><td>f7c2f11a150e11a620f81285eef0a090</td></tr><tr><th scope="row">Intake agent: message</th><td>e0df8525b844d42f8ab3c8adcb3de520</td></tr><tr><th scope="row">Intake agent: hand-over memory</th><td>3d869dd9-761a-45e4-b80a-62872e9db371</td></tr><tr><th scope="row">Intake agent: sheet fingerprint</th><td>7cf919f4d427af6895766bf870e309057fd889417de7d64ffd8c7d04bea7b530</td></tr><tr><th scope="row">Policy agent: conversation</th><td>40baba0f36b0185f4610daab329491a6</td></tr><tr><th scope="row">Policy agent: message</th><td>69cd63f6edfe04017db39a97c510fd84</td></tr><tr><th scope="row">Policy agent: hand-over memory</th><td>c075ecc7-372e-4daa-9ea0-508e466a42cd</td></tr><tr><th scope="row">Policy agent: sheet fingerprint</th><td>da4e2c3933e72d15f0587110e005fa1f20a3a55b7656c5835b589520461b24f5</td></tr><tr><th scope="row">Decision agent: conversation</th><td>1b217d0c6b8f88ed0bff2d7af374867f</td></tr><tr><th scope="row">Decision agent: message</th><td>0be0aca7d69a847b5d7445e26e3d1068</td></tr><tr><th scope="row">Decision agent: hand-over memory</th><td>20768cb7-95fd-41d1-9e62-2768c42e376f</td></tr><tr><th scope="row">Decision agent: sheet fingerprint</th><td>b0533f994a7c83fc4f55c90328d24f8ca8f65beb5c479e01c70f0fbc57fbd57a</td></tr><tr><th scope="row">Approval desk: conversation</th><td>13bc8d70338452a68da016e9fe2f2ca9</td></tr><tr><th scope="row">Approval desk: message</th><td>41d085fd93ea26eae89bced97c3be119</td></tr>
+</table></div>
+<p class="pager small">Previous: <a href="../case/REQ-039.html">REQ-039</a></p>
+</main>
+<footer><p>The company, the people, the vendors and every request shown here are invented for a demonstration. Each page is built only from the case files read back from Meko.</p></footer>
+<script>addEventListener('beforeprint', () => document.querySelectorAll('details').forEach((d) => (d.open = true)));</script>
+</body>
+</html>

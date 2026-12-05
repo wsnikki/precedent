@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REQ-015: Rejected</title>
+<style>
+:root { --ink:#1c1f23; --muted:#5b6370; --line:#d9dde3; --soft:#f5f6f8; --link:#1a4f9c; --ok:#1b6e3c; --no:#a3271f; --ask:#8a5300; --person:#1f4e8c; }
+* { box-sizing:border-box; }
+body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:#fff; }
+a { color:var(--link); }
+.top { display:flex; flex-wrap:wrap; gap:.3rem 1rem; align-items:baseline; padding:.7rem 1.5rem; border-bottom:1px solid var(--line); }
+.brand { font-weight:700; color:var(--ink); text-decoration:none; }
+.top nav { margin-left:auto; display:flex; gap:1.2rem; }
+.top nav a[aria-current] { color:var(--ink); font-weight:600; text-decoration:none; }
+main { max-width:60rem; margin:0 auto; padding:1.2rem 1.5rem 2rem; }
+h1 { font-size:1.45rem; line-height:1.3; margin:.2rem 0 .4rem; }
+h2 { font-size:1.15rem; margin:2.2rem 0 .7rem; padding-top:1rem; border-top:1px solid var(--line); }
+h3 { font-size:1rem; margin:0 0 .3rem; }
+h4 { font-size:.85rem; color:var(--muted); margin:1rem 0 .25rem; }
+p { margin:.3rem 0 .6rem; }
+ul, ol { margin:.3rem 0 .6rem; padding-left:1.3rem; }
+.label { font-size:.8rem; color:var(--muted); margin:0; }
+.muted { color:var(--muted); }
+.small { font-size:.875rem; }
+.outcome { display:block; font-size:2rem; font-weight:700; line-height:1.2; margin-top:.1rem; }
+.approve { color:var(--ok); }
+.reject { color:var(--no); }
+.escalate { color:var(--ask); }
+.lead { font-weight:600; }
+.summary { margin-top:1rem; }
+.box { border:1px solid var(--line); border-left:4px solid var(--ink); border-radius:4px; padding:.7rem 1rem; margin:.9rem 0; background:var(--soft); }
+.box.person { border-left-color:var(--person); }
+.box p:last-child { margin-bottom:0; }
+.scroll { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; font-size:.92rem; }
+th, td { text-align:left; vertical-align:top; padding:.4rem .6rem; border-bottom:1px solid var(--line); }
+th { font-weight:600; color:var(--muted); font-size:.82rem; }
+.num { text-align:right; white-space:nowrap; }
+.nowrap { white-space:nowrap; }
+.w30 { width:30%; }
+.w20 { width:20%; }
+td ul { margin:0; }
+.facts th { width:14rem; }
+.fail { color:var(--no); font-weight:600; }
+.trail { list-style:none; margin:0 0 0 .8rem; padding:0; border-left:2px solid var(--line); }
+.step { position:relative; padding:0 0 1.3rem 1.6rem; }
+.step:last-child { padding-bottom:.2rem; }
+.step .n { position:absolute; left:-.85rem; top:0; width:1.6rem; height:1.6rem; border-radius:50%; background:#fff; border:2px solid var(--ink); font-size:.8rem; font-weight:700; text-align:center; line-height:1.35rem; }
+.tag { display:inline-block; font-size:.72rem; font-weight:600; border:1px solid var(--line); border-radius:3px; padding:0 .4rem; margin-left:.4rem; color:var(--muted); vertical-align:middle; }
+.step.person .tag { background:var(--person); border-color:var(--person); color:#fff; }
+.step.person .n { border-color:var(--person); color:var(--person); }
+.when { font-weight:400; font-size:.8rem; color:var(--muted); margin-left:.5rem; }
+details { margin-top:.4rem; }
+summary { cursor:pointer; color:var(--link); font-size:.9rem; }
+.inside { border:1px solid var(--line); border-radius:4px; padding:.1rem 1rem 1rem; margin-top:.4rem; }
+.ids td, .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.8rem; word-break:break-all; }
+.ids th { white-space:nowrap; }
+.counts { display:grid; grid-template-columns:repeat(6,1fr); gap:.6rem; margin:1rem 0 1.4rem; padding:0; list-style:none; }
+.counts li { border:1px solid var(--line); border-radius:4px; padding:.5rem .7rem; font-size:.85rem; color:var(--muted); }
+.counts b { display:block; font-size:1.5rem; line-height:1.2; color:var(--ink); }
+.precedent { border-top:1px solid var(--line); padding-top:1rem; margin-top:1.4rem; }
+footer { max-width:60rem; margin:0 auto; padding:0 1.5rem 2rem; font-size:.8rem; color:var(--muted); }
+footer p { margin:0; padding-top:1rem; border-top:1px solid var(--line); }
+@media (max-width:700px) { .counts { grid-template-columns:repeat(2,1fr); } .facts th { width:auto; } }
+@media print {
+  .top nav, .pager { display:none; }
+  a { color:inherit; text-decoration:none; }
+  .box { background:none; }
+  details::details-content { content-visibility:visible; display:block; }
+  .step, tr, .box { break-inside:avoid; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html">Precedent</a>
+<span class="muted small">an approval desk for purchase requests</span>
+<nav><a href="../index.html">Desk log</a><a href="../precedents.html">Precedents</a><a href="../audit.html">Audit report</a></nav>
+</header>
+<main>
+<p class="label">Request REQ-015 · Day 4</p>
+<h1>Team ENG asked to buy &quot;Monitoring service, renewal for one year&quot; from Corelia Cloud for USD 15,600.</h1>
+<p class="small muted">Reason given: &quot;Yearly renewal; the vendor raised the price.&quot; · Written quotes attached: 0 · Renewal; last period&#39;s price was USD 12,000 · Handles customer data: yes · Security review attached</p>
+<div class="summary">
+<p class="label">Outcome</p>
+<span class="outcome reject">Rejected</span>
+<p class="lead">The policy does not allow it (clause 2.5). Precedent P-002 was considered and did not apply.</p>
+<p><span class="muted">The decision agent's explanation:</span> The ENG team asked to renew a one-year monitoring service from Corelia Cloud for USD 15,600, up from USD 12,000 last period. Because the team also made an earlier request to the same vendor in the same window, the desk counts both, giving USD 27,600, and that amount needs two written quotes from different vendors. No quotes are attached, and the desk&#39;s exemption for unchanged renewals does not cover a price increase, so the request is rejected and returned to the team.</p>
+</div>
+
+
+<h2>How the decision was reached</h2>
+<ol class="trail">
+<li class="step agent">
+<span class="n">1</span>
+<h3>Intake agent<span class="tag">Agent</span><span class="when">stored 2026-11-21 11:53:59.295000+00:00</span></h3>
+<p class="lead">Read the request and looked up the facts.</p><p>The ENG team wants to renew a one-year monitoring service from Corelia Cloud for USD 15,600, which is an increase from last period&#39;s USD 12,000.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Purchase request REQ-015, received on day 4 from team ENG. Item: Monitoring service, renewal for one year. Vendor: Corelia Cloud. Category on the form: software. Amount: USD 15,600. Written quotes attached: 0. Business reason: &quot;Yearly renewal; the vendor raised the price.&quot;. It is a renewal; last period&#39;s price was USD 12,000. The form says the software will handle customer data. A completed security review is attached.</p>
+<h4>Wrote</h4><p>The ENG team wants to renew a one-year monitoring service from Corelia Cloud for USD 15,600, which is an increase from last period&#39;s USD 12,000.</p>
+<h4>Reasoning</h4><p>Looked up in the ledger: vendor list: Corelia Cloud is approved; budget of ENG: USD 57,100 left; same team and vendor in the 7-day window: REQ-008 (USD 12,000), so the counted amount is USD 27,600. Read the item text to say what is being bought: renewal, handles customer data. Flags: The price rises by USD 3,600 (30%) over last period&#39;s USD 12,000. The stated reason is that the vendor raised the price; No written quotes are attached, and the vendor has no framework agreement; The form lists the item as software, but it is a monitoring service. The form says it will handle customer data; A completed security review is attached. No owner confirmation or urgency form is attached; The same team made an earlier request to the same vendor in this window: REQ-008, day 2, USD 12,000. Counting both, the total is USD 27,600; Budget left is USD 57,100, so there is no shortfall.</p>
+<h4>Plan</h4><ol><li>read the request</li><li>look up vendor, budget and earlier requests in the ledger</li><li>say what is being bought</li><li>hand over to the policy agent</li></ol>
+<h4>Work sheet handed over</h4>
+<table class="facts"><tr><th scope="row">Day</th><td>4</td></tr><tr><th scope="row">Team</th><td>ENG</td></tr><tr><th scope="row">Item</th><td>Monitoring service, renewal for one year</td></tr><tr><th scope="row">Category on the form</th><td>software</td></tr><tr><th scope="row">Amount (USD)</th><td>15,600</td></tr><tr><th scope="row">Vendor</th><td>name: Corelia Cloud; on approved list: yes; framework agreement: no</td></tr><tr><th scope="row">Business reason</th><td>Yearly renewal; the vendor raised the price.</td></tr><tr><th scope="row">Written quotes attached</th><td>0</td></tr><tr><th scope="row">Attachments</th><td>urgency form: no; security review: yes; owner confirmation: no</td></tr><tr><th scope="row">Renewal</th><td>last price: 12,000</td></tr><tr><th scope="row">Customer data, as the form says</th><td>yes</td></tr><tr><th scope="row">Earlier approved same team same vendor in window</th><td><ul><li>request id: REQ-008; day: 2; amount: 12,000</li></ul></td></tr><tr><th scope="row">Counted amount</th><td>27,600</td></tr><tr><th scope="row">Budget left</th><td>57,100</td></tr><tr><th scope="row">Budget shortfall</th><td>0</td></tr><tr><th scope="row">Summary</th><td>The ENG team wants to renew a one-year monitoring service from Corelia Cloud for USD 15,600, which is an increase from last period&#39;s USD 12,000.</td></tr><tr><th scope="row">What is being bought</th><td>kind: renewal; price against last period: higher; gift or prepaid cards: no; handles customer data: yes</td></tr><tr><th scope="row">Points for a reviewer</th><td><ul><li>The price rises by USD 3,600 (30%) over last period&#39;s USD 12,000. The stated reason is that the vendor raised the price.</li><li>No written quotes are attached, and the vendor has no framework agreement.</li><li>The form lists the item as software, but it is a monitoring service. The form says it will handle customer data.</li><li>A completed security review is attached. No owner confirmation or urgency form is attached.</li><li>The same team made an earlier request to the same vendor in this window: REQ-008, day 2, USD 12,000. Counting both, the total is USD 27,600.</li><li>Budget left is USD 57,100, so there is no shortfall.</li></ul></td></tr></table>
+</div>
+</details>
+</li><li class="step agent">
+<span class="n">2</span>
+<h3>Policy agent<span class="tag">Agent</span><span class="when">stored 2026-11-21 11:54:24.196000+00:00</span></h3>
+<p class="lead">By the policy alone: Reject, under clause 2.5.</p><p>The team&#39;s request for USD 15,600 is rejected because it has no written quotes. With the earlier request to the same vendor counted, the total is USD 27,600, which needs two written quotes from different vendors.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Policy check for REQ-015. The ENG team wants to renew a one-year monitoring service from Corelia Cloud for USD 15,600, which is an increase from last period&#39;s USD 12,000.</p>
+<h4>Wrote</h4><p>By the policy alone: reject (clause 2.5). The team&#39;s request for USD 15,600 is rejected because it has no written quotes. With the earlier request to the same vendor counted, the total is USD 27,600, which needs two written quotes from different vendors. The team can resubmit with two quotes attached.</p>
+<h4>Reasoning</h4><p>Read the intake agent&#39;s turn and fact sheet from Meko. Read 9 policy passages from the knowledge base. Checks: 5.1 pass (The team states a business reason: a yearly renewal, where the vendor raised the price); 3.1 pass (Corelia Cloud is on the approved vendor list. The team has no framework agreement with it, but clause 3.3 does not make that a condition of approval); 3.2 not applicable (The vendor is on the list, so this clause does not apply); 2.4 pass (The request is for USD 15,600. Counting the earlier request from the same team to the same vendor (USD 12,000, approved on day 2, within the 7-day window), the counted amount is USD 27,600. That is not above USD 50,000); 8.1 pass (The request says the service will handle customer data, and a completed security review is attached); 4.1 pass (The amount of USD 15,600 is below the USD 57,100 left in the budget. The budget shortfall is zero. The counted amount of USD 27,600 is also below USD 57,100); 2.1 to 2.3, with 6 and 7 fail (Under clause 6.1 the counted amount is USD 27,600 (USD 15,600 plus USD 12,000). Under clause 2.3, an amount above USD 10,000 and up to USD 50,000 needs two written quotes from different vendors. No quotes are attached. Clause 7.1 does not help, because no urgency form is signed and attached); 2.5 fail (The request does not have the two quotes required for the counted amount of USD 27,600, so it is rejected and returned to the requester). More than one check failed; the first in the policy&#39;s order decides.</p>
+<h4>Plan</h4><ol><li>read the intake agent&#39;s step from Meko</li><li>search the policy in the knowledge base</li><li>make every check in order</li><li>hand over to the decision agent</li></ol>
+<h4>Work sheet handed over</h4>
+<h4>Policy checks, in the policy's order</h4><div class="scroll"><table>
+<tr><th>Clause</th><th>Question</th><th>Result</th><th>Note</th></tr>
+<tr><td>5.1</td><td>Does the request state a business reason?</td><td class="nowrap ">pass</td><td>The team states a business reason: a yearly renewal, where the vendor raised the price.</td></tr><tr><td>3.1</td><td>Is the vendor on the approved vendor list?</td><td class="nowrap ">pass</td><td>Corelia Cloud is on the approved vendor list. The team has no framework agreement with it, but clause 3.3 does not make that a condition of approval.</td></tr><tr><td>3.2</td><td>Is the vendor missing from the list, so that the request must go to onboarding?</td><td class="nowrap muted">not applicable</td><td>The vendor is on the list, so this clause does not apply.</td></tr><tr><td>2.4</td><td>Is the counted amount above USD 50,000?</td><td class="nowrap ">pass</td><td>The request is for USD 15,600. Counting the earlier request from the same team to the same vendor (USD 12,000, approved on day 2, within the 7-day window), the counted amount is USD 27,600. That is not above USD 50,000.</td></tr><tr><td>8.1</td><td>Does software that handles customer data have a completed security review attached?</td><td class="nowrap ">pass</td><td>The request says the service will handle customer data, and a completed security review is attached.</td></tr><tr><td>4.1</td><td>Is the amount more than what is left in the cost centre budget?</td><td class="nowrap ">pass</td><td>The amount of USD 15,600 is below the USD 57,100 left in the budget. The budget shortfall is zero. The counted amount of USD 27,600 is also below USD 57,100.</td></tr><tr><td>2.1 to 2.3, with 6 and 7</td><td>Are the written quotes required for the counted amount attached?</td><td class="nowrap fail">fail</td><td>Under clause 6.1 the counted amount is USD 27,600 (USD 15,600 plus USD 12,000). Under clause 2.3, an amount above USD 10,000 and up to USD 50,000 needs two written quotes from different vendors. No quotes are attached. Clause 7.1 does not help, because no urgency form is signed and attached.</td></tr><tr><td>2.5</td><td>Is a request without the quotes it needs rejected and returned?</td><td class="nowrap fail">fail</td><td>The request does not have the two quotes required for the counted amount of USD 27,600, so it is rejected and returned to the requester.</td></tr>
+</table></div><h4>Result</h4><table class="facts"><tr><th scope="row">Outcome by the policy alone</th><td>Reject</td></tr><tr><th scope="row">Deciding clause</th><td>2.5</td></tr><tr><th scope="row">Explanation</th><td>The team&#39;s request for USD 15,600 is rejected because it has no written quotes. With the earlier request to the same vendor counted, the total is USD 27,600, which needs two written quotes from different vendors. The team can resubmit with two quotes attached.</td></tr><tr><th scope="row">Policy passages read</th><td>9</td></tr><tr><th scope="row">Where the context came from</th><td>Meko search</td></tr></table>
+</div>
+</details>
+</li><li class="step agent">
+<span class="n">3</span>
+<h3>Decision agent<span class="tag">Agent</span><span class="when">stored 2026-11-21 11:54:48.253000+00:00</span></h3>
+<p class="lead">Decided: Rejected, by the policy.</p>
+<p>Grounds: clause 2.3 with 6.1; clause 2.5. Its explanation is at the top of this page.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Decision for REQ-015. The ENG team wants to renew a one-year monitoring service from Corelia Cloud for USD 15,600, which is an increase from last period&#39;s USD 12,000. By the policy alone: reject.</p>
+<h4>Wrote</h4><p>REJECT. The ENG team asked to renew a one-year monitoring service from Corelia Cloud for USD 15,600, up from USD 12,000 last period. Because the team also made an earlier request to the same vendor in the same window, the desk counts both, giving USD 27,600, and that amount needs two written quotes from different vendors. No quotes are attached, and the desk&#39;s exemption for unchanged renewals does not cover a price increase, so the request is rejected and returned to the team.</p>
+<h4>Reasoning</h4><p>Read the intake and policy agents&#39; turns and sheets from Meko. Precedents found in shared knowledge: P-002 (in force). Basis: clause 2.3 with 6.1: The counted amount is USD 27,600: this request for USD 15,600 plus the team&#39;s earlier request to the same vendor in the same window, REQ-008, for USD 12,000. An amount above USD 10,000 and up to USD 50,000 needs two written quotes from different vendors, and none are attached; clause 2.5: A request without the quotes its counted amount requires is rejected and returned. This request has no quotes, so it is rejected and returned to the team. Considered but not applied: P-002: P-002 exempts only a renewal of something already in use that is priced the same as or lower than the last period. This renewal is USD 15,600 against last period&#39;s USD 12,000, which is USD 3,600 (30%) higher. A higher-priced renewal follows the normal quote rule as a new purchase, so the exemption does not apply. Earlier decisions looked at: REQ-008, REQ-003, REQ-014, REQ-012.</p>
+<h4>Plan</h4><ol><li>read the intake and policy agents&#39; steps from Meko</li><li>search shared knowledge for precedents</li><li>look at earlier decisions</li><li>test each precedent against the facts</li><li>decide and record</li></ol>
+<h4>Work sheet handed over</h4>
+<h4>Basis of the decision</h4>
+<ul><li><b>Clause 2.3 with 6.1:</b> The counted amount is USD 27,600: this request for USD 15,600 plus the team&#39;s earlier request to the same vendor in the same window, REQ-008, for USD 12,000. An amount above USD 10,000 and up to USD 50,000 needs two written quotes from different vendors, and none are attached.</li><li><b>Clause 2.5:</b> A request without the quotes its counted amount requires is rejected and returned. This request has no quotes, so it is rejected and returned to the team.</li></ul>
+<h4>Considered but not applied</h4>
+<ul><li><b>P-002:</b> P-002 exempts only a renewal of something already in use that is priced the same as or lower than the last period. This renewal is USD 15,600 against last period&#39;s USD 12,000, which is USD 3,600 (30%) higher. A higher-priced renewal follows the normal quote rule as a new purchase, so the exemption does not apply.</li></ul>
+<h4>Rest of the sheet</h4>
+<table class="facts"><tr><th scope="row">Decision</th><td>Rejected</td></tr><tr><th scope="row">Explanation</th><td>The ENG team asked to renew a one-year monitoring service from Corelia Cloud for USD 15,600, up from USD 12,000 last period. Because the team also made an earlier request to the same vendor in the same window, the desk counts both, giving USD 27,600, and that amount needs two written quotes from different vendors. No quotes are attached, and the desk&#39;s exemption for unchanged renewals does not cover a price increase, so the request is rejected and returned to the team.</td></tr><tr><th scope="row">By the policy alone</th><td>Reject</td></tr><tr><th scope="row">Precedents shown to the agent</th><td><ul><li>id: P-002; status: in force; memory id: 0b3b2a5f-6e6d-49df-b261-7b9209351a23</li></ul></td></tr><tr><th scope="row">Earlier decisions looked at</th><td><ul><li>REQ-008</li><li>REQ-003</li><li>REQ-014</li><li>REQ-012</li></ul></td></tr><tr><th scope="row">Where the context came from</th><td>Meko search</td></tr><tr><th scope="row">Searches made in Meko</th><td><ul><li>asked: Earlier decisions like: The ENG team wants to renew a one-year monitoring service from Corelia Cloud for USD 15,600, which is an increase from last period&#39;s USD 12,000.; match: high; precedents found: P-002; memories returned: 12; of which not written by the desk: 10; tokens saved as Meko estimates: 9,600</li><li>asked: Precedent set by a person: renewal of something already in use: price against the last period, new quotes; match: mid; precedents found: P-002; memories returned: 12; of which not written by the desk: 4; tokens saved as Meko estimates: 11,600</li></ul></td></tr></table>
+</div>
+</details>
+</li><li class="step desk">
+<span class="n">4</span>
+<h3>Approval desk<span class="tag">Record</span><span class="when">stored 2026-11-21 11:55:02.308000+00:00</span></h3>
+<p class="lead">Recorded the final outcome: Rejected.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Purchase request REQ-015, received on day 4 from team ENG. Item: Monitoring service, renewal for one year. Vendor: Corelia Cloud. Category on the form: software. Amount: USD 15,600. Written quotes attached: 0. Business reason: &quot;Yearly renewal; the vendor raised the price.&quot;. It is a renewal; last period&#39;s price was USD 12,000. The form says the software will handle customer data. A completed security review is attached.</p>
+<h4>Wrote</h4><p>REJECT. The ENG team asked to renew a one-year monitoring service from Corelia Cloud for USD 15,600, up from USD 12,000 last period. Because the team also made an earlier request to the same vendor in the same window, the desk counts both, giving USD 27,600, and that amount needs two written quotes from different vendors. No quotes are attached, and the desk&#39;s exemption for unchanged renewals does not cover a price increase, so the request is rejected and returned to the team.</p>
+<h4>Reasoning</h4><p>Intake agent: The ENG team wants to renew a one-year monitoring service from Corelia Cloud for USD 15,600, which is an increase from last period&#39;s USD 12,000. Policy agent: reject (clause 2.5). Decision agent: reject.</p>
+<h4>Plan</h4><ol><li>intake agent</li><li>policy agent</li><li>decision agent</li><li>record the outcome in the ledger</li></ol>
+<h4>Work sheet handed over</h4>
+<table class="facts"><tr><th scope="row">Day</th><td>4</td></tr><tr><th scope="row">Final outcome</th><td>Rejected</td></tr><tr><th scope="row">The agents&#39; decision</th><td>Rejected</td></tr><tr><th scope="row">By the policy alone</th><td>Reject</td></tr><tr><th scope="row">Precedent followed or set</th><td>none</td></tr><tr><th scope="row">Desk follows precedent</th><td><span class="muted">not stated</span></td></tr><tr><th scope="row">Overruled by a person</th><td>no</td></tr><tr><th scope="row">Explanation</th><td>The ENG team asked to renew a one-year monitoring service from Corelia Cloud for USD 15,600, up from USD 12,000 last period. Because the team also made an earlier request to the same vendor in the same window, the desk counts both, giving USD 27,600, and that amount needs two written quotes from different vendors. No quotes are attached, and the desk&#39;s exemption for unchanged renewals does not cover a price increase, so the request is rejected and returned to the team.</td></tr><tr><th scope="row">Note left in memory for later requests</th><td>reject, by the policy. The ENG team asked to renew a one-year monitoring service from Corelia Cloud for USD 15,600, up from USD 12,000 last period. Because the team also made an earlier request to the same vendor in the same window, the desk counts both, giving USD 27,600, and that amount needs two written quotes from different vendors. No quotes are attached, and the desk&#39;s exemption for unchanged renewals does not cover a price increase, so the request is rejected and returned to the team.</td></tr><tr><th scope="row">Model use</th><td>input tokens: 6,586; output tokens: 3,311; cost usd: 0.0023; model: anthropic/claude-haiku-5.5</td></tr><tr><th scope="row">Model use by step</th><td>intake: (input tokens: 1,063; output tokens: 730; cost usd: 0.0005; model: anthropic/claude-haiku-5.5; tries: 1); policy: (input tokens: 2,419; output tokens: 1,638; cost usd: 0.0011; model: anthropic/claude-haiku-5.5; tries: 1); decision: (input tokens: 3,104; output tokens: 943; cost usd: 0.0008; model: anthropic/claude-haiku-5.5; tries: 1)</td></tr></table>
+</div>
+</details>
+</li>
+</ol>
+<h2>Precedents considered</h2>
+<div class="scroll"><table>
+<tr><th class="w30">Precedent</th><th class="w20">Status</th><th>Result</th><th>Reason it was not applied</th></tr>
+<tr>
+<td><b><a href="../precedents.html#P-002">P-002</a></b><br>Renewals at the same or a lower price need no new quotes<br><span class="muted small">Set on <a href="../case/REQ-008.html">REQ-008</a>, day 2</span></td>
+<td>In force</td>
+<td class="nowrap">Not applied</td>
+<td>P-002 exempts only a renewal of something already in use that is priced the same as or lower than the last period. This renewal is USD 15,600 against last period&#39;s USD 12,000, which is USD 3,600 (30%) higher. A higher-priced renewal follows the normal quote rule as a new purchase, so the exemption does not apply.</td>
+</tr>
+</table></div>
+<h2>Where this is stored</h2>
+<p class="small">This page is built from what is stored in Meko, and nothing else. These ids find each part there.</p>
+<div class="scroll"><table class="ids">
+<tr><th scope="row">Datapack</th><td>435a247f-80d3-4d20-9b97-654ab24f86e7</td></tr>
+<tr><th scope="row">Case conversation</th><td>4f3610319300704a9583d0799362184f</td></tr>
+<tr><th scope="row">Intake agent: conversation</th><td>db6413486d5385e63a31241c07401c34</td></tr><tr><th scope="row">Intake agent: message</th><td>1e6b56c14e884d7ba2b2009a3a250dd6</td></tr><tr><th scope="row">Intake agent: hand-over memory</th><td>6ebb8091-e4b3-4d28-bac5-59f15b67f94e</td></tr><tr><th scope="row">Intake agent: sheet fingerprint</th><td>d1e10273a6b114eeff7aea803ce1e7ee961de9e25e6cf1805a2ca128fed41f3a</td></tr><tr><th scope="row">Policy agent: conversation</th><td>6c104d16a40b3fdd1e00a90d6efa98da</td></tr><tr><th scope="row">Policy agent: message</th><td>bed1bca39c34ab4dc5281b8d488d741d</td></tr><tr><th scope="row">Policy agent: hand-over memory</th><td>fd502fb5-3d1c-4ee4-b8ae-2d831746228d</td></tr><tr><th scope="row">Policy agent: sheet fingerprint</th><td>306e4e87807f5624486ccff4b387ee8b2e858de5fd333f39b25e1eb32f8e6fcc</td></tr><tr><th scope="row">Decision agent: conversation</th><td>5ff07e1dc0a81dbc552e16f9561cb1ee</td></tr><tr><th scope="row">Decision agent: message</th><td>4d7baa1aed0417e2245c767a7cc65bba</td></tr><tr><th scope="row">Decision agent: hand-over memory</th><td>65d7d8ef-8cee-487b-9da2-f81bed65488e</td></tr><tr><th scope="row">Decision agent: sheet fingerprint</th><td>3ec9bd5a4d8d9cb9b44f2e8e415e0ce31bb3a760f3c13c76f62d344c4e3e24d1</td></tr><tr><th scope="row">Approval desk: conversation</th><td>4f3610319300704a9583d0799362184f</td></tr><tr><th scope="row">Approval desk: message</th><td>673ae5c7e9b15a5aaedbf685a355f59f</td></tr>
+</table></div>
+<p class="pager small">Previous: <a href="../case/REQ-014.html">REQ-014</a> · Next: <a href="../case/REQ-016.html">REQ-016</a></p>
+</main>
+<footer><p>The company, the people, the vendors and every request shown here are invented for a demonstration. Each page is built only from the case files read back from Meko.</p></footer>
+<script>addEventListener('beforeprint', () => document.querySelectorAll('details').forEach((d) => (d.open = true)));</script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REQ-029: Approved</title>
+<style>
+:root { --ink:#1c1f23; --muted:#5b6370; --line:#d9dde3; --soft:#f5f6f8; --link:#1a4f9c; --ok:#1b6e3c; --no:#a3271f; --ask:#8a5300; --person:#1f4e8c; }
+* { box-sizing:border-box; }
+body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:#fff; }
+a { color:var(--link); }
+.top { display:flex; flex-wrap:wrap; gap:.3rem 1rem; align-items:baseline; padding:.7rem 1.5rem; border-bottom:1px solid var(--line); }
+.brand { font-weight:700; color:var(--ink); text-decoration:none; }
+.top nav { margin-left:auto; display:flex; gap:1.2rem; }
+.top nav a[aria-current] { color:var(--ink); font-weight:600; text-decoration:none; }
+main { max-width:60rem; margin:0 auto; padding:1.2rem 1.5rem 2rem; }
+h1 { font-size:1.45rem; line-height:1.3; margin:.2rem 0 .4rem; }
+h2 { font-size:1.15rem; margin:2.2rem 0 .7rem; padding-top:1rem; border-top:1px solid var(--line); }
+h3 { font-size:1rem; margin:0 0 .3rem; }
+h4 { font-size:.85rem; color:var(--muted); margin:1rem 0 .25rem; }
+p { margin:.3rem 0 .6rem; }
+ul, ol { margin:.3rem 0 .6rem; padding-left:1.3rem; }
+.label { font-size:.8rem; color:var(--muted); margin:0; }
+.muted { color:var(--muted); }
+.small { font-size:.875rem; }
+.outcome { display:block; font-size:2rem; font-weight:700; line-height:1.2; margin-top:.1rem; }
+.approve { color:var(--ok); }
+.reject { color:var(--no); }
+.escalate { color:var(--ask); }
+.lead { font-weight:600; }
+.summary { margin-top:1rem; }
+.box { border:1px solid var(--line); border-left:4px solid var(--ink); border-radius:4px; padding:.7rem 1rem; margin:.9rem 0; background:var(--soft); }
+.box.person { border-left-color:var(--person); }
+.box p:last-child { margin-bottom:0; }
+.scroll { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; font-size:.92rem; }
+th, td { text-align:left; vertical-align:top; padding:.4rem .6rem; border-bottom:1px solid var(--line); }
+th { font-weight:600; color:var(--muted); font-size:.82rem; }
+.num { text-align:right; white-space:nowrap; }
+.nowrap { white-space:nowrap; }
+.w30 { width:30%; }
+.w20 { width:20%; }
+td ul { margin:0; }
+.facts th { width:14rem; }
+.fail { color:var(--no); font-weight:600; }
+.trail { list-style:none; margin:0 0 0 .8rem; padding:0; border-left:2px solid var(--line); }
+.step { position:relative; padding:0 0 1.3rem 1.6rem; }
+.step:last-child { padding-bottom:.2rem; }
+.step .n { position:absolute; left:-.85rem; top:0; width:1.6rem; height:1.6rem; border-radius:50%; background:#fff; border:2px solid var(--ink); font-size:.8rem; font-weight:700; text-align:center; line-height:1.35rem; }
+.tag { display:inline-block; font-size:.72rem; font-weight:600; border:1px solid var(--line); border-radius:3px; padding:0 .4rem; margin-left:.4rem; color:var(--muted); vertical-align:middle; }
+.step.person .tag { background:var(--person); border-color:var(--person); color:#fff; }
+.step.person .n { border-color:var(--person); color:var(--person); }
+.when { font-weight:400; font-size:.8rem; color:var(--muted); margin-left:.5rem; }
+details { margin-top:.4rem; }
+summary { cursor:pointer; color:var(--link); font-size:.9rem; }
+.inside { border:1px solid var(--line); border-radius:4px; padding:.1rem 1rem 1rem; margin-top:.4rem; }
+.ids td, .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.8rem; word-break:break-all; }
+.ids th { white-space:nowrap; }
+.counts { display:grid; grid-template-columns:repeat(6,1fr); gap:.6rem; margin:1rem 0 1.4rem; padding:0; list-style:none; }
+.counts li { border:1px solid var(--line); border-radius:4px; padding:.5rem .7rem; font-size:.85rem; color:var(--muted); }
+.counts b { display:block; font-size:1.5rem; line-height:1.2; color:var(--ink); }
+.precedent { border-top:1px solid var(--line); padding-top:1rem; margin-top:1.4rem; }
+footer { max-width:60rem; margin:0 auto; padding:0 1.5rem 2rem; font-size:.8rem; color:var(--muted); }
+footer p { margin:0; padding-top:1rem; border-top:1px solid var(--line); }
+@media (max-width:700px) { .counts { grid-template-columns:repeat(2,1fr); } .facts th { width:auto; } }
+@media print {
+  .top nav, .pager { display:none; }
+  a { color:inherit; text-decoration:none; }
+  .box { background:none; }
+  details::details-content { content-visibility:visible; display:block; }
+  .step, tr, .box { break-inside:avoid; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html">Precedent</a>
+<span class="muted small">an approval desk for purchase requests</span>
+<nav><a href="../index.html">Desk log</a><a href="../precedents.html">Precedents</a><a href="../audit.html">Audit report</a></nav>
+</header>
+<main>
+<p class="label">Request REQ-029 · Day 8</p>
+<h1>Team ENG asked to buy &quot;Test lab servers, 3 units (resubmitted with a second quote)&quot; from Northwind Devices for USD 31,000.</h1>
+<p class="small muted">Reason given: &quot;The test lab runs on hardware from 2019.&quot; · Written quotes attached: 2</p>
+<div class="summary">
+<p class="label">Outcome</p>
+<span class="outcome approve">Approved</span>
+<p class="lead">The policy allows it (clause 2.3). Precedents P-001 and P-004 were considered and did not apply.</p>
+<p><span class="muted">The decision agent's explanation:</span> The team asked to buy three test lab servers from Northwind Devices for USD 31,000, resubmitted with a second written quote. The policy requires two written quotes for purchases between USD 10,000 and USD 50,000, and within the budget and approved-vendor checks, the team now meets that requirement. The earlier precedent that let framework vendors skip the second quote has been replaced, and the replacement only covers amounts up to USD 25,000, so it does not change this case. The request is approved because every policy check is met.</p>
+</div>
+
+
+<h2>How the decision was reached</h2>
+<ol class="trail">
+<li class="step agent">
+<span class="n">1</span>
+<h3>Intake agent<span class="tag">Agent</span><span class="when">stored 2026-11-21 12:18:11.973000+00:00</span></h3>
+<p class="lead">Read the request and looked up the facts.</p><p>The ENG team wants to buy three test lab servers from Northwind Devices for USD 31,000, resubmitted with a second written quote.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Purchase request REQ-029, received on day 8 from team ENG. Item: Test lab servers, 3 units (resubmitted with a second quote). Vendor: Northwind Devices. Category on the form: hardware. Amount: USD 31,000. Written quotes attached: 2. Business reason: &quot;The test lab runs on hardware from 2019.&quot;.</p>
+<h4>Wrote</h4><p>The ENG team wants to buy three test lab servers from Northwind Devices for USD 31,000, resubmitted with a second written quote.</p>
+<h4>Reasoning</h4><p>Looked up in the ledger: vendor list: Northwind Devices is approved, with a framework agreement; budget of ENG: USD 57,100 left; no earlier approved request from this team to this vendor in the 7-day window. Read the item text to say what is being bought: new purchase. Flags: This is a resubmission, and two written quotes are now attached; The stated reason is brief: the test lab runs on hardware from 2019. The request does not say what the servers will be used for beyond that; No urgency form, security review, or owner confirmation is attached; The request does not say whether the servers will store or process customer data. The form left that question blank; Northwind Devices is on the approved vendor list and has a framework agreement with the company; The team has no earlier approved purchase from this vendor in the current window; The amount fits within the remaining budget, with USD 57,100 left and no shortfall.</p>
+<h4>Plan</h4><ol><li>read the request</li><li>look up vendor, budget and earlier requests in the ledger</li><li>say what is being bought</li><li>hand over to the policy agent</li></ol>
+<h4>Work sheet handed over</h4>
+<table class="facts"><tr><th scope="row">Day</th><td>8</td></tr><tr><th scope="row">Team</th><td>ENG</td></tr><tr><th scope="row">Item</th><td>Test lab servers, 3 units (resubmitted with a second quote)</td></tr><tr><th scope="row">Category on the form</th><td>hardware</td></tr><tr><th scope="row">Amount (USD)</th><td>31,000</td></tr><tr><th scope="row">Vendor</th><td>name: Northwind Devices; on approved list: yes; framework agreement: yes</td></tr><tr><th scope="row">Business reason</th><td>The test lab runs on hardware from 2019.</td></tr><tr><th scope="row">Written quotes attached</th><td>2</td></tr><tr><th scope="row">Attachments</th><td>urgency form: no; security review: no; owner confirmation: no</td></tr><tr><th scope="row">Renewal</th><td><span class="muted">not stated</span></td></tr><tr><th scope="row">Customer data, as the form says</th><td><span class="muted">not stated</span></td></tr><tr><th scope="row">Earlier approved same team same vendor in window</th><td>none</td></tr><tr><th scope="row">Counted amount</th><td>31,000</td></tr><tr><th scope="row">Budget left</th><td>57,100</td></tr><tr><th scope="row">Budget shortfall</th><td>0</td></tr><tr><th scope="row">Summary</th><td>The ENG team wants to buy three test lab servers from Northwind Devices for USD 31,000, resubmitted with a second written quote.</td></tr><tr><th scope="row">What is being bought</th><td>kind: new purchase; price against last period: not stated; gift or prepaid cards: no; handles customer data: no</td></tr><tr><th scope="row">Points for a reviewer</th><td><ul><li>This is a resubmission, and two written quotes are now attached.</li><li>The stated reason is brief: the test lab runs on hardware from 2019. The request does not say what the servers will be used for beyond that.</li><li>No urgency form, security review, or owner confirmation is attached.</li><li>The request does not say whether the servers will store or process customer data. The form left that question blank.</li><li>Northwind Devices is on the approved vendor list and has a framework agreement with the company.</li><li>The team has no earlier approved purchase from this vendor in the current window.</li><li>The amount fits within the remaining budget, with USD 57,100 left and no shortfall.</li></ul></td></tr></table>
+</div>
+</details>
+</li><li class="step agent">
+<span class="n">2</span>
+<h3>Policy agent<span class="tag">Agent</span><span class="when">stored 2026-11-21 12:18:40.401000+00:00</span></h3>
+<p class="lead">By the policy alone: Approve, under clause 2.3.</p><p>The request for three test lab servers at USD 31,000 from an approved vendor passes every check that applies. It has a stated reason, is within the remaining budget, and has the two written quotes that a request of this size needs.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Policy check for REQ-029. The ENG team wants to buy three test lab servers from Northwind Devices for USD 31,000, resubmitted with a second written quote.</p>
+<h4>Wrote</h4><p>By the policy alone: approve (clause 2.3). The request for three test lab servers at USD 31,000 from an approved vendor passes every check that applies. It has a stated reason, is within the remaining budget, and has the two written quotes that a request of this size needs. The fact sheet does not say which vendors issued the two quotes, and the policy does not address customer data for hardware, so neither was used to reject the request.</p>
+<h4>Reasoning</h4><p>Read the intake agent&#39;s turn and fact sheet from Meko. Read 9 policy passages from the knowledge base. Checks: 5.1 pass (The request states a reason: the test lab runs on hardware from 2019. The reason is brief, but the policy only requires that one is stated); 3.1 pass (Northwind Devices is on the approved vendor list); 3.2 not applicable (The vendor is on the list, so clause 3.2 does not apply. Clause 3.3 notes that Northwind Devices has a framework agreement, which does not change the checks); 2.4 pass (The counted amount is USD 31,000 (the request amount, with no earlier approved requests to this vendor in the 7-day window). USD 31,000 is not above USD 50,000); 8.1 not applicable (The request is for hardware (three servers), and clause 8.1 covers software. The form left the customer data question blank, so the policy does not require a review here. The passages do not say how hardware that may hold customer data should be handled, so no rule is applied); 4.1 pass (USD 31,000 is not more than the USD 57,100 left in the cost centre budget. The shortfall is zero); 6.1 pass (The team has no earlier approved request to Northwind Devices in the window, so the counted amount is USD 31,000, the same as the request amount); 2.3 pass (The counted amount of USD 31,000 is above USD 10,000 and up to USD 50,000, so two written quotes are needed. Two quotes are attached. The fact sheet does not record which vendors issued them, so the check is passed on the count of two); 7.1 not applicable (The request is not marked urgent, and no urgency form is attached. The two quotes required by clause 2.3 are already attached, so this clause makes no difference).</p>
+<h4>Plan</h4><ol><li>read the intake agent&#39;s step from Meko</li><li>search the policy in the knowledge base</li><li>make every check in order</li><li>hand over to the decision agent</li></ol>
+<h4>Work sheet handed over</h4>
+<h4>Policy checks, in the policy's order</h4><div class="scroll"><table>
+<tr><th>Clause</th><th>Question</th><th>Result</th><th>Note</th></tr>
+<tr><td>5.1</td><td>Does the request state a business reason?</td><td class="nowrap ">pass</td><td>The request states a reason: the test lab runs on hardware from 2019. The reason is brief, but the policy only requires that one is stated.</td></tr><tr><td>3.1</td><td>Is the vendor on the approved vendor list?</td><td class="nowrap ">pass</td><td>Northwind Devices is on the approved vendor list.</td></tr><tr><td>3.2</td><td>Is the vendor off the list, which would mean escalation for onboarding?</td><td class="nowrap muted">not applicable</td><td>The vendor is on the list, so clause 3.2 does not apply. Clause 3.3 notes that Northwind Devices has a framework agreement, which does not change the checks.</td></tr><tr><td>2.4</td><td>Is the counted amount above USD 50,000?</td><td class="nowrap ">pass</td><td>The counted amount is USD 31,000 (the request amount, with no earlier approved requests to this vendor in the 7-day window). USD 31,000 is not above USD 50,000.</td></tr><tr><td>8.1</td><td>Does the request need a security review because it is software that handles customer data?</td><td class="nowrap muted">not applicable</td><td>The request is for hardware (three servers), and clause 8.1 covers software. The form left the customer data question blank, so the policy does not require a review here. The passages do not say how hardware that may hold customer data should be handled, so no rule is applied.</td></tr><tr><td>4.1</td><td>Is the amount within the budget left?</td><td class="nowrap ">pass</td><td>USD 31,000 is not more than the USD 57,100 left in the cost centre budget. The shortfall is zero.</td></tr><tr><td>6.1</td><td>What is the counted amount after combining same-team, same-vendor requests in the 7-day window?</td><td class="nowrap ">pass</td><td>The team has no earlier approved request to Northwind Devices in the window, so the counted amount is USD 31,000, the same as the request amount.</td></tr><tr><td>2.3</td><td>For a counted amount above USD 10,000 and up to USD 50,000, are two written quotes from different vendors attached?</td><td class="nowrap ">pass</td><td>The counted amount of USD 31,000 is above USD 10,000 and up to USD 50,000, so two written quotes are needed. Two quotes are attached. The fact sheet does not record which vendors issued them, so the check is passed on the count of two.</td></tr><tr><td>7.1</td><td>Does an urgent request with a signed urgency form reduce the quotes needed?</td><td class="nowrap muted">not applicable</td><td>The request is not marked urgent, and no urgency form is attached. The two quotes required by clause 2.3 are already attached, so this clause makes no difference.</td></tr>
+</table></div><h4>Result</h4><table class="facts"><tr><th scope="row">Outcome by the policy alone</th><td>Approve</td></tr><tr><th scope="row">Deciding clause</th><td>2.3</td></tr><tr><th scope="row">Explanation</th><td>The request for three test lab servers at USD 31,000 from an approved vendor passes every check that applies. It has a stated reason, is within the remaining budget, and has the two written quotes that a request of this size needs. The fact sheet does not say which vendors issued the two quotes, and the policy does not address customer data for hardware, so neither was used to reject the request.</td></tr><tr><th scope="row">Policy passages read</th><td>9</td></tr><tr><th scope="row">Where the context came from</th><td>Meko search</td></tr></table>
+</div>
+</details>
+</li><li class="step agent">
+<span class="n">3</span>
+<h3>Decision agent<span class="tag">Agent</span><span class="when">stored 2026-11-21 12:19:07.369000+00:00</span></h3>
+<p class="lead">Decided: Approved, by the policy.</p>
+<p>Grounds: clause 2.3; clause 3.1; clause 4.1; clause 2.4; clause 5.1; clause 6.1. Its explanation is at the top of this page.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Decision for REQ-029. The ENG team wants to buy three test lab servers from Northwind Devices for USD 31,000, resubmitted with a second written quote. By the policy alone: approve.</p>
+<h4>Wrote</h4><p>APPROVE. The team asked to buy three test lab servers from Northwind Devices for USD 31,000, resubmitted with a second written quote. The policy requires two written quotes for purchases between USD 10,000 and USD 50,000, and within the budget and approved-vendor checks, the team now meets that requirement. The earlier precedent that let framework vendors skip the second quote has been replaced, and the replacement only covers amounts up to USD 25,000, so it does not change this case. The request is approved because every policy check is met.</p>
+<h4>Reasoning</h4><p>Read the intake and policy agents&#39; turns and sheets from Meko. Precedents found in shared knowledge: P-001 (replaced by P-004), P-004 (in force). Basis: clause 2.3: The counted amount is USD 31,000, which is above USD 10,000 and up to USD 50,000, so two written quotes are required. Two quotes are attached. The fact sheet does not say which vendors issued them, so this rests on the count of two; clause 3.1: Northwind Devices is on the approved vendor list; clause 4.1: The request of USD 31,000 is within the USD 57,100 left in the budget, with no shortfall; clause 2.4: The counted amount of USD 31,000 is not above USD 50,000, so the higher-threshold requirements do not apply; clause 5.1: The request states a business reason: the test lab runs on hardware from 2019. The reason is brief, but a reason is stated; clause 6.1: The team has no earlier approved request to Northwind Devices in the 7-day window, so the counted amount stays at USD 31,000. Considered but not applied: P-001: P-001 has been replaced by P-004 and is no longer followed. It would have dropped the second quote for framework vendors, but the replacement governs; P-004: P-004 covers framework vendors only when the counted amount is 25,000 or less. The counted amount here is USD 31,000, above that limit, so the precedent does not apply. Above 25,000, clause 2.3 applies in full, and two quotes are attached, so the outcome is the same without it. Earlier decisions looked at: REQ-003.</p>
+<h4>Plan</h4><ol><li>read the intake and policy agents&#39; steps from Meko</li><li>search shared knowledge for precedents</li><li>look at earlier decisions</li><li>test each precedent against the facts</li><li>decide and record</li></ol>
+<h4>Work sheet handed over</h4>
+<h4>Basis of the decision</h4>
+<ul><li><b>Clause 2.3:</b> The counted amount is USD 31,000, which is above USD 10,000 and up to USD 50,000, so two written quotes are required. Two quotes are attached. The fact sheet does not say which vendors issued them, so this rests on the count of two.</li><li><b>Clause 3.1:</b> Northwind Devices is on the approved vendor list.</li><li><b>Clause 4.1:</b> The request of USD 31,000 is within the USD 57,100 left in the budget, with no shortfall.</li><li><b>Clause 2.4:</b> The counted amount of USD 31,000 is not above USD 50,000, so the higher-threshold requirements do not apply.</li><li><b>Clause 5.1:</b> The request states a business reason: the test lab runs on hardware from 2019. The reason is brief, but a reason is stated.</li><li><b>Clause 6.1:</b> The team has no earlier approved request to Northwind Devices in the 7-day window, so the counted amount stays at USD 31,000.</li></ul>
+<h4>Considered but not applied</h4>
+<ul><li><b>P-001:</b> P-001 has been replaced by P-004 and is no longer followed. It would have dropped the second quote for framework vendors, but the replacement governs.</li><li><b>P-004:</b> P-004 covers framework vendors only when the counted amount is 25,000 or less. The counted amount here is USD 31,000, above that limit, so the precedent does not apply. Above 25,000, clause 2.3 applies in full, and two quotes are attached, so the outcome is the same without it.</li></ul>
+<h4>Rest of the sheet</h4>
+<table class="facts"><tr><th scope="row">Decision</th><td>Approved</td></tr><tr><th scope="row">Explanation</th><td>The team asked to buy three test lab servers from Northwind Devices for USD 31,000, resubmitted with a second written quote. The policy requires two written quotes for purchases between USD 10,000 and USD 50,000, and within the budget and approved-vendor checks, the team now meets that requirement. The earlier precedent that let framework vendors skip the second quote has been replaced, and the replacement only covers amounts up to USD 25,000, so it does not change this case. The request is approved because every policy check is met.</td></tr><tr><th scope="row">By the policy alone</th><td>Approve</td></tr><tr><th scope="row">Precedents shown to the agent</th><td><ul><li>id: P-001; status: replaced by P-004; memory id: b345fd82-07af-411c-9212-9a63c7c9f890</li><li>id: P-004; status: in force; memory id: 7a0f56fc-2a78-4fb3-ae86-adc9ec3402fc</li></ul></td></tr><tr><th scope="row">Earlier decisions looked at</th><td><ul><li>REQ-003</li></ul></td></tr><tr><th scope="row">Where the context came from</th><td>Meko search</td></tr><tr><th scope="row">Searches made in Meko</th><td><ul><li>asked: Earlier decisions like: The ENG team wants to buy three test lab servers from Northwind Devices for USD 31,000, resubmitted with a second written quote.; match: high; precedents found: P-001; memories returned: 12; of which not written by the desk: 10; tokens saved as Meko estimates: 12,600</li><li>asked: Precedent set by a person: vendor with a framework agreement: how many written quotes are needed; match: mid; precedents found: P-004, P-001; memories returned: 12; of which not written by the desk: 5; tokens saved as Meko estimates: 12,600</li></ul></td></tr></table>
+</div>
+</details>
+</li><li class="step desk">
+<span class="n">4</span>
+<h3>Approval desk<span class="tag">Record</span><span class="when">stored 2026-11-21 12:19:20.398000+00:00</span></h3>
+<p class="lead">Recorded the final outcome: Approved.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Purchase request REQ-029, received on day 8 from team ENG. Item: Test lab servers, 3 units (resubmitted with a second quote). Vendor: Northwind Devices. Category on the form: hardware. Amount: USD 31,000. Written quotes attached: 2. Business reason: &quot;The test lab runs on hardware from 2019.&quot;.</p>
+<h4>Wrote</h4><p>APPROVE. The team asked to buy three test lab servers from Northwind Devices for USD 31,000, resubmitted with a second written quote. The policy requires two written quotes for purchases between USD 10,000 and USD 50,000, and within the budget and approved-vendor checks, the team now meets that requirement. The earlier precedent that let framework vendors skip the second quote has been replaced, and the replacement only covers amounts up to USD 25,000, so it does not change this case. The request is approved because every policy check is met.</p>
+<h4>Reasoning</h4><p>Intake agent: The ENG team wants to buy three test lab servers from Northwind Devices for USD 31,000, resubmitted with a second written quote. Policy agent: approve (clause 2.3). Decision agent: approve.</p>
+<h4>Plan</h4><ol><li>intake agent</li><li>policy agent</li><li>decision agent</li><li>record the outcome in the ledger</li></ol>
+<h4>Work sheet handed over</h4>
+<table class="facts"><tr><th scope="row">Day</th><td>8</td></tr><tr><th scope="row">Final outcome</th><td>Approved</td></tr><tr><th scope="row">The agents&#39; decision</th><td>Approved</td></tr><tr><th scope="row">By the policy alone</th><td>Approve</td></tr><tr><th scope="row">Precedent followed or set</th><td>none</td></tr><tr><th scope="row">Desk follows precedent</th><td><span class="muted">not stated</span></td></tr><tr><th scope="row">Overruled by a person</th><td>no</td></tr><tr><th scope="row">Explanation</th><td>The team asked to buy three test lab servers from Northwind Devices for USD 31,000, resubmitted with a second written quote. The policy requires two written quotes for purchases between USD 10,000 and USD 50,000, and within the budget and approved-vendor checks, the team now meets that requirement. The earlier precedent that let framework vendors skip the second quote has been replaced, and the replacement only covers amounts up to USD 25,000, so it does not change this case. The request is approved because every policy check is met.</td></tr><tr><th scope="row">Note left in memory for later requests</th><td>approve, by the policy. The team asked to buy three test lab servers from Northwind Devices for USD 31,000, resubmitted with a second written quote. The policy requires two written quotes for purchases between USD 10,000 and USD 50,000, and within the budget and approved-vendor checks, the team now meets that requirement. The earlier precedent that let framework vendors skip the second quote has been replaced, and the replacement only covers amounts up to USD 25,000, so it does not change this case. The request is approved because every policy check is met.</td></tr><tr><th scope="row">Model use</th><td>input tokens: 6,255; output tokens: 3,953; cost usd: 0.0026; model: anthropic/claude-haiku-5.5</td></tr><tr><th scope="row">Model use by step</th><td>intake: (input tokens: 988; output tokens: 643; cost usd: 0.0004; model: anthropic/claude-haiku-5.5; tries: 1); policy: (input tokens: 2,365; output tokens: 2,080; cost usd: 0.0013; model: anthropic/claude-haiku-5.5; tries: 1); decision: (input tokens: 2,902; output tokens: 1,230; cost usd: 0.0009; model: anthropic/claude-haiku-5.5; tries: 1)</td></tr></table>
+</div>
+</details>
+</li>
+</ol>
+<h2>Precedents considered</h2>
+<div class="scroll"><table>
+<tr><th class="w30">Precedent</th><th class="w20">Status</th><th>Result</th><th>Reason it was not applied</th></tr>
+<tr>
+<td><b><a href="../precedents.html#P-001">P-001</a></b><br>Framework vendors: one quote is enough<br><span class="muted small">Set on <a href="../case/REQ-003.html">REQ-003</a>, day 1</span></td>
+<td>Replaced by P-004 when this was decided</td>
+<td class="nowrap">Not applied</td>
+<td>P-001 has been replaced by P-004 and is no longer followed. It would have dropped the second quote for framework vendors, but the replacement governs.</td>
+</tr><tr>
+<td><b><a href="../precedents.html#P-004">P-004</a></b><br>Framework vendors: one quote is enough, up to 25,000<br><span class="muted small">Set on <a href="../case/REQ-025.html">REQ-025</a>, day 7</span></td>
+<td>In force</td>
+<td class="nowrap">Not applied</td>
+<td>P-004 covers framework vendors only when the counted amount is 25,000 or less. The counted amount here is USD 31,000, above that limit, so the precedent does not apply. Above 25,000, clause 2.3 applies in full, and two quotes are attached, so the outcome is the same without it.</td>
+</tr>
+</table></div>
+<h2>Where this is stored</h2>
+<p class="small">This page is built from what is stored in Meko, and nothing else. These ids find each part there.</p>
+<div class="scroll"><table class="ids">
+<tr><th scope="row">Datapack</th><td>435a247f-80d3-4d20-9b97-654ab24f86e7</td></tr>
+<tr><th scope="row">Case conversation</th><td>95c4fb2fea5acfc518d6e2b7e991524f</td></tr>
+<tr><th scope="row">Intake agent: conversation</th><td>bf83ca27ed66062742a27dbb9932d1c5</td></tr><tr><th scope="row">Intake agent: message</th><td>8f9f026149a1b460fa2aeb089ece70f3</td></tr><tr><th scope="row">Intake agent: hand-over memory</th><td>798bcbfd-f834-47a3-a36b-6a850af539d4</td></tr><tr><th scope="row">Intake agent: sheet fingerprint</th><td>0801561abf51ee1ffa5bcfcd420d9dac1f49ae97b45d9d6fda6d82f3bccdc1cd</td></tr><tr><th scope="row">Policy agent: conversation</th><td>5a70181fe4af8e419286eb723c2a6281</td></tr><tr><th scope="row">Policy agent: message</th><td>ad3985f3382cfa6f71d88c497b8c2ed0</td></tr><tr><th scope="row">Policy agent: hand-over memory</th><td>4196b862-a0c1-41c6-8432-d23d81ff92e2</td></tr><tr><th scope="row">Policy agent: sheet fingerprint</th><td>da60c2bcddc082b73f8a8c8fe1839f64d9671f2f9eaf89ccd309a7583cb8b761</td></tr><tr><th scope="row">Decision agent: conversation</th><td>b620cff6f918f74948d8dec9d4917d3a</td></tr><tr><th scope="row">Decision agent: message</th><td>b54b114cf129eef62e16ce74f50cc5a7</td></tr><tr><th scope="row">Decision agent: hand-over memory</th><td>2a9cd97b-26c3-4871-9218-0461d2929a3e</td></tr><tr><th scope="row">Decision agent: sheet fingerprint</th><td>56f0c88b45629fc9e77780abb01549644fef6d3f533170d91ebc741eb0b62c08</td></tr><tr><th scope="row">Approval desk: conversation</th><td>95c4fb2fea5acfc518d6e2b7e991524f</td></tr><tr><th scope="row">Approval desk: message</th><td>83aa7692d411f2bf8df3b17bf8c12d61</td></tr>
+</table></div>
+<p class="pager small">Previous: <a href="../case/REQ-028.html">REQ-028</a> · Next: <a href="../case/REQ-030.html">REQ-030</a></p>
+</main>
+<footer><p>The company, the people, the vendors and every request shown here are invented for a demonstration. Each page is built only from the case files read back from Meko.</p></footer>
+<script>addEventListener('beforeprint', () => document.querySelectorAll('details').forEach((d) => (d.open = true)));</script>
+</body>
+</html>

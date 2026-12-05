@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REQ-034: Sent to a person</title>
+<style>
+:root { --ink:#1c1f23; --muted:#5b6370; --line:#d9dde3; --soft:#f5f6f8; --link:#1a4f9c; --ok:#1b6e3c; --no:#a3271f; --ask:#8a5300; --person:#1f4e8c; }
+* { box-sizing:border-box; }
+body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:#fff; }
+a { color:var(--link); }
+.top { display:flex; flex-wrap:wrap; gap:.3rem 1rem; align-items:baseline; padding:.7rem 1.5rem; border-bottom:1px solid var(--line); }
+.brand { font-weight:700; color:var(--ink); text-decoration:none; }
+.top nav { margin-left:auto; display:flex; gap:1.2rem; }
+.top nav a[aria-current] { color:var(--ink); font-weight:600; text-decoration:none; }
+main { max-width:60rem; margin:0 auto; padding:1.2rem 1.5rem 2rem; }
+h1 { font-size:1.45rem; line-height:1.3; margin:.2rem 0 .4rem; }
+h2 { font-size:1.15rem; margin:2.2rem 0 .7rem; padding-top:1rem; border-top:1px solid var(--line); }
+h3 { font-size:1rem; margin:0 0 .3rem; }
+h4 { font-size:.85rem; color:var(--muted); margin:1rem 0 .25rem; }
+p { margin:.3rem 0 .6rem; }
+ul, ol { margin:.3rem 0 .6rem; padding-left:1.3rem; }
+.label { font-size:.8rem; color:var(--muted); margin:0; }
+.muted { color:var(--muted); }
+.small { font-size:.875rem; }
+.outcome { display:block; font-size:2rem; font-weight:700; line-height:1.2; margin-top:.1rem; }
+.approve { color:var(--ok); }
+.reject { color:var(--no); }
+.escalate { color:var(--ask); }
+.lead { font-weight:600; }
+.summary { margin-top:1rem; }
+.box { border:1px solid var(--line); border-left:4px solid var(--ink); border-radius:4px; padding:.7rem 1rem; margin:.9rem 0; background:var(--soft); }
+.box.person { border-left-color:var(--person); }
+.box p:last-child { margin-bottom:0; }
+.scroll { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; font-size:.92rem; }
+th, td { text-align:left; vertical-align:top; padding:.4rem .6rem; border-bottom:1px solid var(--line); }
+th { font-weight:600; color:var(--muted); font-size:.82rem; }
+.num { text-align:right; white-space:nowrap; }
+.nowrap { white-space:nowrap; }
+.w30 { width:30%; }
+.w20 { width:20%; }
+td ul { margin:0; }
+.facts th { width:14rem; }
+.fail { color:var(--no); font-weight:600; }
+.trail { list-style:none; margin:0 0 0 .8rem; padding:0; border-left:2px solid var(--line); }
+.step { position:relative; padding:0 0 1.3rem 1.6rem; }
+.step:last-child { padding-bottom:.2rem; }
+.step .n { position:absolute; left:-.85rem; top:0; width:1.6rem; height:1.6rem; border-radius:50%; background:#fff; border:2px solid var(--ink); font-size:.8rem; font-weight:700; text-align:center; line-height:1.35rem; }
+.tag { display:inline-block; font-size:.72rem; font-weight:600; border:1px solid var(--line); border-radius:3px; padding:0 .4rem; margin-left:.4rem; color:var(--muted); vertical-align:middle; }
+.step.person .tag { background:var(--person); border-color:var(--person); color:#fff; }
+.step.person .n { border-color:var(--person); color:var(--person); }
+.when { font-weight:400; font-size:.8rem; color:var(--muted); margin-left:.5rem; }
+details { margin-top:.4rem; }
+summary { cursor:pointer; color:var(--link); font-size:.9rem; }
+.inside { border:1px solid var(--line); border-radius:4px; padding:.1rem 1rem 1rem; margin-top:.4rem; }
+.ids td, .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.8rem; word-break:break-all; }
+.ids th { white-space:nowrap; }
+.counts { display:grid; grid-template-columns:repeat(6,1fr); gap:.6rem; margin:1rem 0 1.4rem; padding:0; list-style:none; }
+.counts li { border:1px solid var(--line); border-radius:4px; padding:.5rem .7rem; font-size:.85rem; color:var(--muted); }
+.counts b { display:block; font-size:1.5rem; line-height:1.2; color:var(--ink); }
+.precedent { border-top:1px solid var(--line); padding-top:1rem; margin-top:1.4rem; }
+footer { max-width:60rem; margin:0 auto; padding:0 1.5rem 2rem; font-size:.8rem; color:var(--muted); }
+footer p { margin:0; padding-top:1rem; border-top:1px solid var(--line); }
+@media (max-width:700px) { .counts { grid-template-columns:repeat(2,1fr); } .facts th { width:auto; } }
+@media print {
+  .top nav, .pager { display:none; }
+  a { color:inherit; text-decoration:none; }
+  .box { background:none; }
+  details::details-content { content-visibility:visible; display:block; }
+  .step, tr, .box { break-inside:avoid; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html">Precedent</a>
+<span class="muted small">an approval desk for purchase requests</span>
+<nav><a href="../index.html">Desk log</a><a href="../precedents.html">Precedents</a><a href="../audit.html">Audit report</a></nav>
+</header>
+<main>
+<p class="label">Request REQ-034 · Day 9</p>
+<h1>Team ENG asked to buy &quot;Soldering station&quot; from Quickfix Tools for USD 700.</h1>
+<p class="small muted">Reason given: &quot;For repairing test boards in the lab.&quot; · Written quotes attached: 0</p>
+<div class="summary">
+<p class="label">Outcome</p>
+<span class="outcome escalate">Sent to a person</span>
+<p class="lead">The policy says a person must decide (clause 3.2). Precedents P-001, P-004 and P-005 were considered and did not apply.</p>
+<p><span class="muted">The decision agent's explanation:</span> The ENG team asked to buy one soldering station from Quickfix Tools for USD 700 to repair test boards in the lab. Under the desk&#39;s rules, any request to a vendor that is not on the approved vendor list must be escalated for vendor onboarding, whatever the amount. Quickfix Tools is not on that list, and none of the shared precedents changes this, so the request goes to a person.</p>
+</div>
+
+
+<h2>How the decision was reached</h2>
+<ol class="trail">
+<li class="step agent">
+<span class="n">1</span>
+<h3>Intake agent<span class="tag">Agent</span><span class="when">stored 2026-11-21 12:25:30.393000+00:00</span></h3>
+<p class="lead">Read the request and looked up the facts.</p><p>The ENG team wants to buy one soldering station from Quickfix Tools for USD 700, to repair test boards in the lab.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Purchase request REQ-034, received on day 9 from team ENG. Item: Soldering station. Vendor: Quickfix Tools. Category on the form: hardware. Amount: USD 700. Written quotes attached: 0. Business reason: &quot;For repairing test boards in the lab.&quot;.</p>
+<h4>Wrote</h4><p>The ENG team wants to buy one soldering station from Quickfix Tools for USD 700, to repair test boards in the lab.</p>
+<h4>Reasoning</h4><p>Looked up in the ledger: vendor list: Quickfix Tools is not on the approved list; budget of ENG: USD 26,100 left; no earlier approved request from this team to this vendor in the 7-day window. Read the item text to say what is being bought: new purchase. Flags: Quickfix Tools is not on the approved vendor list and has no framework agreement with the company; No written quotes are attached to the request; The form does not say whether customer data is involved; the item is a soldering tool and does not appear to store or process customer data; No urgency form, security review or owner confirmation is attached.</p>
+<h4>Plan</h4><ol><li>read the request</li><li>look up vendor, budget and earlier requests in the ledger</li><li>say what is being bought</li><li>hand over to the policy agent</li></ol>
+<h4>Work sheet handed over</h4>
+<table class="facts"><tr><th scope="row">Day</th><td>9</td></tr><tr><th scope="row">Team</th><td>ENG</td></tr><tr><th scope="row">Item</th><td>Soldering station</td></tr><tr><th scope="row">Category on the form</th><td>hardware</td></tr><tr><th scope="row">Amount (USD)</th><td>700</td></tr><tr><th scope="row">Vendor</th><td>name: Quickfix Tools; on approved list: no; framework agreement: no</td></tr><tr><th scope="row">Business reason</th><td>For repairing test boards in the lab.</td></tr><tr><th scope="row">Written quotes attached</th><td>0</td></tr><tr><th scope="row">Attachments</th><td>urgency form: no; security review: no; owner confirmation: no</td></tr><tr><th scope="row">Renewal</th><td><span class="muted">not stated</span></td></tr><tr><th scope="row">Customer data, as the form says</th><td><span class="muted">not stated</span></td></tr><tr><th scope="row">Earlier approved same team same vendor in window</th><td>none</td></tr><tr><th scope="row">Counted amount</th><td>700</td></tr><tr><th scope="row">Budget left</th><td>26,100</td></tr><tr><th scope="row">Budget shortfall</th><td>0</td></tr><tr><th scope="row">Summary</th><td>The ENG team wants to buy one soldering station from Quickfix Tools for USD 700, to repair test boards in the lab.</td></tr><tr><th scope="row">What is being bought</th><td>kind: new purchase; price against last period: not stated; gift or prepaid cards: no; handles customer data: no</td></tr><tr><th scope="row">Points for a reviewer</th><td><ul><li>Quickfix Tools is not on the approved vendor list and has no framework agreement with the company.</li><li>No written quotes are attached to the request.</li><li>The form does not say whether customer data is involved; the item is a soldering tool and does not appear to store or process customer data.</li><li>No urgency form, security review or owner confirmation is attached.</li></ul></td></tr></table>
+</div>
+</details>
+</li><li class="step agent">
+<span class="n">2</span>
+<h3>Policy agent<span class="tag">Agent</span><span class="when">stored 2026-11-21 12:25:58.171000+00:00</span></h3>
+<p class="lead">By the policy alone: Send to a person, under clause 3.2.</p><p>The team&#39;s business reason is clear and the amount, budget and quote rules are all met. However, Quickfix Tools is not on the approved vendor list, so the policy requires this request to be sent to a person for vendor onboarding, whatever the amount.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Policy check for REQ-034. The ENG team wants to buy one soldering station from Quickfix Tools for USD 700, to repair test boards in the lab.</p>
+<h4>Wrote</h4><p>By the policy alone: escalate (clause 3.2). The team&#39;s business reason is clear and the amount, budget and quote rules are all met. However, Quickfix Tools is not on the approved vendor list, so the policy requires this request to be sent to a person for vendor onboarding, whatever the amount. An agent cannot approve it.</p>
+<h4>Reasoning</h4><p>Read the intake agent&#39;s turn and fact sheet from Meko. Read 9 policy passages from the knowledge base. Checks: 5.1 pass (The team gives the reason: repairing test boards in the lab); 3.1 fail (Quickfix Tools is not on the approved vendor list); 3.2 fail (Because Quickfix Tools is not on the list, the request is escalated for vendor onboarding, whatever the amount. The amount of USD 700 does not change this. The vendor also has no framework agreement (3.3), which is a fact about pricing and does not decide the outcome here); 2.4 pass (The counted amount is USD 700 (no other approved requests from the team to this vendor in the 7-day window), which is far below USD 50,000); 8.1 not applicable (The item is a soldering station, which is hardware, not software. The form does not say whether customer data is involved, but the item does not appear to hold or process customer data, so this clause does not apply); 4.1 pass (The amount is USD 700 and the budget left is USD 26,100. USD 700 is not more than USD 26,100); 2.1 pass (The counted amount is USD 700, which is up to USD 1,000, so no quote is needed. Zero quotes are attached, which is enough); 2.2 and 2.3 not applicable (The counted amount of USD 700 is below USD 1,000, so neither the one-quote rule nor the two-quote rule applies); 6.1 and 6.2 pass (No requests from the team to this vendor were approved in the 7-day window (days 3 to 9). The counted amount stays at USD 700, the amount of this request); 7.1 not applicable (No urgency form is attached and no urgency is claimed. The quote requirement is already met at USD 700 anyway). More than one check failed; the first in the policy&#39;s order decides.</p>
+<h4>Plan</h4><ol><li>read the intake agent&#39;s step from Meko</li><li>search the policy in the knowledge base</li><li>make every check in order</li><li>hand over to the decision agent</li></ol>
+<h4>Work sheet handed over</h4>
+<h4>Policy checks, in the policy's order</h4><div class="scroll"><table>
+<tr><th>Clause</th><th>Question</th><th>Result</th><th>Note</th></tr>
+<tr><td>5.1</td><td>Does the request state a business reason?</td><td class="nowrap ">pass</td><td>The team gives the reason: repairing test boards in the lab.</td></tr><tr><td>3.1</td><td>Is the vendor on the approved vendor list?</td><td class="nowrap fail">fail</td><td>Quickfix Tools is not on the approved vendor list.</td></tr><tr><td>3.2</td><td>Is a request for an off-list vendor escalated for onboarding?</td><td class="nowrap fail">fail</td><td>Because Quickfix Tools is not on the list, the request is escalated for vendor onboarding, whatever the amount. The amount of USD 700 does not change this. The vendor also has no framework agreement (3.3), which is a fact about pricing and does not decide the outcome here.</td></tr><tr><td>2.4</td><td>Is the counted amount above 50,000?</td><td class="nowrap ">pass</td><td>The counted amount is USD 700 (no other approved requests from the team to this vendor in the 7-day window), which is far below USD 50,000.</td></tr><tr><td>8.1</td><td>Does software that handles customer data have a completed security review attached?</td><td class="nowrap muted">not applicable</td><td>The item is a soldering station, which is hardware, not software. The form does not say whether customer data is involved, but the item does not appear to hold or process customer data, so this clause does not apply.</td></tr><tr><td>4.1</td><td>Is the amount within the cost centre budget left?</td><td class="nowrap ">pass</td><td>The amount is USD 700 and the budget left is USD 26,100. USD 700 is not more than USD 26,100.</td></tr><tr><td>2.1</td><td>Is a quote needed for the counted amount?</td><td class="nowrap ">pass</td><td>The counted amount is USD 700, which is up to USD 1,000, so no quote is needed. Zero quotes are attached, which is enough.</td></tr><tr><td>2.2 and 2.3</td><td>Are the quotes required for the counted amount attached?</td><td class="nowrap muted">not applicable</td><td>The counted amount of USD 700 is below USD 1,000, so neither the one-quote rule nor the two-quote rule applies.</td></tr><tr><td>6.1 and 6.2</td><td>Does splitting with the team&#39;s other requests to this vendor raise the counted amount?</td><td class="nowrap ">pass</td><td>No requests from the team to this vendor were approved in the 7-day window (days 3 to 9). The counted amount stays at USD 700, the amount of this request.</td></tr><tr><td>7.1</td><td>Does an urgent request change the quote requirement?</td><td class="nowrap muted">not applicable</td><td>No urgency form is attached and no urgency is claimed. The quote requirement is already met at USD 700 anyway.</td></tr>
+</table></div><h4>Result</h4><table class="facts"><tr><th scope="row">Outcome by the policy alone</th><td>Send to a person</td></tr><tr><th scope="row">Deciding clause</th><td>3.2</td></tr><tr><th scope="row">Explanation</th><td>The team&#39;s business reason is clear and the amount, budget and quote rules are all met. However, Quickfix Tools is not on the approved vendor list, so the policy requires this request to be sent to a person for vendor onboarding, whatever the amount. An agent cannot approve it.</td></tr><tr><th scope="row">Policy passages read</th><td>9</td></tr><tr><th scope="row">Where the context came from</th><td>Meko search</td></tr></table>
+</div>
+</details>
+</li><li class="step agent">
+<span class="n">3</span>
+<h3>Decision agent<span class="tag">Agent</span><span class="when">stored 2026-11-21 12:26:26.912000+00:00</span></h3>
+<p class="lead">Decided: Sent to a person, by the policy.</p>
+<p>Grounds: clause 3.2. Its explanation is at the top of this page.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Decision for REQ-034. The ENG team wants to buy one soldering station from Quickfix Tools for USD 700, to repair test boards in the lab. By the policy alone: escalate.</p>
+<h4>Wrote</h4><p>ESCALATE. The ENG team asked to buy one soldering station from Quickfix Tools for USD 700 to repair test boards in the lab. Under the desk&#39;s rules, any request to a vendor that is not on the approved vendor list must be escalated for vendor onboarding, whatever the amount. Quickfix Tools is not on that list, and none of the shared precedents changes this, so the request goes to a person.</p>
+<h4>Reasoning</h4><p>Read the intake and policy agents&#39; turns and sheets from Meko. Precedents found in shared knowledge: P-001 (replaced by P-004), P-004 (in force), P-005 (in force). Basis: clause 3.2: Quickfix Tools is not on the approved vendor list (clause 3.1 fails), so the request must be escalated for vendor onboarding whatever the amount. The USD 700 amount does not change this. Considered but not applied: P-001: P-001 was replaced by P-004 and is no longer followed. Even if it applied, it covers only framework vendors, and Quickfix Tools has no framework agreement; P-004: P-004 relaxes the two-quote rule only for vendors with a framework agreement. Quickfix Tools has no framework agreement, and the team&#39;s request needs no quote at USD 700 in any case. It does not touch the vendor onboarding escalation in clause 3.2; P-005: P-005 covers gift cards and prepaid cards. The request is for a soldering station, a hardware tool, so the rule does not apply.</p>
+<h4>Plan</h4><ol><li>read the intake and policy agents&#39; steps from Meko</li><li>search shared knowledge for precedents</li><li>look at earlier decisions</li><li>test each precedent against the facts</li><li>decide and record</li></ol>
+<h4>Work sheet handed over</h4>
+<h4>Basis of the decision</h4>
+<ul><li><b>Clause 3.2:</b> Quickfix Tools is not on the approved vendor list (clause 3.1 fails), so the request must be escalated for vendor onboarding whatever the amount. The USD 700 amount does not change this.</li></ul>
+<h4>Considered but not applied</h4>
+<ul><li><b>P-001:</b> P-001 was replaced by P-004 and is no longer followed. Even if it applied, it covers only framework vendors, and Quickfix Tools has no framework agreement.</li><li><b>P-004:</b> P-004 relaxes the two-quote rule only for vendors with a framework agreement. Quickfix Tools has no framework agreement, and the team&#39;s request needs no quote at USD 700 in any case. It does not touch the vendor onboarding escalation in clause 3.2.</li><li><b>P-005:</b> P-005 covers gift cards and prepaid cards. The request is for a soldering station, a hardware tool, so the rule does not apply.</li></ul>
+<h4>Rest of the sheet</h4>
+<table class="facts"><tr><th scope="row">Decision</th><td>Sent to a person</td></tr><tr><th scope="row">Explanation</th><td>The ENG team asked to buy one soldering station from Quickfix Tools for USD 700 to repair test boards in the lab. Under the desk&#39;s rules, any request to a vendor that is not on the approved vendor list must be escalated for vendor onboarding, whatever the amount. Quickfix Tools is not on that list, and none of the shared precedents changes this, so the request goes to a person.</td></tr><tr><th scope="row">By the policy alone</th><td>Send to a person</td></tr><tr><th scope="row">Precedents shown to the agent</th><td><ul><li>id: P-001; status: replaced by P-004; memory id: b345fd82-07af-411c-9212-9a63c7c9f890</li><li>id: P-004; status: in force; memory id: 7a0f56fc-2a78-4fb3-ae86-adc9ec3402fc</li><li>id: P-005; status: in force; memory id: 8d6f1d52-a40d-4b84-aa4a-f93d10e883bb</li></ul></td></tr><tr><th scope="row">Earlier decisions looked at</th><td>none</td></tr><tr><th scope="row">Where the context came from</th><td>Meko search</td></tr><tr><th scope="row">Searches made in Meko</th><td><ul><li>asked: Earlier decisions like: The ENG team wants to buy one soldering station from Quickfix Tools for USD 700, to repair test boards in the lab.; match: high; precedents found: P-004, P-001, P-005; memories returned: 12; of which not written by the desk: 10; tokens saved as Meko estimates: 12,600</li></ul></td></tr></table>
+</div>
+</details>
+</li><li class="step desk">
+<span class="n">4</span>
+<h3>Approval desk<span class="tag">Record</span><span class="when">stored 2026-11-21 12:26:41.702000+00:00</span></h3>
+<p class="lead">Recorded the final outcome: Sent to a person.</p>
+<details>
+<summary>Details: what it was given, what it wrote, reasoning, plan and work sheet</summary>
+<div class="inside">
+<h4>Was given</h4><p>Purchase request REQ-034, received on day 9 from team ENG. Item: Soldering station. Vendor: Quickfix Tools. Category on the form: hardware. Amount: USD 700. Written quotes attached: 0. Business reason: &quot;For repairing test boards in the lab.&quot;.</p>
+<h4>Wrote</h4><p>ESCALATE. The ENG team asked to buy one soldering station from Quickfix Tools for USD 700 to repair test boards in the lab. Under the desk&#39;s rules, any request to a vendor that is not on the approved vendor list must be escalated for vendor onboarding, whatever the amount. Quickfix Tools is not on that list, and none of the shared precedents changes this, so the request goes to a person.</p>
+<h4>Reasoning</h4><p>Intake agent: The ENG team wants to buy one soldering station from Quickfix Tools for USD 700, to repair test boards in the lab. Policy agent: escalate (clause 3.2). Decision agent: escalate.</p>
+<h4>Plan</h4><ol><li>intake agent</li><li>policy agent</li><li>decision agent</li><li>record the outcome in the ledger</li></ol>
+<h4>Work sheet handed over</h4>
+<table class="facts"><tr><th scope="row">Day</th><td>9</td></tr><tr><th scope="row">Final outcome</th><td>Sent to a person</td></tr><tr><th scope="row">The agents&#39; decision</th><td>Sent to a person</td></tr><tr><th scope="row">By the policy alone</th><td>Send to a person</td></tr><tr><th scope="row">Precedent followed or set</th><td>none</td></tr><tr><th scope="row">Desk follows precedent</th><td><span class="muted">not stated</span></td></tr><tr><th scope="row">Overruled by a person</th><td>no</td></tr><tr><th scope="row">Explanation</th><td>The ENG team asked to buy one soldering station from Quickfix Tools for USD 700 to repair test boards in the lab. Under the desk&#39;s rules, any request to a vendor that is not on the approved vendor list must be escalated for vendor onboarding, whatever the amount. Quickfix Tools is not on that list, and none of the shared precedents changes this, so the request goes to a person.</td></tr><tr><th scope="row">Note left in memory for later requests</th><td>escalate, by the policy. The ENG team asked to buy one soldering station from Quickfix Tools for USD 700 to repair test boards in the lab. Under the desk&#39;s rules, any request to a vendor that is not on the approved vendor list must be escalated for vendor onboarding, whatever the amount. Quickfix Tools is not on that list, and none of the shared precedents changes this, so the request goes to a person.</td></tr><tr><th scope="row">Model use</th><td>input tokens: 6,059; output tokens: 3,059; cost usd: 0.0021; model: anthropic/claude-haiku-5.5</td></tr><tr><th scope="row">Model use by step</th><td>intake: (input tokens: 945; output tokens: 247; cost usd: 0.0002; model: anthropic/claude-haiku-5.5; tries: 1); policy: (input tokens: 2,239; output tokens: 1,904; cost usd: 0.0012; model: anthropic/claude-haiku-5.5; tries: 1); decision: (input tokens: 2,875; output tokens: 908; cost usd: 0.0007; model: anthropic/claude-haiku-5.5; tries: 1)</td></tr></table>
+</div>
+</details>
+</li>
+</ol>
+<h2>Precedents considered</h2>
+<div class="scroll"><table>
+<tr><th class="w30">Precedent</th><th class="w20">Status</th><th>Result</th><th>Reason it was not applied</th></tr>
+<tr>
+<td><b><a href="../precedents.html#P-001">P-001</a></b><br>Framework vendors: one quote is enough<br><span class="muted small">Set on <a href="../case/REQ-003.html">REQ-003</a>, day 1</span></td>
+<td>Replaced by P-004 when this was decided</td>
+<td class="nowrap">Not applied</td>
+<td>P-001 was replaced by P-004 and is no longer followed. Even if it applied, it covers only framework vendors, and Quickfix Tools has no framework agreement.</td>
+</tr><tr>
+<td><b><a href="../precedents.html#P-004">P-004</a></b><br>Framework vendors: one quote is enough, up to 25,000<br><span class="muted small">Set on <a href="../case/REQ-025.html">REQ-025</a>, day 7</span></td>
+<td>In force</td>
+<td class="nowrap">Not applied</td>
+<td>P-004 relaxes the two-quote rule only for vendors with a framework agreement. Quickfix Tools has no framework agreement, and the team&#39;s request needs no quote at USD 700 in any case. It does not touch the vendor onboarding escalation in clause 3.2.</td>
+</tr><tr>
+<td><b><a href="../precedents.html#P-005">P-005</a></b><br>Gift cards are never bought through purchasing<br><span class="muted small">Set on <a href="../case/REQ-018.html">REQ-018</a>, day 5</span></td>
+<td>In force</td>
+<td class="nowrap">Not applied</td>
+<td>P-005 covers gift cards and prepaid cards. The request is for a soldering station, a hardware tool, so the rule does not apply.</td>
+</tr>
+</table></div>
+<h2>Where this is stored</h2>
+<p class="small">This page is built from what is stored in Meko, and nothing else. These ids find each part there.</p>
+<div class="scroll"><table class="ids">
+<tr><th scope="row">Datapack</th><td>435a247f-80d3-4d20-9b97-654ab24f86e7</td></tr>
+<tr><th scope="row">Case conversation</th><td>638c3a28ea7dc139bfcb597ce636af42</td></tr>
+<tr><th scope="row">Intake agent: conversation</th><td>c451d7d44f12f027f312b505dc31aabc</td></tr><tr><th scope="row">Intake agent: message</th><td>2b29b53951c9176d7e7d644c95447407</td></tr><tr><th scope="row">Intake agent: hand-over memory</th><td>ce79afaf-908c-40d2-9b78-0aa548cca53d</td></tr><tr><th scope="row">Intake agent: sheet fingerprint</th><td>930f3c28cc85acb5637a37af4b2221b4f82014ed5ef50b7683738f35445bc47b</td></tr><tr><th scope="row">Policy agent: conversation</th><td>991ae67a8cd9dfadcc23c1a3c9422983</td></tr><tr><th scope="row">Policy agent: message</th><td>a0629521a2d50f5c16fb3f182cac1709</td></tr><tr><th scope="row">Policy agent: hand-over memory</th><td>b47c5d52-7d4c-43cf-ab24-1e21a18fc64c</td></tr><tr><th scope="row">Policy agent: sheet fingerprint</th><td>a33cce4852354c01855f59385874c6af3e6b600fdf5715e5f6d101e4796d0e75</td></tr><tr><th scope="row">Decision agent: conversation</th><td>2dbba0ab12fe66ad87c2abc0582097c0</td></tr><tr><th scope="row">Decision agent: message</th><td>5026bbba391925d6e90e2d07397b0635</td></tr><tr><th scope="row">Decision agent: hand-over memory</th><td>26491de7-e8ed-40a4-8c04-236d6c4f3a77</td></tr><tr><th scope="row">Decision agent: sheet fingerprint</th><td>61c61eeddc7584609cfe25e3463511afc734f436f611b503ec3ddbbdf6dc265c</td></tr><tr><th scope="row">Approval desk: conversation</th><td>638c3a28ea7dc139bfcb597ce636af42</td></tr><tr><th scope="row">Approval desk: message</th><td>bb7cbdb90ca095ad94e908a132855c3b</td></tr>
+</table></div>
+<p class="pager small">Previous: <a href="../case/REQ-033.html">REQ-033</a> · Next: <a href="../case/REQ-035.html">REQ-035</a></p>
+</main>
+<footer><p>The company, the people, the vendors and every request shown here are invented for a demonstration. Each page is built only from the case files read back from Meko.</p></footer>
+<script>addEventListener('beforeprint', () => document.querySelectorAll('details').forEach((d) => (d.open = true)));</script>
+</body>
+</html>

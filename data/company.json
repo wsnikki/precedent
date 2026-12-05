@@ -1,0 +1,22 @@
+{
+  "note": "Invented company and invented data for a demonstration. No real organisation, vendor or person.",
+  "company": "Halden Supply Co.",
+  "currency": "USD",
+  "cost_centres": {
+    "OPS": { "name": "Operations", "budget": 150000 },
+    "ENG": { "name": "Engineering", "budget": 120000 },
+    "MKT": { "name": "Marketing", "budget": 30000 },
+    "FAC": { "name": "Facilities", "budget": 6000 },
+    "HR": { "name": "People team", "budget": 8000 }
+  },
+  "vendors": {
+    "Northwind Devices": { "approved": true, "framework": true, "sells": "hardware" },
+    "Brightline Software": { "approved": true, "framework": true, "sells": "software" },
+    "Juniper Office": { "approved": true, "framework": true, "sells": "office supplies" },
+    "Corelia Cloud": { "approved": true, "framework": false, "sells": "software" },
+    "Pallet & Pine": { "approved": true, "framework": false, "sells": "facilities" },
+    "Tessel Print": { "approved": true, "framework": false, "sells": "marketing" },
+    "Quickfix Tools": { "approved": false, "framework": false, "sells": "hardware" },
+    "Marlow Events": { "approved": false, "framework": false, "sells": "marketing" }
+  }
+}
