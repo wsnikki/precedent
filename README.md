@@ -10,6 +10,8 @@ Everything in this repository is invented for a demonstration: the company, the 
 
 **See 40 decisions without installing anything:** the reader pages of the recorded Meko Cloud run are in [`docs/demo/`](docs/demo/index.html), served at https://wsnikki.github.io/precedent/. Start with [REQ-006](https://wsnikki.github.io/precedent/demo/case/REQ-006.html).
 
+**Watch the four-minute walkthrough:** https://youtu.be/_lcfEXE4lUE
+
 ## What it does
 
 - **Three agents, one person, one Meko datapack.** An intake agent says what is being bought, a policy agent applies the policy as written, a decision agent decides. A finance lead can overrule them and has to give a reason.
