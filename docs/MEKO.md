@@ -28,7 +28,7 @@ Their own docs use an invoice agent ("hold rather than reject") as the trace exa
 | Traces | Portal: Conversations tab (Decision trace card) and Observe (embedded Langfuse) | **There is no API to read a trace.** Agents read back what they stored with `conversation_get` and memory tools |
 
 ## Limits on the free plan
-- 1,000 conversation messages and 10,000 searches a month; 10,000 memory adds; 100 MB knowledge; 5 MB a file.
+- As the portal's Usage page showed on 5 Dec 2026: 1,000 conversations, 1,000 knowledge-base searches and 1,000 memory searches a month; 10,000 memory adds; 10 datapacks; 100 MB knowledge; 5 MB a file. One recorded cloud run of the desk used about 500 knowledge-base searches.
 - Sharing a datapack with other people is a paid feature. So "several agents" means several agent ids under one account, which is how Meko's own examples work.
 - No released Python SDK. Everything goes over MCP (JSON-RPC over HTTPS) or REST (`api.mekodata.ai/openapi.json`).
 
